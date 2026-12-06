@@ -303,6 +303,103 @@ html[lang="en"] .tagline{font-family:"Manrope","Inter",system-ui,sans-serif;font
 
 nav button.off{opacity:.42}
 nav button.off.on{opacity:1}
+
+/* ---------- desktop layout: additive, phone layout below 900px is untouched ---------- */
+@media (min-width:900px){
+  body{padding-bottom:36px;padding-inline-start:200px}
+  #app{max-width:1200px;padding:0}
+  .screen{padding:22px 30px 44px}
+  .topbar{padding:14px 30px}
+  .brand{width:40px;height:40px}
+  #appTitle{font-size:23px}
+  .tagline{font-size:11px;margin-top:2px}
+  .ctrl{height:34px;min-width:34px;padding:0 11px;font-size:12.5px}
+  .yr{gap:8px;padding:4px 0 14px}
+  .qrow{gap:10px;padding:6px 0 16px}
+  .qpill{font-size:13px;padding:9px 15px;gap:7px}
+  .qpill svg{width:16px;height:16px}
+  .secthead{font-size:16px;margin:24px 2px 12px;padding-bottom:8px}
+  .muted{font-size:13.5px}
+  .sml{font-size:12.5px}
+  .setrow b{font-size:15.5px}
+
+
+  /* bottom bar -> side rail: same markup, same handlers, just laid out vertically */
+  nav{position:fixed;top:14px;bottom:auto;left:auto;right:auto;inset-inline-start:14px;width:172px;max-width:none;margin:0;
+      flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:12px;border-radius:20px;
+      box-shadow:0 16px 36px -24px rgba(0,0,0,.55)}
+  nav button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:11px;padding:11px 12px;font-size:13.5px;font-weight:800;border-radius:14px;text-align:start}
+  nav button svg{width:20px;height:20px;flex:none}
+
+  /* hero: title on one side, numbers and actions on the other */
+  .heros{gap:16px}
+  .hero2{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:32px;align-items:center;padding:24px 26px;border-radius:22px}
+  .hero2 h2{font-size:27px;margin-top:10px}
+  .hero2 .en{font-size:12.5px}
+  .hero2 .hstats{margin-top:0;gap:10px}
+  .hero2 .hs{padding:11px 13px;border-radius:13px}
+  .hero2 .hs b{font-size:20px}
+  .hero2 .hs span{font-size:11.5px}
+  .hero2 .acts{margin-top:12px;gap:10px}
+  .hero2 .acts .btn{padding:12px 14px;font-size:14.5px}
+
+  .sgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .scard{min-height:126px;padding:16px;border-radius:20px}
+  .scard h3{font-size:15px}
+  .scard .sen{font-size:12px}
+  .scard .sn{font-size:13px;margin-top:12px}
+
+  /* tools: two-column list instead of one long stack */
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tgrid .scard{min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:18px;padding:15px 18px}
+  .tgrid .scard>div:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:13px;row-gap:2px;align-items:center;min-width:0}
+  .tgrid .scard .si{grid-row:1 / span 2;width:34px;height:34px;border-radius:10px;font-size:13px}
+  .tgrid .scard h3{margin:0;font-size:15px}
+  .tgrid .scard .sen{margin:0}
+  .tgrid .scard .sn{margin:0;flex:none;padding:7px 15px;border-radius:999px;background:var(--teal-bg);color:var(--teal-ink);font-size:12px;font-weight:800}
+
+  /* profile: two columns */
+  .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .pcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .pgrid>.card{margin-bottom:0}
+  .pcol>.card{margin-bottom:0}
+
+  .ypick{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{padding:18px}
+
+  /* keep practice and results at a readable measure on a wide screen */
+  .screen:has(.opt){max-width:860px;margin-inline:auto}
+
+  .scard,.qpill,.ctrl,.btn,nav button,.setrow,.ypick button{transition:background .16s,box-shadow .16s,transform .16s,color .16s,border-color .16s}
+}
+@media (hover:hover) and (min-width:900px){
+  .scard:hover{transform:translateY(-2px);box-shadow:0 18px 34px -22px rgba(9,40,44,.55);border-color:rgba(13,148,136,.35)}
+  .scard:hover .si{background:var(--primary);color:#fff}
+  .scard.off:hover{transform:none;box-shadow:var(--shadow)}
+  .qpill:hover,.ctrl:hover{background:var(--card);border-color:var(--primary);color:var(--teal-ink)}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(13,148,136,.7)}
+  nav button:hover:not(.on){background:var(--soft);color:var(--ink)}
+  .setrow:hover{background:var(--soft)}
+  .ypick button:hover{border-color:var(--primary);color:var(--teal-ink)}
+}
+@media (min-width:900px){
+  .scard:focus-visible,.qpill:focus-visible,.btn:focus-visible,.ctrl:focus-visible,nav button:focus-visible,.setrow:focus-visible,.ypick button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+}
+@media (min-width:1280px){
+  body{padding-inline-start:252px}
+  nav{width:220px;inset-inline-start:16px;top:16px;bottom:auto;padding:14px;gap:8px}
+  nav button{padding:12px 14px;font-size:14px}
+  .screen{padding:26px 40px 56px}
+  .topbar{padding:16px 40px}
+  #appTitle{font-size:25px}
+  .sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero2{grid-template-columns:minmax(0,1fr) 380px;padding:28px 30px}
+  .hero2 h2{font-size:30px}
+  .secthead{font-size:17px}
+  .scard h3{font-size:15.5px}
+  .scard{min-height:134px}
+}
 </style>
 </head>
 <body>
@@ -478,16 +575,17 @@ nav button.off.on{opacity:1}
       var qs = s.questions, chs = chaptersOf(qs, chapOrderOf(s.id)), done = solvedIn(qs);
       var nm = isEn() ? (EN_NAME[s.id] || s.nameEn || s.name) : s.name;
       var sub = isEn() ? s.name : (EN_NAME[s.id] || s.nameEn || '');
-      return '<div class="hero">' +
+      return '<div class="hero hero2">' +
+        '<div class="hmain">' +
         '<div class="row" style="justify-content:space-between"><span class="pill">' + esc(nm) + '</span>' +
         '<span class="pill gray">' + esc(CODE[s.id] || '') + '</span></div>' +
         '<h2>' + ar(qs.length) + ' ' + L('سؤال', 'questions') + '</h2>' +
-        '<div class="en">' + esc(sub) + '</div>' +
-        '<div class="hstats"><div class="hs"><b>' + ar(qs.length) + '</b><span>' + L('سؤال', 'questions') + '</span></div>' +
+        '<div class="en">' + esc(sub) + '</div></div>' +
+        '<div class="hside"><div class="hstats"><div class="hs"><b>' + ar(qs.length) + '</b><span>' + L('سؤال', 'questions') + '</span></div>' +
         '<div class="hs"><b>' + ar(chs.length) + '</b><span>' + L('فصل', 'chapters') + '</span></div>' +
         '<div class="hs"><b>' + ar(done) + '</b><span>' + L('محلول', 'solved') + '</span></div></div>' +
         '<div class="acts"><button class="btn" data-act="train-open" data-id="' + esc(s.id) + '">' + L('ابدأ التدريب', 'Start practice') + '</button>' +
-        '<button class="btn ghost" data-act="train-open" data-id="' + esc(s.id) + '">' + L('الفصول', 'Chapters') + '</button></div></div>';
+        '<button class="btn ghost" data-act="train-open" data-id="' + esc(s.id) + '">' + L('الفصول', 'Chapters') + '</button></div></div></div>';
     }).join('');
     return '<div class="heros" id="heros">' + cards + '</div>' +
       '<div class="dots" id="dots">' + real.map(function (_, i) { return '<i class="' + (i === 0 ? 'on' : '') + '"></i>'; }).join('') + '</div>';
@@ -545,7 +643,7 @@ nav button.off.on{opacity:1}
     var starN = all.filter(function (q) { return flags.indexOf(q.id) >= 0; }).length;
     var wrongN = all.filter(function (q) { return prog[q.id] && prog[q.id].last === 0; }).length;
     var nNotes = all.filter(function (q) { return noteOf(q.id); }).length;
-    return '<div class="secthead">' + L('الأدوات', 'Tools') + '</div><div class="sgrid">' +
+    return '<div class="secthead">' + L('الأدوات', 'Tools') + '</div><div class="sgrid tgrid">' +
       toolTile('tab', 'subjects', '◱', L('امتحان على فصل', 'Chapter exam'), L('اختار المادة والفصل', 'Pick the subject and chapter')) +
       toolTile('tab', 'exams', '◫', L('امتحان على مادة', 'Subject mock exam'), L('50 سؤال · 50 دقيقة', '50 questions · 50 minutes')) +
       toolTile('quick', 'drill10', '◷', L('10 دقايق', '10 minutes'), L('أكبر عدد تقدر عليه', 'As many as you can')) +
@@ -569,7 +667,7 @@ nav button.off.on{opacity:1}
       return '<button class="setrow" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line-soft);font:inherit;color:var(--ink);text-align:start;cursor:pointer;padding:11px 0" data-act="' + act + '">' +
         '<div class="grow"><b>' + title + '</b><div class="muted sml">' + sub + '</div></div><span class="muted">' + right + '</span></button>';
     };
-    return '<div class="card" style="padding:16px"><div class="row" style="gap:12px">' +
+    return '<div class="pgrid"><div class="pcol"><div class="card" style="padding:16px"><div class="row" style="gap:12px">' +
       '<div class="si" style="width:46px;height:46px;border-radius:14px;background:var(--teal-bg);color:var(--teal-ink);display:grid;place-items:center;font-weight:900">' + L('ز', 'G') + '</div>' +
       '<div class="grow"><b style="font-size:16px">' + L('ضيف', 'Guest') + '</b>' +
       '<div class="muted sml">' + L('مفيش حساب لسه · كل حاجة على جهازك', 'No account yet · everything stays on this device') + '</div></div></div></div>' +
@@ -579,7 +677,7 @@ nav button.off.on{opacity:1}
       statTile(ar(dueN), L('مستحق النهاردة', 'due today')) + '</div><div class="stats">' +
       statTile(ar(starN), L('معلّم', 'starred')) +
       statTile(ar(nNotes), L('ملاحظة', 'notes')) +
-      statTile(esc(setg.remOn ? setg.rem : '—'), L('التنبيه اليومي', 'daily nudge')) + '</div></div>' +
+      statTile(esc(setg.remOn ? setg.rem : '—'), L('التنبيه اليومي', 'daily nudge')) + '</div></div></div>' +
       '<div class="card"><div class="b" style="margin-bottom:6px">' + L('الإعدادات', 'Settings') + '</div>' +
       row('lang', L('اللغة', 'Language'), L('عربي أو إنجليزي', 'Arabic or English'), isEn() ? 'EN' : 'ع') +
       row('theme', L('الشكل', 'Appearance'), L('فاتح أو غامق', 'Light or dark'), ui.theme === 'dark' ? L('غامق', 'Dark') : L('فاتح', 'Light')) +
@@ -587,7 +685,7 @@ nav button.off.on{opacity:1}
       row('stats', L('إحصائياتي', 'My stats'), L('سرعتك وأبطأ أسئلتك', 'Your speed and slowest questions'), '›') +
       row('notes', L('ملاحظاتي', 'My notes'), ar(nNotes) + ' ' + L('ملاحظة', 'notes'), '›') +
       row('settings', L('التنبيه اليومي', 'Daily nudge'), esc(setg.remOn ? setg.rem : '—'), '›') +
-      '</div>';
+      '</div></div>';
   }
   function yearPickHome() {
     var items = [[1, '١', '1'], [2, '٢', '2'], [3, '٣', '3'], [4, '٤', '4'], [5, '٥', '5'], [6, 'امتياز', 'Internship']];
