@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1416">
+<meta name="theme-color" content="#eef4f3">
 <meta name="description" content="مكتبة أسئلة وامتحانات لطلبة طب الأسنان: كل مادة وكل ملف بلينكه وسنته، وبنك أسئلة للتدريب.">
 <title>مكتبة الأسئلة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@800&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
-<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <style>
 :root{
   --bg:#0b1416;--card:#142226;--ink:#e7f1f0;--muted:#93aab0;--line:#234045;--line-soft:#1d3237;
@@ -400,6 +403,13 @@ nav button.off.on{opacity:1}
   .scard h3{font-size:15.5px}
   .scard{min-height:134px}
 }
+
+/* ---------- v13: new bank mark in the header (theme-swapped) ---------- */
+.brand{width:38px;height:38px}
+.brand svg{width:100%;height:100%;border-radius:11px;box-shadow:0 6px 16px -9px rgba(4,47,46,.55)}
+html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0 0 0 1px rgba(94,234,212,.16)}
+.brandwrap{gap:11px}
+@media (min-width:900px){.brand{width:44px;height:44px}.brandwrap{gap:12px}}
 </style>
 </head>
 <body>
@@ -517,7 +527,31 @@ nav button.off.on{opacity:1}
   var YEAR_OFFICIAL = {"1": [["GANM-1", "تشريح عام", "General Anatomy"], ["GHSM-1", "هستولوجيا عامة", "General Histology"], ["GPHM-1", "فسيولوجيا عامة", "General Physiology"], ["BCHM-1", "كيمياء حيوية", "Biochemistry"], ["HDED-1", "تشريح وصفي", "Dental Anatomy & Physiology"], ["SDE I-1", "التفكير النقدي و تنمية مهارات I", "(translation) Critical Thinking and Skills Development I"], ["Univ102", "القضايا المجتمعية", "(translation) Community Issues"]], "2": [["OBID-2", "بيولوجيا الفم والأسنان", "Oral Biology"], ["DMAD-2", "المواد الحيوية لطب الأسنان", "Dental Biomaterials"], ["GPAM-2", "باثولوجيا عامة", "General Pathology"], ["GMEM-2", "أمراض باطنة وجلدية وتناسلية", "General Medicine, Skin and Venereal Diseases"], ["PHAM-2", "الاقربازين", "Pharmacology"], ["MIBM-2", "ميكروبيولوجى", "Microbiology"], ["UEN002", "ريادة اعمال", "(translation) Entrepreneurship"]], "3": [["OPTD-3", "تكنولوجيا العلاج التحفظى للأسنان", "Operative Dentistry"], ["PRTD-3", "تكنولوجيا الاستعاضة الصناعية لطب الاسنان", "Removable Prosthodontics"], ["CRTD-3", "تكنولوجيا الاستعاضات السنية المثبتة", "Fixed Prosthodontics"], ["GSUM-3", "الجراحة العامة انف وأذن وحنجرة ورمد", "General Surgery ENT and Ophthalmology"], ["ORAD-3", "اشعة الفم والوجه والفكين", "Oral Radiology"], ["OMPD-3", "باثولوجيا الفم والوجه والفكين", "Oral Pathology"], ["SDE II-3", "مقرر تنمية مهارات II", "Skills Development II"], ["SDE III-3", "مقرر مكافحة العدوى وسلامة المرضى", "Infection Control"]], "4": [["OMED-4", "طب الفم والتشخيص", "Oral Medicine & Diagnosis"], ["PERD-4", "امراض اللثة", "Periodontology"], ["ORTD-4", "تقويم الأسنان", "Orthodontics"], ["OMSD-4", "جراحة الفم والوجه والفكين", "Oral and Maxillofacial Surgery"], ["ORAD-4", "اشعة الفم والوجه والفكين", "Oral Radiology"], ["OPRD-4", "العلاج التحفظى للأسنان", "Operative Dentistry"], ["PROD-4", "الاستعاضة الصناعية لطب الأسنان", "Prosthodontics Dentistry"], ["CRWD-4", "الاستعاضات السنية المثبتة", "Fixed Prosthodontics"], ["ENDD-4", "علاج الجذور", "Endodontics"]], "5": [["OMED-5", "طب الفم", "Oral Medicine & Diagnosis"], ["PERD-5", "امراض اللثة", "Periodontology"], ["OMSD-5", "جراحة الفم والوجه والفكين", "Oral and Maxillofacial Surgery"], ["PEDD-5", "طب أسنان الأطفال والصحة العامة للفم والأسنان", "Pedodontics"], ["OPRD-5", "العلاج التحفظى للأسنان", "Operative Dentistry"], ["PROD-5", "الاستعاضة الصناعية لطب الأسنان", "Prosthodontics Dentistry"], ["CRWD-5", "الاستعاضات السنية المثبتة", "Fixed Prosthodontics"], ["ENDD-5", "علاج الجذور", "Endodontics"]]};
   var CODE = { histology: 'OBID-2', materials: 'DMAD-2', medicine: 'GMEM-2', microbiology: 'MIBM-2', pathology: 'GPAM-2', pharmacology: 'PHAM-2' };
   var EN_NAME = { histology: 'Oral Histology', materials: 'Dental Materials', medicine: 'General Medicine', microbiology: 'Microbiology', pathology: 'Pathology', pharmacology: 'Pharmacology' };
-  var BRAND = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#0d9488"/><path d="M32 15c-4.6 0-6.2 1.8-9.2 1.8-2.2 0-4-1.4-6.2-.2-3 1.6-4.2 6.4-3.2 12.6 1 6.4 3.6 11.2 6.4 14.4 1.6 1.8 3.4 2.6 4.8 1.4 1.6-1.4 1.8-5 2.4-8.4.4-2.2 1.2-3.4 2.6-3.4s2.2 1.2 2.6 3.4c.6 3.4.8 7 2.4 8.4 1.4 1.2 3.2.4 4.8-1.4 2.8-3.2 5.4-8 6.4-14.4 1-6.2-.2-11-3.2-12.6-2.2-1.2-4 .2-6.2.2-3 0-4.6-1.8-9.2-1.8z" fill="#ffffff"/></svg>';
+  var TOOTH_SVG = '<path d="M256 86c-60-37-139-14-152 65-11 60 18 101 32 157 14 60 28 129 65 129 32 0 32-64 55-64s23 64 55 64c37 0 51-69 65-129 14-56 43-97 32-157-13-79-92-102-152-65z" fill="#042f2e" opacity=".25" transform="translate(0 14)"/><path d="M256 86c-60-37-139-14-152 65-11 60 18 101 32 157 14 60 28 129 65 129 32 0 32-64 55-64s23 64 55 64c37 0 51-69 65-129 14-56 43-97 32-157-13-79-92-102-152-65z" fill="#ffffff"/><circle cx="212" cy="216" r="15" fill="#0f766e"/><circle cx="300" cy="216" r="15" fill="#0f766e"/><path d="M220 262q36 40 72 0" stroke="#0f766e" stroke-width="19" fill="none" stroke-linecap="round"/><path d="M392 92l9 20 20 9-20 9-9 20-9-20-20-9 20-9z" fill="#5eead4"/>';
+  function brandMark() {
+    var d = (ui.theme === 'dark');
+    var sheet = d ? '#0E2220' : '#FFFFFF';
+    var edge = d ? '#2DD4BF' : '#0F766E';
+    var edgeOp = d ? '.34' : '.26';
+    var bar = d ? '#99F6E4' : '#0F766E';
+    var barOp = d ? '.34' : '.30';
+    var halo = d ? '.26' : '.5';
+    return '<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="qbTeal" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#2DD4BF"/><stop offset=".5" stop-color="#14B8A6"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs>' +
+      '<rect width="512" height="512" rx="138" fill="url(#qbTeal)"/>' +
+      '<g transform="rotate(-6 246 246)">' +
+      '<rect x="115" y="89" width="262" height="314" rx="32" fill="' + sheet + '" stroke="' + edge + '" stroke-opacity="' + edgeOp + '" stroke-width="2"/>' +
+      '<rect x="164" y="168" width="164" height="26" rx="13" fill="' + bar + '" fill-opacity="' + barOp + '"/>' +
+      '<rect x="188" y="218" width="116" height="26" rx="13" fill="' + bar + '" fill-opacity="' + barOp + '"/>' +
+      '<circle cx="246" cy="298" r="24" fill="#FB7185"/>' +
+      '</g>' +
+      '<circle cx="398" cy="398" r="70" fill="#ffffff" fill-opacity="' + halo + '"/>' +
+      '<circle cx="398" cy="398" r="64" fill="url(#qbTeal)"/>' +
+      '<circle cx="398" cy="398" r="60" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="3.84"/>' +
+      '<g transform="translate(358.96,358.96) scale(0.1525)">' + TOOTH_SVG + '</g>' +
+      '</svg>';
+  }
   var ICO_N = {
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>',
     grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
@@ -542,7 +576,7 @@ nav button.off.on{opacity:1}
     }).join('') + '</div>';
   }
   function topBar() {
-    return '<div class="topbar"><div class="brandwrap"><span class="brand">' + BRAND + '</span>' +
+    return '<div class="topbar"><div class="brandwrap"><span class="brand">' + brandMark() + '</span>' +
       '<div><div id="appTitle">' + L('بنك الأسئلة', 'Question bank') + '</div>' +
       '<div class="tagline">' + L('من سِنّي', 'by Senny') + '</div></div></div>' +
       '<div class="ctrls"><button class="ctrl" data-act="lang" type="button" aria-label="language">' + (isEn() ? 'ع' : 'EN') + '</button>' +
