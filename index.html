@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eef4f3">
+<meta name="theme-color" content="#0b1416">
 <meta name="description" content="مكتبة أسئلة وامتحانات لطلبة طب الأسنان: كل مادة وكل ملف بلينكه وسنته، وبنك أسئلة للتدريب.">
 <title>مكتبة الأسئلة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -402,11 +402,120 @@ nav button.off.on{opacity:1}
 html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0 0 0 1px rgba(94,234,212,.16)}
 .brandwrap{gap:11px}
 @media (min-width:900px){.brand{width:44px;height:44px}.brandwrap{gap:12px}}
+
+/* ============================================================================
+   v16: الهيدر بقى بعرض الشاشة كلها، والمحتوى اللي جواه على نفس عرض الصفحة،
+   فالفراغ اللي كان يمين وشمال على الديسكتوب خلص.
+   ========================================================================== */
+#hdr{position:sticky;top:0;z-index:40;background:var(--hdr);border-bottom:1px solid rgba(10,40,44,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html[data-theme="dark"] #hdr{border-bottom-color:rgba(255,255,255,.07)}
+#hdr .topbar{position:static;top:auto;z-index:auto;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;max-width:520px;margin:0 auto;padding:11px 16px}
+@media (min-width:900px){#hdr .topbar{max-width:1200px;padding:14px 30px}.ctrls{gap:8px}}
+@media (min-width:1280px){#hdr .topbar{padding:16px 40px}}
+
+/* ---------- v16: تنضيف الأسطح ---------- */
+.card{border-radius:18px}
+.secthead{display:flex;align-items:center;gap:9px;letter-spacing:-.2px}
+.secthead::before{content:"";width:4px;height:17px;border-radius:2px;background:var(--primary);flex:0 0 auto}
+.opt{transition:border-color .15s,background .15s}
+@media (min-width:900px){
+  .opt{min-height:56px;font-size:15px;padding:14px 16px}
+  .qcard{padding:22px 24px}
+  .rev{padding:12px 0}
+  .setrow{padding:13px 0}
+  .hero2{border-radius:24px}
+}
+.foot{margin:26px 0 8px;padding:18px 2px 4px;border-top:1px solid var(--line-soft);text-align:center;color:var(--muted)}
+.foot .fb{font-weight:800;color:var(--ink);font-size:13.5px;margin-bottom:6px}
+.foot .fr{font-size:12px;line-height:1.9}
+.foot a{color:var(--teal-ink);text-decoration:none;font-weight:700}
+.foot a:hover{text-decoration:underline}
+
+/* ---------- v16: شاشة الدخول ---------- */
+.authwrap{min-height:calc(100vh - 140px);display:grid;place-items:center;padding:10px 0 26px}
+.authcard{width:100%;max-width:430px;margin:0 auto}
+.authcard .amark{width:62px;height:62px;margin:0 auto 12px;display:block}
+.authcard h2{font-size:21px;margin:0 0 6px;text-align:center}
+.authcard .asub{text-align:center;font-size:12.5px;line-height:1.9;margin-bottom:16px}
+.atabs{display:flex;gap:6px;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:14px}
+.atabs button{flex:1;border:0;background:none;font:inherit;font-weight:800;font-size:13px;color:var(--muted);padding:9px 0;border-radius:9px;cursor:pointer}
+.atabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(10,40,44,.10)}
+.afield{margin-bottom:9px}
+.afield label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.afield input{width:100%}
+.adiv{display:flex;align-items:center;gap:10px;margin:13px 0;color:var(--muted);font-size:11.5px}
+.adiv::before,.adiv::after{content:"";height:1px;background:var(--line-soft);flex:1}
+.aerr{background:var(--bad-bg);color:var(--bad);font-size:12px;font-weight:700;padding:9px 11px;border-radius:10px;margin-bottom:10px;line-height:1.7}
+.aguest{display:block;width:100%;text-align:center;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--muted);background:none;border:0;font-family:inherit;cursor:pointer;padding:8px}
+.aguest:hover{color:var(--teal-ink)}
+
+/* ---------- v16: الدخلة ---------- */
+#splash{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.spbox{width:100%;max-width:420px;margin:0 auto;text-align:center;padding:max(20px,5vh) 22px 28px}
+.spmark{width:76px;height:76px;margin:0 auto 10px;display:block;animation:spFloat 3.4s ease-in-out infinite}
+.spbox h2{font-size:22px;margin:0 0 4px;letter-spacing:-.3px}
+.spbox .spsub{font-size:12.5px;color:var(--muted);line-height:1.9;margin-bottom:16px}
+.spdemo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 15px 12px;box-shadow:var(--shadow);margin-bottom:14px;text-align:start}
+.spq{font-size:13px;font-weight:800;line-height:1.7;margin-bottom:11px;direction:ltr;text-align:left}
+.spopt{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:11px;padding:9px 11px;margin-bottom:7px;font-size:12.5px;background:var(--soft)}
+.spopt i{width:19px;height:19px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-size:10px;font-weight:900;font-style:normal;color:var(--muted);flex:0 0 auto}
+.spopt:nth-child(2){animation:spPick 5.4s ease-in-out infinite}
+.spopt:nth-child(3){animation:spPick 5.4s ease-in-out .55s infinite}
+.spopt:nth-child(4){animation:spPick 5.4s ease-in-out 1.1s infinite}
+.spopt.win{animation:spWin 5.4s ease-in-out infinite}
+.spopt.win i{animation:spTick 5.4s ease-in-out infinite}
+.spfeat{display:grid;gap:8px;margin-bottom:16px;text-align:start}
+.spfeat div{display:flex;align-items:center;gap:10px;justify-content:flex-start;font-size:12.5px;line-height:1.4;background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:10px 12px}
+.spfeat span.e{font-size:15px;flex:0 0 22px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center}
+.spfeat svg{width:18px;height:18px}
+@keyframes spPick{0%,12%{border-color:var(--line);background:var(--soft)}24%,46%{border-color:var(--primary);background:var(--teal-bg)}60%,100%{border-color:var(--line);background:var(--soft)}}
+@keyframes spWin{0%,46%{border-color:var(--line);background:var(--soft)}58%,76%{border-color:var(--ok);background:var(--ok-bg)}90%,100%{border-color:var(--line);background:var(--soft)}}
+@keyframes spTick{0%,46%{color:var(--muted);background:var(--card)}58%,76%{color:#fff;background:var(--ok)}90%,100%{color:var(--muted);background:var(--card)}}
+@keyframes spFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
+
+/* ---------- v18: بيانات الحساب الجديد (زي سِنّي) ---------- */
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rgrid button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;font:inherit;font-weight:800;font-size:12.5px;color:var(--ink);cursor:pointer;text-align:center}
+.rgrid button.on{background:linear-gradient(120deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent}
+.rlbl{font-size:11.5px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+/* ---------- v20: الدخلة (3 تصاميم، واحد شغال حسب SPLASH_VARIANT) ---------- */
+#splash{position:fixed;inset:0;z-index:90;overflow:hidden;background:radial-gradient(520px 420px at 78% -4%,rgba(13,148,136,.30),transparent 62%),radial-gradient(460px 380px at 2% 10%,rgba(251,113,133,.14),transparent 60%),linear-gradient(180deg,#050e11 0%,#04090b 55%,#020608 100%);color:#e7f1f0}
+#splash *{box-sizing:border-box;margin:0;padding:0}
+#splash .spstage{position:absolute;left:50%;top:50%;width:430px;height:932px;margin:-466px 0 0 -215px;overflow:hidden;transform-origin:50% 50%}
+#splash .spabs{position:absolute}
+#splash .spbtn{position:absolute;left:50px;width:330px;height:56px;border-radius:18px;border:0;font:800 18px "Cairo",system-ui,sans-serif;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;background:linear-gradient(120deg,#0d9488,#0284c7);box-shadow:0 14px 34px -12px rgba(13,148,136,.75),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden}
+#splash .spbtn i{position:absolute;top:0;bottom:0;width:70px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg)}
+#splash .sppill{position:absolute;left:36px;width:358px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:9px;font:800 15.5px "Cairo",system-ui,sans-serif;background:rgba(20,34,38,.85);border:1px solid rgba(94,234,212,.28);box-shadow:0 10px 30px -14px rgba(0,0,0,.8)}
+#splash .sppill b{font:800 21px "Manrope",system-ui,sans-serif;color:#99f6e4;min-width:38px;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+#splash h1.spt{position:absolute;left:0;width:430px;text-align:center;font:900 31px "Cairo",system-ui,sans-serif;letter-spacing:-.3px;background:linear-gradient(100deg,#fff,#99f6e4 60%,#5eead4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#splash .spsub2{position:absolute;left:0;width:430px;text-align:center;font:600 13.5px "Cairo",system-ui,sans-serif;color:#93aab0}
+/* ---------- v16: كارت تاسك ال١٠٠ ---------- */
+.task100{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.task100 .t100n{font-size:25px;font-weight:900;letter-spacing:-1px;line-height:1}
+.task100 .t100n small{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:0}
+.t100bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:9px}
+.t100bar i{display:block;height:100%;border-radius:99px;background:var(--primary);transition:width .4s}
+
+/* ---------- v16: الأفاتار والثيمات ---------- */
+.avbox{width:56px;height:56px;border-radius:16px;background:var(--soft);display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
+.avbox svg{width:100%;height:100%}
+.thchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.thchip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--ink)}
+.thchip.on{border-color:var(--primary);background:var(--teal-bg);color:var(--teal-ink)}
+
+/* ---------- v16: الجايد ---------- */
+.guide h3{font-size:15px;margin:16px 0 6px}
+.guide p,.guide li{font-size:13px;line-height:1.95}
+.guide ul{margin:6px 0;padding-inline-start:20px}
+@media (min-width:900px){.authwrap{min-height:calc(100vh - 170px)}.authcard{max-width:440px}.spbox{max-width:460px}}
 </style>
 </head>
 <body>
+<div id="hdr"></div>
 <div id="app"></div>
-<script>try{var __u=JSON.parse(localStorage.getItem('qb.ui')||'null');if(__u&&__u.theme==='dark')document.documentElement.setAttribute('data-theme','dark');if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{var __u=JSON.parse(localStorage.getItem('qb.ui')||'null');document.documentElement.setAttribute('data-theme',(__u&&__u.tset&&__u.theme==='light')?'light':'dark');if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
 
 <!-- الأسئلة (البنك) بقت في questions.js لوحدها: الصفحة بتقراها قبل ما تشتغل،
      والسيرفس ووركر بيحفظها عشان تشتغل من غير نت. لو الملف مش موجود التطبيق بيفتح
@@ -506,7 +615,9 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
   var UI_LS = 'qb.ui';
   var ui = load(UI_LS, null) || {};
   if (ui.lang !== 'en') ui.lang = 'ar';
-  if (ui.theme !== 'dark') ui.theme = 'light';
+  // v19: dark unless the student chose light with the toggle (tset), or a shared mode says so
+  if (ui.theme !== 'light' || !ui.tset) ui.theme = 'dark';
+  ui.tat = +ui.tat || 0;
   ui.year = +ui.year || 0;
   function saveUI() { save(UI_LS, ui); }
   function isEn() { return ui.lang === 'en'; }
@@ -668,6 +779,7 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
       '<div class="sn">' + L('ابدأ', 'Start') + '</div></button>';
   }
   function viewTools() {
+    if (S.view === 'guide') return viewGuide();
     if (S.view === 'later') return viewLater();
     var all = allReal(), dueN = dueIds(all).length;
     var starN = all.filter(function (q) { return flags.indexOf(q.id) >= 0; }).length;
@@ -681,6 +793,7 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
       toolTile('quick', 'star', '★', L('الأسئلة المعلّمة', 'Starred'), ar(starN) + ' ' + L('سؤال', 'questions'), !starN) +
       toolTile('quick', 'wrong', '✕', L('مراجعة الأخطاء', 'Mistakes review'), ar(wrongN) + ' ' + L('سؤال غلط', 'wrong'), !wrongN) +
       toolTile('notes', '', '✎', L('ملاحظاتي', 'My notes'), ar(nNotes) + ' ' + L('ملاحظة', 'notes')) +
+      toolTile('guide', '', '؟', L('دليل البنك', 'How it works'), L('شرح سريع لكل حاجة', 'A quick tour')) +
       toolTile('later', '', '⏳', L('متأجل لبعدين', 'Deferred'), later.length ? ar(later.length) + ' ' + L('سؤال مستني', 'waiting') : L('مفيش أسئلة', 'Nothing here')) +
       '</div>';
   }
@@ -698,7 +811,7 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
       return '<button class="setrow" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line-soft);font:inherit;color:var(--ink);text-align:start;cursor:pointer;padding:11px 0" data-act="' + act + '">' +
         '<div class="grow"><b>' + title + '</b><div class="muted sml">' + sub + '</div></div><span class="muted">' + right + '</span></button>';
     };
-    return '<div class="pgrid"><div class="pcol">' + acctCard() + '<div class="card"><div class="stats" style="margin-top:0">' +
+    return '<div class="pgrid"><div class="pcol">' + acctCard() + (bankLinked() ? avatarCard() : '') + '<div class="card"><div class="stats" style="margin-top:0">' +
       statTile(ar(done.length), L('سؤال حلّيته', 'answered')) +
       statTile(ar(pct) + '%', L('آخر إجابة صح', 'last answer right'), 'ok') +
       statTile(ar(dueN), L('مستحق النهاردة', 'due today')) + '</div><div class="stats">' +
@@ -708,11 +821,12 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
       '<div class="card"><div class="b" style="margin-bottom:6px">' + L('الإعدادات', 'Settings') + '</div>' +
       row('lang', L('اللغة', 'Language'), L('عربي أو إنجليزي', 'Arabic or English'), isEn() ? 'EN' : 'ع') +
       row('theme', L('الشكل', 'Appearance'), L('فاتح أو غامق', 'Light or dark'), ui.theme === 'dark' ? L('غامق', 'Dark') : L('فاتح', 'Light')) +
-      row('yearpick', L('السنة', 'Year'), L('بتتغير من هنا أو من الشرايط فوق', 'Change it here or from the chips'), yearLabel(ui.year || 2)) +
+      row('yearpick', L('السنة', 'Year'), L('بتتغير من هنا', 'Change it here'), yearLabel(ui.year || 2)) +
       row('stats', L('إحصائياتي', 'My stats'), L('سرعتك وأبطأ أسئلتك', 'Your speed and slowest questions'), '›') +
       row('notes', L('ملاحظاتي', 'My notes'), ar(nNotes) + ' ' + L('ملاحظة', 'notes'), '›') +
       row('settings', L('التنبيه اليومي', 'Daily nudge'), esc(setg.remOn ? setg.rem : '—'), '›') +
-      '</div></div>';
+      row('guide', L('دليل البنك', 'How it works'), L('شرح سريع لكل حاجة', 'A quick tour'), '›') +
+      '</div></div>' + footerBlock();
   }
   function yearPickHome() {
     var items = [[1, '١', '1'], [2, '٢', '2'], [3, '٣', '3'], [4, '٤', '4'], [5, '٥', '5'], [6, 'امتياز', 'Internship']];
@@ -909,6 +1023,7 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
             BC.user = u || null;
             if (u) { bank.email = u.email || ''; save(BANK_LS, bank); }
             if (u && bank.correct >= 100 && !bank.reported) bankReport();
+            if (u) { try { bankReadProfile(); } catch (eB2) { /* profile stays as it was */ } }
             if (S.tab === 'profile' && !S.quiz) render();
           });
         } catch (e) { err = 'init'; }
@@ -1039,15 +1154,608 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
       '<div class="row" style="margin-top:12px"><button class="btn ghost" data-act="later-back">' + L('رجوع', 'Back') + '</button></div>';
   }
 
+const AVATARS = (function () {
+  const TOOTH = 'M256 86c-60-37-139-14-152 65-11 60 18 101 32 157 14 60 28 129 65 129 32 0 32-64 55-64s23 64 55 64c37 0 51-69 65-129 14-56 43-97 32-157-13-79-92-102-152-65z';
+  const INK = '#0b4a45', OUT = '#0f766e';
+  // same frame and same tooth as before: one white body, one outline, for every avatar
+  const open = () => `<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><g transform="translate(48 48) scale(1.3) translate(-63 -46)"><g transform="translate(27 20) scale(0.135)"><path d="${TOOTH}" fill="#ffffff" stroke="${OUT}" stroke-width="9" stroke-linejoin="round"/></g><path d="M45 38 q-1.5 7 0.5 14" stroke="#d9efec" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  const close = '</g></svg>';
+  const EX = [55.6, 67.5], EY = 49.2;
+  const dot = (x, r) => `<circle cx="${x}" cy="${EY}" r="${r || 2.9}" fill="${INK}"/><circle cx="${x + 0.9}" cy="${EY - 1}" r="0.95" fill="#fff"/>`;
+  const dots = (r) => dot(EX[0], r) + dot(EX[1], r);
+  const arch = (x, y) => `<path d="M${x - 3.3} ${y + 1.2} q3.3 -5.2 6.6 0" stroke="${INK}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+  const sw = (c, w) => `stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+  const smile = `<path d="M54.6 55 q7 7.4 14 0" ${sw(INK, 2.9)}/>`;
+  const grin = `<path d="M53.6 53.6 h16 q-1 9 -8 9 t-8 -9z" fill="${INK}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/><path d="M57 59.6 q4.6 -2.6 9.2 0 q-1.2 2.8 -4.6 2.8 t-4.6 -2.8z" fill="#fb7185"/>`;
+  const blush = `<ellipse cx="50.6" cy="55" rx="3" ry="2.1" fill="#fb7185" opacity="0.7"/><ellipse cx="72.6" cy="55" rx="3" ry="2.1" fill="#fb7185" opacity="0.7"/>`;
+  const star = (x, y, s, c) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? s * 0.45 : s; d += (i ? 'L' : 'M') + (x + r * Math.cos(a)).toFixed(2) + ' ' + (y + r * Math.sin(a)).toFixed(2); } return `<path d="${d}z" fill="${c}" stroke="#b45309" stroke-width="0.9" stroke-linejoin="round"/>`; };
+  const ARR = [
+    // 01 classic: big happy open smile
+    { id: 'av01', g: 'n', svg: open() + dots() + grin + blush + close },
+    // 02 wink with tongue
+    { id: 'av02', g: 'n', svg: open() + dot(EX[0]) + `<path d="M64.2 49.8 q3.3 -4 6.6 0" ${sw(INK, 2.9)}/>` + `<path d="M53.8 53.8 h15.6 q-1 6.4 -7.8 6.4 t-7.8 -6.4z" fill="${INK}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/><path d="M58.4 58.6 q3.4 -1.6 6.4 0 v4.4 q-3.2 2.4 -6.4 0z" fill="#fb7185"/>` + close },
+    // 03 dental loupes (magnifier glasses)
+    { id: 'av03', g: 'm', svg: open() + dots(2.5) + `<circle cx="55.6" cy="49.2" r="5.4" fill="#e0f2fe" fill-opacity="0.5" stroke="#1e3a8a" stroke-width="2.3"/><circle cx="67.5" cy="49.2" r="5.4" fill="#e0f2fe" fill-opacity="0.5" stroke="#1e3a8a" stroke-width="2.3"/><path d="M61 48.4 h1.2" ${sw('#1e3a8a', 2.3)}/><path d="M44.5 47 l5.8 1.2 M78.6 47 l-5.8 1.2" ${sw('#1e3a8a', 2.2)}/><path d="M52.4 47 q1 -1.8 3 -2" ${sw('#fff', 1.4)}/>` + smile + close },
+    // 04 sunglasses, cool smirk
+    { id: 'av04', g: 'm', svg: open() + `<path d="M48.6 45 h13 v4.6 q0 4.8 -6.5 4.8 t-6.5 -4.8z M62.6 45 h13 v4.6 q0 4.8 -6.5 4.8 t-6.5 -4.8z" fill="#111827" stroke="#111827" stroke-width="1.4" stroke-linejoin="round"/><path d="M60.8 46.4 h2.4" ${sw('#111827', 2.4)}/><path d="M50.6 47 l3.6 -1.2 M64.6 47 l3.6 -1.2" ${sw('#93c5fd', 1.5)}/><path d="M55.4 57.2 q7 4.6 13.4 -2.2" ${sw(INK, 2.9)}/>` + close },
+    // 05 pink bow, sweet look with lashes
+    { id: 'av05', g: 'f', svg: open() + `<g transform="translate(61.6 24.5)"><path d="M0 0 l-9.5 -6.5 q-2 6.5 0 13z" fill="#ec4899" stroke="#be185d" stroke-width="1.1" stroke-linejoin="round"/><path d="M0 0 l9.5 -6.5 q2 6.5 0 13z" fill="#ec4899" stroke="#be185d" stroke-width="1.1" stroke-linejoin="round"/><circle r="3" fill="#f472b6" stroke="#be185d" stroke-width="1.1"/></g>` + dots() + `<path d="M52 46.6 l-2.4 -1.6 M53.6 45.4 l-1.2 -2.2" ${sw(INK, 1.8)}/><path d="M71 46.6 l2.4 -1.6 M69.4 45.4 l1.2 -2.2" ${sw(INK, 1.8)}/>` + smile + blush + close },
+    // 06 flower, happy closed eyes
+    { id: 'av06', g: 'f', svg: open() + `<g transform="translate(50 25)">${[0, 72, 144, 216, 288].map((a) => `<circle cx="${(4.2 * Math.sin(a * Math.PI / 180)).toFixed(2)}" cy="${(-4.2 * Math.cos(a * Math.PI / 180)).toFixed(2)}" r="3.4" fill="#fb923c" stroke="#c2410c" stroke-width="0.9"/>`).join('')}<circle r="2.6" fill="#fde047" stroke="#ca8a04" stroke-width="0.9"/></g>` + arch(EX[0], EY) + arch(EX[1], EY) + `<path d="M54.6 54.6 q7 7.6 14 0" ${sw(INK, 2.9)}/>` + blush + close },
+    // 07 lashes, kiss
+    { id: 'av07', g: 'f', svg: open() + dots() + `<path d="M52.2 47 l-3 -2 M53.6 45.8 l-1.6 -2.8 M71 47 l3 -2 M69.6 45.8 l1.6 -2.8" ${sw(INK, 2.2)}/><path d="M57.6 55 q4 -2.8 8 0 q-0.8 4.4 -4 4.4 t-4 -4.4z" fill="#f43f5e" stroke="#be123c" stroke-width="0.9" stroke-linejoin="round"/>` + blush + close },
+    // 08 sport headband, determined
+    { id: 'av08', g: 'f', svg: open() + dots() + `<path d="M51.4 43.6 l7 2.2 M71.7 43.6 l-7 2.2" ${sw(INK, 2.6)}/><path d="M40.4 36.6 q21.2 -9.6 42.4 0 l-0.8 6.4 q-20.4 -8.4 -40.8 0z" fill="#22c55e" stroke="#15803d" stroke-width="1.4" stroke-linejoin="round"/><path d="M66 31 l3 5 M72 32.4 l2.2 4.6" ${sw('#dcfce7', 1.6)}/><path d="M56 56 h11 q-1 4.6 -5.5 4.6 t-5.5 -4.6z" fill="${INK}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/><path d="M80 52 q1.4 3.2 0 4.6 q-1.8 -1.4 0 -4.6z" fill="#7dd3fc" stroke="#0284c7" stroke-width="0.8"/>` + close },
+    // 09 surgical cap (blue scrub cap)
+    { id: 'av09', g: 'm', svg: open() + `<path d="M40.6 38 q0.6 -15 21 -15.6 q20.8 0.6 21.4 15.6 q-21.2 -7.6 -42.4 0z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.4" stroke-linejoin="round"/><path d="M42 38.6 q20 -6.8 40 0 v2.6 q-20 -6.2 -40 0z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.2" stroke-linejoin="round"/><circle cx="52" cy="30" r="1.5" fill="#bfdbfe"/><circle cx="61.6" cy="27" r="1.5" fill="#bfdbfe"/><circle cx="71.2" cy="30" r="1.5" fill="#bfdbfe"/><circle cx="56.6" cy="34.4" r="1.2" fill="#bfdbfe"/><circle cx="66.6" cy="34.4" r="1.2" fill="#bfdbfe"/>` + dots() + smile + close },
+    // 10 big mustache, raised brow
+    { id: 'av10', g: 'm', svg: open() + dots() + `<path d="M51.6 43.4 l7 -1.2 M65 43.4 l7 -2.4" ${sw(INK, 2.6)}/><path d="M61.6 54.4 q-3.4 -3.6 -8.6 -2.6 q-3.6 0.8 -3.6 4 q4.6 -1.2 8.2 0.2 q3 1.2 4 -1.6 q1 2.8 4 1.6 q3.6 -1.4 8.2 -0.2 q0 -3.2 -3.6 -4 q-5.2 -1 -8.6 2.6z" fill="#7c2d12" stroke="#431407" stroke-width="1.1" stroke-linejoin="round"/><path d="M58.4 60.4 q3.2 2.6 6.4 0" ${sw(INK, 2.6)}/>` + close },
+    // 11 dental mask, smiling eyes
+    { id: 'av11', g: 'm', svg: open() + arch(EX[0], EY) + arch(EX[1], EY) + `<path d="M44 53 l5.6 1.6 M79.4 53 l-5.6 1.6" ${sw('#0891b2', 1.6)}/><path d="M48.6 52.4 q13 -3.6 26 0 v4.6 q-1 8.4 -13 9.4 q-12 -1 -13 -9.4z" fill="#67e8f9" stroke="#0e7490" stroke-width="1.5" stroke-linejoin="round"/><path d="M50 56 h23 M50.4 59.4 h22.4 M52 62.8 h19.6" ${sw('#0e7490', 1.3)}/>` + close },
+    // 12 braces, wide grin
+    { id: 'av12', g: 'm', svg: open() + dots() + `<path d="M52.6 53 h18 q-0.6 9.6 -9 9.6 t-9 -9.6z" fill="#ffffff" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M53.4 56.2 h16.4" ${sw('#64748b', 1.8)}/>${[55.2, 58.4, 61.6, 64.8, 68].map((x, i) => `<rect x="${x - 1.4}" y="54.4" width="2.8" height="3.6" rx="0.7" fill="${i % 2 ? '#f59e0b' : '#38bdf8'}" stroke="#334155" stroke-width="0.6"/>`).join('')}` + close },
+    // 13 sleepy: calm closed eyes, soft smile, bold Zz
+    { id: 'av13', g: 'n', svg: open() + `<path d="M52.2 49.2 q3.4 3.8 6.8 0 M64.1 49.2 q3.4 3.8 6.8 0" ${sw(INK, 2.8)}/><path d="M57.6 56.6 q4 3.2 8 0" ${sw(INK, 2.6)}/><g fill="none" stroke="#6366f1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M76 31 h6 l-6 6.4 h6"/><path d="M82.6 21.6 h4.2 l-4.2 4.6 h4.2" stroke-width="1.6"/></g>` + blush + close },
+    // 14 star eyes, open smile
+    { id: 'av14', g: 'n', svg: open() + star(EX[0], 49, 5.2, '#facc15') + star(EX[1], 49, 5.2, '#facc15') + grin + close },
+    // 15 headlamp (dentist head mirror/light)
+    { id: 'av15', g: 'n', svg: open() + `<path d="M42.4 37.6 q19.2 -9 38.4 0" fill="none" stroke="#4338ca" stroke-width="4.4" stroke-linecap="round"/><circle cx="61.6" cy="30.6" r="6.6" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/><circle cx="61.6" cy="30.6" r="3.2" fill="#fde047" stroke="#ca8a04" stroke-width="1"/><path d="M61.6 22 v-3 M54 24 l-2 -2 M69.2 24 l2 -2" ${sw('#fbbf24', 1.8)}/>` + dots() + smile + close },
+
+    // 16 crown, proud grin
+    { id: 'av16', g: 'n', svg: open() + `<path d="M46.6 33.4 l-2 -12.4 l6.6 5.4 l5 -9 l4.4 8.6 l4.4 -8.6 l5 9 l6.6 -5.4 l-2 12.4z" fill="#facc15" stroke="#a16207" stroke-width="1.5" stroke-linejoin="round"/><circle cx="61.6" cy="29.6" r="1.9" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.7"/><circle cx="52" cy="29.8" r="1.3" fill="#3b82f6"/><circle cx="71.2" cy="29.8" r="1.3" fill="#3b82f6"/>` + dots() + grin + close },
+    // 17 graduation cap
+    { id: 'av17', g: 'n', svg: open() + `<path d="M61.6 20 l22 8.6 l-22 8.6 l-22 -8.6z" fill="#475569" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round"/><path d="M50.4 33 v5.6 q11.2 4.4 22.4 0 v-5.6 l-11.2 4.4z" fill="#64748b" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/><path d="M81.4 29.4 v10.4" ${sw('#facc15', 1.8)}/><circle cx="81.4" cy="41" r="2.2" fill="#facc15" stroke="#a16207" stroke-width="0.8"/>` + dots() + smile + blush + close },
+    // 18 tired, eye bags, coffee
+    { id: 'av18', g: 'n', svg: open() + `<path d="M52.2 49.4 h6.8 M64.1 49.4 h6.8" ${sw(INK, 2.8)}/><path d="M52.4 53.4 q3.2 2.4 6.4 0 M64.3 53.4 q3.2 2.4 6.4 0" ${sw('#7c6bd6', 2.1)}/><path d="M56.8 59.6 q4.8 -3.2 9.6 0" ${sw(INK, 2.8)}/><g transform="translate(86 71)"><path d="M-6.4 -7 h12.8 l-1.4 12.6 q-0.4 2.4 -2.8 2.4 h-4.4 q-2.4 0 -2.8 -2.4z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 -4.4 q4.6 0.4 3.6 4.4 q-1 3 -5 2.6" ${sw('#92400e', 1.5)}/><path d="M-5.6 -3 h11.2 l-0.4 4.2 h-10.4z" fill="#92400e"/><path d="M-2.6 -10 q-1.6 -2 0 -4 M2.2 -10 q-1.6 -2 0 -4" ${sw('#94a3b8', 1.4)}/></g>` + close },
+    // 19 thumbs-up bubble
+    { id: 'av19', g: 'n', svg: open() + dots() + smile + blush + `<g transform="translate(79 28)"><path d="M-9 -8.6 h18 q3 0 3 3 v8.4 q0 3 -3 3 h-7 l-5 5 v-5 h-6 q-3 0 -3 -3 v-8.4 q0 -3 3 -3z" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" stroke-linejoin="round"/><path d="M-4.6 2.4 v-5.2 h2.2 l2.4 -4.6 q1.8 0.2 1.8 2 v2 h3.4 q1.2 0.2 1 1.6 l-0.8 4.4 q-0.4 1.4 -1.6 1.4 h-6.4z" fill="#10b981" stroke="#047857" stroke-width="0.8" stroke-linejoin="round"/></g>` + close },
+    // 20 party
+    { id: 'av20', g: 'n', svg: open() + `<path d="M61.6 14 l-12.4 22 q12.4 4 24.8 0z" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" stroke-linejoin="round"/><path d="M55.2 25 l12.8 4.2 M52 31 l19.6 3.2" ${sw('#f9a8d4', 2)}/><circle cx="61.6" cy="14" r="3" fill="#facc15" stroke="#a16207" stroke-width="0.9"/><circle cx="43" cy="22" r="1.6" fill="#38bdf8"/><circle cx="82" cy="19" r="1.6" fill="#f43f5e"/><rect x="85" y="30" width="3.4" height="1.8" fill="#22c55e" transform="rotate(30 86 31)"/><rect x="40" y="31" width="3.4" height="1.8" fill="#f59e0b" transform="rotate(-30 41 32)"/>` + arch(EX[0], EY) + arch(EX[1], EY) + grin + blush + close },
+    // 21 angry-cute
+    { id: 'av21', g: 'n', svg: open() + dots() + `<path d="M50.6 42.4 l8.2 3.6 M72.6 42.4 l-8.2 3.6" ${sw(INK, 3)}/><path d="M56.4 59.4 q5.2 -4.6 10.4 0" ${sw(INK, 2.8)}/><ellipse cx="50.4" cy="54.4" rx="3.2" ry="2.3" fill="#f87171" opacity="0.85"/><ellipse cx="72.8" cy="54.4" rx="3.2" ry="2.3" fill="#f87171" opacity="0.85"/><g ${sw('#ef4444', 1.9)}><path d="M77 31 l3 -3 l-0.4 4 l3.6 -1.6 M44 31 l-3 -3 l0.4 4 l-3.6 -1.6"/></g>` + close },
+    // 22 headphones, cool
+    { id: 'av22', g: 'n', svg: open() + `<path d="M42.4 49 q-1.6 -22.6 19.2 -22.6 q20.8 0 19.2 22.6" fill="none" stroke="#1f2937" stroke-width="5.4" stroke-linecap="round"/><path d="M42.4 49 q-1.6 -22.6 19.2 -22.6 q20.8 0 19.2 22.6" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/><rect x="38" y="44.6" width="7.4" height="13" rx="3.4" fill="#ef4444" stroke="#1f2937" stroke-width="1.6"/><rect x="77.8" y="44.6" width="7.4" height="13" rx="3.4" fill="#ef4444" stroke="#1f2937" stroke-width="1.6"/>` + dots() + `<path d="M54.8 55 q8 6.6 14 -1.2" ${sw(INK, 2.9)}/>` + close },
+    // 23 stethoscope, caring wink
+    { id: 'av23', g: 'n', svg: open() + dot(EX[0]) + `<path d="M64.2 49.8 q3.3 -4 6.6 0" ${sw(INK, 2.9)}/>` + smile + `<path d="M46 60 q-3 10 5.4 13 q8 2.6 10.2 -4" ${sw('#475569', 2.4)}/><path d="M77 60 q3 10 -5.4 13 q-4 1.4 -7 0.4" ${sw('#475569', 2.4)}/><circle cx="61.6" cy="71" r="4.6" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/><circle cx="61.6" cy="71" r="1.6" fill="#64748b"/><circle cx="46" cy="60" r="1.8" fill="#334155"/><circle cx="77" cy="60" r="1.8" fill="#334155"/>` + close },
+    // 24 lab goggles, surprised
+    { id: 'av24', g: 'n', svg: open() + `<path d="M43.6 48 h-2.6 M79.6 48 h2.6" ${sw('#1d4ed8', 3)}/><rect x="47" y="42.4" width="29.2" height="13.4" rx="6.4" fill="#bae6fd" fill-opacity="0.6" stroke="#1d4ed8" stroke-width="2.4"/><path d="M61.6 43 v12" ${sw('#1d4ed8', 1.6)}/>` + dot(EX[0], 3.2) + dot(EX[1], 3.2) + `<ellipse cx="61.6" cy="61" rx="3.2" ry="3.9" fill="${INK}"/><path d="M50.6 46.6 q1.6 -1.6 4 -1.6" ${sw('#fff', 1.5)}/>` + close },
+    // 25 books on the head, focused
+    { id: 'av25', g: 'n', svg: open() + `<rect x="48.6" y="30" width="26" height="5.6" rx="1.2" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.1"/><rect x="51.6" y="24.2" width="21" height="5.8" rx="1.2" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.1"/><rect x="54" y="18.6" width="16.4" height="5.6" rx="1.2" fill="#22c55e" stroke="#14532d" stroke-width="1.1"/><path d="M50.6 32.6 h22 M53.6 27 h16 M56 21.4 h11.6" ${sw('#fff', 1)}/>` + dots() + `<path d="M51.6 44.6 l6.6 1.4 M71.6 44.6 l-6.6 1.4" ${sw(INK, 2.6)}/><path d="M57.4 56.6 h8.4" ${sw(INK, 2.8)}/>` + close },
+  ];
+  ARR.TOOTH = TOOTH; // the share image still draws this plain tooth
+  return ARR;
+})();
+  /* ============================================================================
+     v16: الدخول في أول التطبيق، السنة من حساب سِنّي، والدخلة.
+     كل ده اختياري: اللي بيدوس «كمّل من غير حساب» بيدخل عادي وكل حاجة على جهازه،
+     زي الأول بالظبط، ومن غير نت.
+     ========================================================================== */
+  var SP_LS = 'qb.v3.splash';
+  if (typeof bank.guest !== 'boolean') bank.guest = false;
+  if (typeof bank.mode !== 'string') bank.mode = 'in';
+  var BP = { year: 0, avatar: '', skin: 'senny', owned: [], name: '', ready: false, busy: false };
+  var FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe-vw4bKoJhjmiKdfTwF7dNVwyBw75vbFuaz5v48YLd9exg0w/viewform?usp=publish-editor';
+  var SENNY_IG = 'https://www.instagram.com/senny.app';
+
+  function bankGate() { return !bankLinked() && bank.guest !== true; }
+  function bankGuestOn() { bank.guest = true; save(BANK_LS, bank); S.splash = false; S.tab = 'home'; S.view = 'home'; render(); }
+  function bankLockedYear() { return (bankLinked() && BP.ready && BP.year) ? BP.year : 0; }
+
+  // السنة والأفاتار والثيم: قراءة من حساب سِنّي، ومفيش أي كتابة على حسابه
+  function bankReadProfile(cb) {
+    if (!bankLinked()) { if (cb) cb(); return; }
+    if (BP.busy) { if (cb) cb(); return; }
+    BP.busy = true;
+    var done = 0;
+    var tick = function () {
+      if (++done < 2) return;
+      BP.busy = false; BP.ready = true;
+      try { bankModeApply(); } catch (eM) { /* ignore */ }
+      var y = bankLockedYear();
+      if (y && ui.year !== y) { ui.year = y; saveUI(); }
+      render();
+      if (cb) cb();
+    };
+    try {
+      BC.db.collection('planner_states').doc(BC.user.uid).get().then(function (sn) {
+        var st = (sn && sn.exists && (sn.data() || {}).state) || {};
+        var pr = st.profile || {};
+        BP.year = +pr.year || 0;
+        BP.readOk = true;
+        var umR = st.uiMode;
+        if (umR && (umR.v === 'dark' || umR.v === 'light')) { BP.mode = umR.v; BP.modeAt = +umR.at || 0; }
+        if (!BP.year) { var pdP = pendGet(); if (pdP) { BP.year = pdP.year; BP.name = pdP.name; bankWriteProfile(pdP); } }
+        BP.avatar = String(pr.avatar || '');
+        BP.name = String(pr.name || '');
+        if (st.skin) BP.skin = String(st.skin);
+        tick();
+      }).catch(tick);
+    } catch (e) { tick(); }
+    try {
+      BC.db.collection('stars').doc(BC.user.uid).get().then(function (sn) {
+        var d = (sn && sn.exists && sn.data()) || {};
+        BP.owned = Array.isArray(d.owned) ? d.owned.slice(0, 200) : [];
+        tick();
+      }).catch(tick);
+    } catch (e) { tick(); }
+  }
+
+  /* ---------- v18: الاسم والجامعة والسنة (نفس حقول سِنّي) ---------- */
+  var PEND_LS = 'qb.v3.pend';
+  var REG = { uni: '', year: 0 };
+  var UNIS = [{ id: 'cu', ar: 'جامعة القاهرة', en: 'Cairo University' }, { id: 'other', ar: 'جامعة أخرى', en: 'Other university' }];
+  var YEARS_AR = ['أولى', 'تانية', 'تالتة', 'رابعة', 'خامسة', 'امتياز'];
+  var YEARS_EN = ['1st', '2nd', '3rd', '4th', '5th', 'Internship'];
+  function pendGet() { try { var p = JSON.parse(localStorage.getItem(PEND_LS) || 'null'); return (p && p.year && p.uni) ? p : null; } catch (e) { return null; } }
+  function pendSet(p) { try { if (p) localStorage.setItem(PEND_LS, JSON.stringify(p)); else localStorage.removeItem(PEND_LS); } catch (e) { /* ignore */ } }
+  function regUniHtml() {
+    return UNIS.map(function (u) {
+      return '<button type="button" class="' + (REG.uni === u.id ? 'on' : '') + '" data-act="reg-uni" data-u="' + esc(u.id) + '">' + esc(isEn() ? u.en : u.ar) + '</button>';
+    }).join('');
+  }
+  function regLoadUnis() {
+    bankEnsure(function (err) {
+      if (err || !BC.db) return;
+      BC.db.collection('config').doc('universities').get().then(function (d) {
+        var names = (d.exists ? (d.data() || {}) : {}).names || {};
+        var extra = Object.keys(names).filter(function (id) { return id !== 'cu' && id !== 'other'; }).map(function (id) {
+          return { id: id, ar: String((names[id] || {}).ar || id), en: String((names[id] || {}).en || id) };
+        });
+        UNIS = UNIS.slice(0, 2).concat(extra);
+        var el = document.getElementById('runis'); if (el) el.innerHTML = regUniHtml();
+      }).catch(function () { /* the two base universities stay */ });
+    });
+  }
+  function regFields(prefName) {
+    var yrs = isEn() ? YEARS_EN : YEARS_AR;
+    return '<div class="afield"><label>' + L('الاسم', 'Name') + '</label>' +
+      '<input class="tin" id="rname" type="text" maxlength="40" autocomplete="name" placeholder="' + L('اسمك', 'Your name') + '" value="' + esc(prefName || '') + '"></div>' +
+      '<div class="rlbl">' + L('اختار جامعتك', 'Choose your university') + '</div>' +
+      '<div class="rgrid two" id="runis">' + regUniHtml() + '</div>' +
+      '<div class="rlbl">' + L('اختار فرقتك', 'Pick your year') + '</div>' +
+      '<div class="rgrid" id="ryears">' + yrs.map(function (y, i) {
+        return '<button type="button" class="' + (REG.year === i + 1 ? 'on' : '') + '" data-act="reg-year" data-y="' + (i + 1) + '">' + esc(y) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="muted sml" style="margin-top:8px;line-height:1.7">' + L('اختار سنتك بعناية، مش هتقدر تغيرها من التطبيق بعد كده.', 'Choose your year carefully. You cannot change it in the app later.') + '</div>';
+  }
+  function regPick(kind, el) {
+    var box = el.parentNode, bs = box.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.remove('on');
+    el.classList.add('on');
+    if (kind === 'uni') REG.uni = el.getAttribute('data-u'); else REG.year = +el.getAttribute('data-y');
+  }
+  function regRead(errFn) {
+    var nm = (document.getElementById('rname') || {}).value || '';
+    nm = nm.trim().slice(0, 40);
+    if (!nm || !REG.uni || !REG.year) { errFn(L('اكتب اسمك واختار جامعتك وفرقتك', 'Enter your name and pick your university and year')); return null; }
+    return { name: nm, uni: REG.uni, year: REG.year };
+  }
+  // نفس الدوك اللي سِنّي بيقرا منه (planner_states/{uid}.state.profile). بنكتب بس لو مفيش سنة متسجلة،
+  // ومفيش أي حاجة تانية بتتغير. القواعد بتطلب إيميل متأكد منه، فلو لسه مش متأكد بنسيبه محفوظ ونكتبه بعدين.
+  function bankWriteProfile(pd, cb) {
+    cb = cb || function () {};
+    if (!bankLinked() || !pd) return cb(false);
+    var u = BC.user;
+    function go() {
+      BC.db.collection('planner_states').doc(u.uid).get().then(function (sn) {
+        var st = (sn && sn.exists && (sn.data() || {}).state) || {};
+        var pr = st.profile || {};
+        if (pr.year) { pendSet(null); BP.year = +pr.year || BP.year; return cb(true); }
+        return BC.db.collection('planner_states').doc(u.uid).set(
+          { state: { profile: { name: pd.name, year: pd.year, uni: pd.uni, onboarded: false, avatar: '' } }, updatedAt: Date.now() },
+          { merge: true }).then(function () { pendSet(null); BP.year = pd.year; BP.name = pd.name; cb(true); });
+      }).catch(function () { cb(false); });
+    }
+    if (u.emailVerified) return go();
+    u.reload().then(function () { if (BC.auth.currentUser && BC.auth.currentUser.emailVerified) { u = BC.auth.currentUser; go(); } else cb(false); }).catch(function () { cb(false); });
+  }
+  function needComplete() { return bankLinked() && BP.readOk && !BP.year && !pendGet(); }
+  function viewComplete() {
+    var pre = (BP.name || (BC.user && BC.user.displayName) || '').split(' ')[0];
+    return '<div class="authwrap"><div class="authcard">' +
+      '<span class="amark brand">' + brandMark() + '</span>' +
+      '<h2>' + L('كمّل بياناتك', 'Finish your details') + '</h2>' +
+      '<div class="asub muted">' + L('نفس بيانات سِنّي، عشان حسابك يبقى واحد في التطبيقين.', 'The same details as سِنّي, so your account is one in both apps.') + '</div>' +
+      '<div class="card" style="padding:18px"><div class="aerr" id="aerr" style="display:none"></div>' + regFields(pre) +
+      '<button type="button" class="btn wide" style="margin-top:14px" data-act="reg-save">' + L('حفظ وكمّل', 'Save and continue') + '</button></div></div></div>';
+  }
+  function regSave() {
+    var pd = regRead(authErr); if (!pd) return;
+    pendSet(pd); BP.year = pd.year; BP.name = pd.name;
+    bankWriteProfile(pd, function (ok) {
+      if (!ok) toast(L('اتحفظت. أكّد الإيميل من الرسالة اللي وصلتلك وهتتسجل تلقائي.', 'Saved. Confirm your email from the message we sent and it will be recorded automatically.'));
+      var y = bankLockedYear(); if (y && ui.year !== y) { ui.year = y; saveUI(); }
+      render();
+    });
+  }
+
+  /* ---------- v19: الوضع (فاتح/غامق) مشترك مع سِنّي ----------
+     بيتخزن في نفس دوك planner_states/{uid} جوّه state.uiMode = {v, at}. القواعد الحالية بتسمح بيه
+     (state map من غير أي قيد على الحقل ده). آخر كتابة بتكسب (at)، والقيمة اللي زي المعروضة مبتكتبش.
+     الضيف: الوضع على جهازه بس ومفيش أي كتابة. */
+  function bankModeApply() {
+    if (!bankLinked() || !BP.readOk) return;
+    var cv = BP.mode, ca = +BP.modeAt || 0, la = +ui.tat || 0;
+    if (cv && ca > la) {
+      ui.tat = ca; ui.tset = 1;
+      if (cv !== ui.theme) { ui.theme = cv; saveUI(); applyUI(); render(); } else saveUI();
+    } else if (cv && ui.tset && la > ca && ui.theme !== cv) {
+      bankModeWrite(ui.theme, la); // اتغير هنا وإنت أوفلاين: نكتبه
+    }
+  }
+  function bankModeWrite(v, at) {
+    if (!bankLinked() || !BP.readOk || (v !== 'dark' && v !== 'light')) return;
+    if (BP.mode === v && (+BP.modeAt || 0) >= at) return; // نفس القيمة: مفيش كتابة
+    var u = BC.user;
+    function go() {
+      BC.db.collection('planner_states').doc(u.uid).set(
+        { state: { uiMode: { v: v, at: at } }, updatedAt: Date.now() }, { merge: true })
+        .then(function () { BP.mode = v; BP.modeAt = at; }).catch(function () { /* القواعد أو النت: يفضل محلي */ });
+    }
+    if (u.emailVerified) return go();
+    u.reload().then(function () { if (BC.auth.currentUser && BC.auth.currentUser.emailVerified) { u = BC.auth.currentUser; go(); } }).catch(function () {});
+  }
+  var modePulled = 0;
+  function bankModePull() {
+    if (!bankLinked() || !BP.readOk || Date.now() - modePulled < 4000) return;
+    modePulled = Date.now();
+    try {
+      BC.db.collection('planner_states').doc(BC.user.uid).get().then(function (sn) {
+        var um = ((sn && sn.exists && (sn.data() || {}).state) || {}).uiMode;
+        if (um && (um.v === 'dark' || um.v === 'light')) { BP.mode = um.v; BP.modeAt = +um.at || 0; bankModeApply(); }
+      }).catch(function () {});
+    } catch (e) { /* ignore */ }
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') bankModePull(); });
+  window.addEventListener('focus', function () { bankModePull(); });
+
+  /* ---------- شاشة الدخول ---------- */
+  function authErr(msg) {
+    var e = document.getElementById('aerr');
+    if (e) { e.textContent = msg; e.style.display = 'block'; }
+    else toast(msg);
+  }
+  function viewAuth() {
+    var isNew = bank.mode === 'new';
+    return '<div class="authwrap"><div class="authcard">' +
+      '<span class="amark brand">' + brandMark() + '</span>' +
+      '<h2>' + L('بنك الأسئلة', 'Question bank') + '</h2>' +
+      '<div class="asub muted">' + L('ادخل بحساب سِنّي عشان نجومك وسنتك يفضلوا معاك، أو كمّل من غير حساب وكل حاجة تفضل على جهازك.',
+        'Sign in with your سِنّي account so your stars and year follow you, or continue without an account and everything stays on this device.') + '</div>' +
+      '<div class="card" style="padding:18px">' +
+      '<div class="atabs"><button type="button" class="' + (isNew ? '' : 'on') + '" data-act="auth-mode" data-v="in">' + L('دخول', 'Sign in') + '</button>' +
+      '<button type="button" class="' + (isNew ? 'on' : '') + '" data-act="auth-mode" data-v="new">' + L('حساب جديد', 'Create account') + '</button></div>' +
+      '<div class="aerr" id="aerr" style="display:none"></div>' +
+      '<div class="afield"><label>' + L('الإيميل', 'Email') + '</label>' +
+      '<input class="tin" id="aemail" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com"></div>' +
+      '<div class="afield"><label>' + L('الباسورد', 'Password') + '</label>' +
+      '<input class="tin" id="apass" type="password" dir="ltr" autocomplete="' + (isNew ? 'new-password' : 'current-password') + '" placeholder="password"></div>' +
+      (isNew ? regFields('') : '') +
+      '<button type="button" class="btn wide" style="margin-top:' + (isNew ? '14' : '6') + 'px" data-act="' + (isNew ? 'auth-create' : 'auth-in') + '">' + L(isNew ? 'اعمل الحساب' : 'دخول', isNew ? 'Create account' : 'Sign in') + '</button>' +
+      '<div class="adiv">' + L('أو', 'or') + '</div>' +
+      '<button type="button" class="btn ghost wide" data-act="auth-google">' + L('دخول بـ Google', 'Continue with Google') + '</button>' +
+      (isNew ? '' : '<button type="button" class="btn ghost wide" style="margin-top:8px;font-size:12.5px" data-act="auth-reset">' + L('نسيت الباسورد؟', 'Forgot your password?') + '</button>') +
+      '</div>' +
+      '<button type="button" class="aguest" data-act="auth-guest">' + L('كمّل من غير حساب', 'Continue without an account') + '</button>' +
+      '<div class="muted sml" style="text-align:center;margin-top:10px;line-height:1.8">' +
+      L('الحساب واحد في التطبيقين: نفس الإيميل بيشتغل هنا وفي سِنّي.', 'One account for both apps: the same email works here and in سِنّي.') + '</div>' +
+      '</div></div>';
+  }
+  function authGo(kind) {
+    var em = document.getElementById('aemail'), pw = document.getElementById('apass');
+    var e = em ? em.value.trim() : '', p = pw ? pw.value : '';
+    if (!e || !p) return authErr(L('اكتب الإيميل والباسورد', 'Enter your email and password'));
+    if (kind === 'new' && p.length < 6) return authErr(L('الباسورد لازم ٦ حروف على الأقل', 'Password must be at least 6 characters'));
+    var pdN = null;
+    if (kind === 'new') { pdN = regRead(authErr); if (!pdN) return; }
+    bankEnsure(function (err) {
+      if (err) return authErr(L('محتاج نت عشان تدخل بحسابك. تقدر تكمل من غير حساب.', 'You need internet to sign in. You can continue without an account.'));
+      if (pdN) pendSet(pdN); // before the account exists, so the first profile read already finds it
+      var pr = (kind === 'new') ? BC.auth.createUserWithEmailAndPassword(e, p) : BC.auth.signInWithEmailAndPassword(e, p);
+      pr.then(function () {
+        if (pdN) {
+          try { BC.auth.currentUser.sendEmailVerification(); } catch (eV) { /* the app can resend later */ }
+          try { BC.auth.currentUser.updateProfile({ displayName: pdN.name }); } catch (eN) { /* optional */ }
+        }
+        authOk();
+      }).catch(function (x) {
+        if (pdN) pendSet(null);
+        var c = (x && x.code) || '';
+        authErr(/wrong-password|invalid-credential|invalid-login/i.test(c) ? L('الباسورد غلط', 'Wrong password')
+          : /user-not-found/i.test(c) ? L('مفيش حساب بالإيميل ده. جرّب «حساب جديد».', 'No account with that email. Try Create account.')
+            : /email-already-in-use/i.test(c) ? L('الإيميل ده عليه حساب بالفعل. جرّب «دخول».', 'That email already has an account. Try Sign in.')
+              : /weak-password/i.test(c) ? L('الباسورد ضعيف', 'That password is too weak')
+                : /invalid-email/i.test(c) ? L('الإيميل مش مظبوط', 'That email does not look right')
+                  : /too-many/i.test(c) ? L('محاولات كتير، جرّب بعد شوية', 'Too many tries, try again later')
+                    : L('معرفتش أدخل. جرّب تاني أو كمّل من غير حساب.', 'Could not sign in. Try again or continue without an account.'));
+      });
+    });
+  }
+  function authGoogle() {
+    bankEnsure(function (err) {
+      if (err) return authErr(L('محتاج نت عشان تدخل بـ Google', 'You need internet for Google sign-in'));
+      var pv = new window.firebase.auth.GoogleAuthProvider();
+      BC.auth.signInWithPopup(pv).then(function () { authOk(); }).catch(function () {
+        authErr(L('دخول Google مظبطش. جرّب الإيميل والباسورد.', 'Google sign-in did not work. Try email and password.'));
+      });
+    });
+  }
+  function authReset() {
+    var em = document.getElementById('aemail');
+    var e = em ? em.value.trim() : '';
+    if (!e) return authErr(L('اكتب إيميلك الأول', 'Type your email first'));
+    bankEnsure(function (err) {
+      if (err) return authErr(L('محتاج نت عشان نبعت اللينك', 'You need internet for that'));
+      BC.auth.sendPasswordResetEmail(e).then(function () {
+        authErr(L('بعتنا لينك تغيير الباسورد على إيميلك.', 'We sent a password reset link to your email.'));
+      }).catch(function () { authErr(L('معرفتش أبعت اللينك', 'Could not send the link')); });
+    });
+  }
+  function authOk() {
+    bank.guest = false; bank.reported = false; save(BANK_LS, bank);
+    S.splash = false; S.tab = 'home'; S.view = 'home';
+    toast(L('اتصلت بحساب سِنّي', 'Signed in to سِنّي'));
+    bankReadProfile();
+    if (bank.correct >= 100 && !bank.reported) bankReport();
+  }
+
+
+  /* ---------- v20: الدخلة. شِل واحد + تلات تصاميم. SPLASH_VARIANT بيحدد الشغال، والباقيين مبيتشغلوش خالص. ---------- */
+  var QBSplash = (function () {
+    var SPLASH_VARIANT = 'C'; // 'A' = ورقة الإجابة، 'B' = النجوم، 'C' = الكروت
+    var C = function (x) { return Math.max(0, Math.min(1, x)); };
+    var E = function (t, a, b) { return C((t - a) / (b - a)); };
+    var eo = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var eio = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var back = function (x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+    var lerp = function (a, b, k) { return a + (b - a) * k; };
+    function rng(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+    function $(i) { return document.getElementById(i); }
+    function gate(t) { return Math.min(E(t, 0, .4), 1 - E(t, 5.05, 5.6)); }
+    function enter(el, t, a, b, dy, sc) { var k = E(t, a, b), bk = back(k); el.style.opacity = eo(k) * (1 - E(t, 5.05, 5.6)); el.style.transform = 'translateY(' + ((1 - eo(k)) * dy) + 'px) scale(' + (sc ? (1 - sc) + sc * bk : 1) + ')'; }
+    function shine(sh, t) { sh.style.left = (-90 + 520 * E(t, 4.1, 4.9)) + 'px'; }
+    var ROOT = null, raf = 0, t0 = 0, seekFn = null, HOLD = 4.7;
+    var MARK = {};
+    var VAR = {};
+    MARK['A'] = "\n<div class=\"spabs\" style=\"left:-80px;top:560px;width:300px;height:300px;background:radial-gradient(circle,rgba(13,148,136,.18),transparent 65%)\"></div>\n<div id=\"splogo\" class=\"spabs\" style=\"left:137px;top:56px;width:156px;height:156px\">\n <svg width=\"156\" height=\"156\" viewBox=\"0 0 156 156\" style=\"position:absolute;inset:0;transform:rotate(-90deg)\">\n  <defs><linearGradient id=\"sprg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2dd4bf\"/><stop offset=\"1\" stop-color=\"#38bdf8\"/></linearGradient></defs>\n  <circle cx=\"78\" cy=\"78\" r=\"72\" fill=\"none\" stroke=\"rgba(255,255,255,.08)\" stroke-width=\"4\"/>\n  <circle id=\"spring\" cx=\"78\" cy=\"78\" r=\"72\" fill=\"none\" stroke=\"url(#sprg)\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-dasharray=\"452.4\" stroke-dashoffset=\"452.4\"/></svg>\n <img id=\"spicon\" src=\"icon-512.png\" style=\"position:absolute;left:21px;top:21px;width:114px;height:114px;border-radius:30px;box-shadow:0 18px 40px -16px rgba(13,148,136,.8)\">\n</div>\n<div id=\"spsparks\"></div>\n<h1 class=\"spt\" id=\"spttl\" style=\"top:228px\">@@TITLE@@</h1>\n<div class=\"spsub2\" id=\"spsb\" style=\"top:276px\">@@SUB@@</div>\n<div id=\"spsheet\" class=\"spabs\" style=\"left:50px;top:326px;width:330px;height:330px;border-radius:24px;padding:14px 16px;direction:ltr;\n background:linear-gradient(180deg,#0e2220,#0a1819);border:1px solid rgba(45,212,191,.34);box-shadow:0 24px 50px -24px rgba(0,0,0,.9),0 0 40px -18px rgba(45,212,191,.5);overflow:hidden\">\n <div id=\"sphdr\" style=\"display:flex;height:26px;align-items:center;font:800 11px 'Manrope';color:#6f9a99;letter-spacing:1px\"></div>\n <div id=\"sprows\"></div>\n <div id=\"spsweep\" class=\"spabs\" style=\"top:0;bottom:0;width:120px;left:-160px;background:linear-gradient(100deg,transparent,rgba(153,246,228,.22),transparent);transform:skewX(-16deg)\"></div>\n</div>\n<div class=\"sppill\" id=\"sppill\" style=\"top:688px\"><span style=\"font-size:18px\">&#11088;</span><b id=\"spn\">0</b><span>@@LINE@@</span></div>\n<button class=\"spbtn\" data-act=\"splash-go\" id=\"spbtn\" style=\"top:772px\">@@GO@@<i id=\"spsh\"></i></button>\n";
+    VAR['A'] = function () {
+      const ANS=[2,0,3,1,2,2,0,3,1,0],TS=ANS.map((_,i)=>0.35+2.55*Math.pow(i/9,0.82));
+      const hdr=$('sphdr'),rows=$('sprows');
+      hdr.innerHTML='<span style="width:34px"></span>'+['A','B','C','D'].map(l=>'<span style="width:58px;text-align:center">'+l+'</span>').join('')+'<span style="flex:1"></span>';
+      ANS.forEach((a,i)=>{const r=document.createElement('div');r.style.cssText='display:flex;align-items:center;height:28px';
+       r.innerHTML='<span style="width:34px;font:800 12px Manrope;color:#6f9a99">'+String(i+1).padStart(2,'0')+'</span>'+[0,1,2,3].map(j=>'<span style="width:58px;display:flex;justify-content:center"><i class="spbb" data-r="'+i+'" data-c="'+j+'" style="display:block;width:19px;height:19px;border-radius:50%;border:1.6px solid #2b5558"></i></span>').join('')+'<span class="sptk" style="flex:1;text-align:right;color:#34d399;font:900 15px Cairo">&#10003;</span>';rows.appendChild(r)});
+      const bbs=[...ROOT.querySelectorAll('.spbb')],tks=[...ROOT.querySelectorAll('.sptk')];
+      const SP=[];const R=rng(7);const sp=$('spsparks');for(let i=0;i<18;i++){const s=document.createElement('div');s.className='spabs';s.textContent='\u2605';s.style.cssText='left:208px;top:126px;font-size:'+(9+R()*10)+'px;color:'+(i%3?'#99f6e4':'#fb7185')+';opacity:0';sp.appendChild(s);SP.push({s,a:i/18*6.283+R()*.3,d:90+R()*110})}
+      function seek(t){
+       const g=gate(t),out=1-E(t,5.05,5.6);
+       const prog=E(t,.35,3.1);
+       $('spring').style.strokeDashoffset=452.4*(1-prog);
+       const pk=E(t,3.1,3.55);$('spicon').style.transform='scale('+(1+.12*Math.sin(Math.PI*pk))+')';
+       $('splogo').style.opacity=g;$('spsheet').style.opacity=g;
+       $('spsheet').style.transform='translateY('+((1-eo(E(t,0,.5)))*30)+'px)';
+       bbs.forEach(b=>{const i=+b.dataset.r,j=+b.dataset.c;if(ANS[i]!==j){b.style.opacity=1;return}
+        const k=E(t,TS[i],TS[i]+.22),s=k<=0?1:(.5+.5*back(k))*1.0;b.style.background=k>0?'radial-gradient(circle,#5eead4,#0d9488)':'transparent';b.style.borderColor=k>0?'#2dd4bf':'#2b5558';b.style.transform='scale('+(k>0?(.4+.6*back(k)):1)+')';b.style.boxShadow=k>0?'0 0 '+(10*(1-E(t,TS[i]+.2,TS[i]+.7)))+'px #2dd4bf':'none'});
+       tks.forEach((e,i)=>{const k=E(t,TS[i]+.12,TS[i]+.34);e.style.opacity=k;e.style.transform='scale('+(.5+.5*back(k))+')'});
+       $('spsweep').style.left=(-160+560*E(t,3.2,4.1))+'px';
+       $('spn').textContent=Math.round(100*prog);
+       enter($('sppill'),t,.3,.8,16);
+       enter($('spttl'),t,3.15,3.75,16);enter($('spsb'),t,3.3,3.9,12);
+       enter($('spbtn'),t,3.55,4.05,30,.12);shine($('spsh'),t);
+       SP.forEach(o=>{const k=E(t,3.1,4.0);const d=o.d*eo(k);o.s.style.opacity=(k>0&&k<1)?(1-k)*1.0:0;o.s.style.transform='translate('+Math.cos(o.a)*d+'px,'+Math.sin(o.a)*d+'px) rotate('+(k*180)+'deg)'});
+      }
+      return seek;
+    };
+    MARK['B'] = "\n<div id=\"spdust\"></div>\n<svg id=\"spsv\" class=\"spabs\" style=\"left:0;top:0\" width=\"430\" height=\"932\" viewBox=\"0 0 430 932\">\n <defs><radialGradient id=\"sptg\" cx=\".3\" cy=\".25\" r=\".9\"><stop offset=\"0\" stop-color=\"#2dd4bf\"/><stop offset=\"1\" stop-color=\"#0d9488\"/></radialGradient>\n <filter id=\"spgl\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\"><feGaussianBlur stdDeviation=\"6\"/></filter></defs>\n <g id=\"spseg\"></g>\n <g id=\"sppaper\" opacity=\"0\"><rect id=\"sppr\" x=\"107\" y=\"190\" width=\"216\" height=\"280\" rx=\"26\" fill=\"#0e2220\" stroke=\"#2dd4bf\" stroke-opacity=\".5\" stroke-width=\"2\"/>\n  <rect x=\"107\" y=\"190\" width=\"216\" height=\"280\" rx=\"26\" fill=\"none\" stroke=\"#2dd4bf\" stroke-width=\"6\" opacity=\".25\" filter=\"url(#spgl)\"/>\n  <g id=\"spbars\"><rect x=\"140\" y=\"248\" width=\"150\" height=\"12\" rx=\"6\" fill=\"#99f6e4\" opacity=\".4\"/><rect x=\"140\" y=\"282\" width=\"150\" height=\"12\" rx=\"6\" fill=\"#99f6e4\" opacity=\".4\"/><rect x=\"140\" y=\"316\" width=\"100\" height=\"12\" rx=\"6\" fill=\"#99f6e4\" opacity=\".4\"/></g>\n  <circle id=\"spdot\" cx=\"158\" cy=\"410\" r=\"13\" fill=\"#fb7185\"/></g>\n <g id=\"spstars\"></g>\n <g id=\"spbadge\" opacity=\"0\"><circle cx=\"316\" cy=\"462\" r=\"34\" fill=\"url(#sptg)\" stroke=\"#99f6e4\" stroke-opacity=\".6\" stroke-width=\"3\"/>\n  <g transform=\"translate(316 462) scale(.058) translate(-256 -256)\"><path d=\"M256 86c-60-37-139-14-152 65-11 60 18 101 32 157 14 60 28 129 65 129 32 0 32-64 55-64s23 64 55 64c37 0 51-69 65-129 14-56 43-97 32-157-13-79-92-102-152-65z\" fill=\"#fff\"/></g></g>\n</svg>\n<h1 class=\"spt\" id=\"spttl\" style=\"top:530px\">@@TITLE@@</h1>\n<div class=\"spsub2\" id=\"spsb\" style=\"top:578px\">@@SUB@@</div>\n<div class=\"sppill\" id=\"sppill\" style=\"top:660px\"><span style=\"font-size:18px\">&#11088;</span><b id=\"spn\">0</b><span>@@LINE@@</span></div>\n<button class=\"spbtn\" data-act=\"splash-go\" id=\"spbtn\" style=\"top:772px\">@@GO@@<i id=\"spsh\"></i></button>\n";
+    VAR['B'] = function () {
+      const NS='http://www.w3.org/2000/svg';
+      // targets: 64 on the rounded sheet outline, 36 on three bars
+      const X0=107,Y0=190,W=216,H=280,RR=26;
+      function rrPoint(s){const p=2*(W-2*RR)+2*(H-2*RR)+2*Math.PI*RR;let d=s*p;const segs=[[W-2*RR,'t'],[Math.PI*RR/2,'c1'],[H-2*RR,'r'],[Math.PI*RR/2,'c2'],[W-2*RR,'b'],[Math.PI*RR/2,'c3'],[H-2*RR,'l'],[Math.PI*RR/2,'c4']];
+       for(const [l,k] of segs){if(d<=l){const u=d/l;
+        if(k==='t')return[X0+RR+u*(W-2*RR),Y0];if(k==='r')return[X0+W,Y0+RR+u*(H-2*RR)];if(k==='b')return[X0+W-RR-u*(W-2*RR),Y0+H];if(k==='l')return[X0,Y0+H-RR-u*(H-2*RR)];
+        const a=u*Math.PI/2;if(k==='c1')return[X0+W-RR+RR*Math.sin(a),Y0+RR-RR*Math.cos(a)];if(k==='c2')return[X0+W-RR+RR*Math.cos(a),Y0+H-RR+RR*Math.sin(a)];if(k==='c3')return[X0+RR-RR*Math.sin(a),Y0+H-RR+RR*Math.cos(a)];return[X0+RR-RR*Math.cos(a),Y0+RR-RR*Math.sin(a)]}d-=l}return[X0+RR,Y0]}
+      const T=[];for(let i=0;i<64;i++)T.push(rrPoint(i/64));
+      [[140,248,150],[140,282,150],[140,316,100]].forEach(b=>{for(let i=0;i<12;i++)T.push([140+i*(b[2]/11),b[1]+6])});
+      T.forEach((p,i)=>{if(i<64)return;});
+      const R=rng(11);const order=T.map((_,i)=>i).sort(()=>R()-.5);
+      const S=T.map((p,i)=>{const a=R()*6.283,d=330+R()*260;return{tx:p[0],ty:p[1],sx:215+Math.cos(a)*d,sy:360+Math.sin(a)*d*1.2,t:.25+2.7*order.indexOf(i)/99,sz:2.6+R()*2.2,ph:R()*6.28,cv:(R()-.5)*160}});
+      const g=$('spstars'),sg=$('spseg');
+      const star=(r)=>'M0 '+(-r)+' Q0 0 '+r+' 0 Q0 0 0 '+r+' Q0 0 '+(-r)+' 0 Q0 0 0 '+(-r)+'Z';
+      S.forEach(o=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',star(o.sz*2));p.setAttribute('fill',R()>.8?'#fb7185':'#99f6e4');g.appendChild(p);o.el=p});
+      const L=[];for(let i=0;i<64;i++)L.push([i,(i+1)%64]);[[64,75],[76,87],[88,99]].forEach(r=>{for(let i=r[0];i<r[1];i++)L.push([i,i+1])});
+      L.forEach(l=>{const e=document.createElementNS(NS,'line');e.setAttribute('stroke','#2dd4bf');e.setAttribute('stroke-linecap','round');sg.appendChild(e);l.el=e});
+      const dust=$('spdust');const Rd=rng(5);for(let i=0;i<34;i++){const d=document.createElement('i');d.className='spabs';const s=1+Rd()*2;d.style.cssText='left:'+Rd()*430+'px;top:'+Rd()*932+'px;width:'+s+'px;height:'+s+'px;border-radius:50%;background:#99f6e4';dust.appendChild(d);Rd.d=Rd.d||[];Rd.d.push([d,Rd()*6.28])}
+      function seek(t){
+       const gt=gate(t);$('spsv').style.opacity=gt;
+       let landed=0;
+       S.forEach(o=>{const k=E(t,o.t,o.t+1.0),e=eo(k);if(k>=1)landed++;
+        const x=lerp(o.sx,o.tx,e)+Math.sin(k*3.14)*o.cv*(1-k)*0.5,y=lerp(o.sy,o.ty,e);
+        const tw=.65+.35*Math.sin(t*5+o.ph),fl=1+1.1*(1-E(t,o.t+.9,o.t+1.25))*(k>=1?1:0);
+        const hide=E(t,3.1,3.5);const bar=(S.indexOf(o)>=64)?1:0;
+        o.el.setAttribute('transform','translate('+x+' '+y+') scale('+(fl*(1-.6*hide*(bar?1:0)))+') rotate('+(k*90)+')');o.el.style.opacity=(k>0?1:0)*tw*(1-E(t,3.2,3.6)*0.0)});
+       L.forEach(l=>{const a=S[l[0]],b=S[l[1]];const k=Math.min(E(t,a.t+.95,a.t+1.3),E(t,b.t+.95,b.t+1.3));l.el.setAttribute('x1',a.tx);l.el.setAttribute('y1',a.ty);l.el.setAttribute('x2',b.tx);l.el.setAttribute('y2',b.ty);
+        l.el.setAttribute('stroke-width',1.2);l.el.style.opacity=k*.55*(1-E(t,3.1,3.5)*(l[0]>=64?0:0.4))});
+       const pk=E(t,3.05,3.6);$('sppaper').style.opacity=eo(pk);$('sppaper').setAttribute('transform','');
+       $('spbars').style.opacity=E(t,3.2,3.7);
+       const dd=back(E(t,3.35,3.75));$('spdot').setAttribute('r',13*dd);
+       const bd=back(E(t,3.45,3.95));$('spbadge').style.opacity=E(t,3.45,3.6);$('spbadge').setAttribute('transform','translate(316 462) scale('+bd+') translate(-316 -462)');
+       const fl2=Math.sin(t*1.6)*3;$('spsv').style.transform='translateY('+(E(t,3.2,5)*fl2)+'px)';
+       [...dust.children].forEach((d,i)=>{d.style.opacity=gt*(.2+.5*Math.abs(Math.sin(t*1.7+i)))});
+       $('spn').textContent=landed;
+       enter($('sppill'),t,.3,.8,16);enter($('spttl'),t,3.3,3.9,16);enter($('spsb'),t,3.45,4.05,12);enter($('spbtn'),t,3.65,4.15,30,.12);shine($('spsh'),t);
+      }
+      return seek;
+    };
+    MARK['C'] = "\n<div class=\"spabs\" style=\"left:215px;top:420px;width:520px;height:520px;margin-left:-260px;background:radial-gradient(circle,rgba(13,148,136,.20),transparent 62%)\"></div>\n<div id=\"spodo\" class=\"spabs\" style=\"left:0;top:70px;width:430px;height:150px;display:flex;justify-content:center;direction:ltr;gap:6px\"></div>\n<div class=\"spsub2\" id=\"splbl\" style=\"top:222px;font:800 15.5px Cairo;color:#e7f1f0\">@@LINE2@@ &#11088;</div>\n<div id=\"spdeck\" class=\"spabs\" style=\"left:0;top:270px;width:430px;height:360px;perspective:900px\"></div>\n<div id=\"splock\" class=\"spabs\" style=\"left:0;top:290px;width:430px;text-align:center\">\n <img src=\"icon-512.png\" style=\"width:104px;height:104px;border-radius:28px;box-shadow:0 18px 40px -16px rgba(13,148,136,.8)\">\n <div style=\"font:900 31px Cairo;margin-top:14px;background:linear-gradient(100deg,#fff,#99f6e4 60%,#5eead4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent\">@@TITLE@@</div>\n <div style=\"font:600 13.5px Cairo;color:var(--muted);margin-top:2px\">@@SUB@@</div></div>\n<div id=\"spsparks\"></div>\n<button class=\"spbtn\" data-act=\"splash-go\" id=\"spbtn\" style=\"top:772px\">@@GO@@<i id=\"spsh\"></i></button>\n";
+    VAR['C'] = function () {
+      const NC=7,TS=[.15,.8,1.35,1.8,2.15,2.45,2.7],DH=130;
+      // odometer
+      const odo=$('spodo');const cols=[];
+      for(let c=0;c<3;c++){const w=document.createElement('div');w.style.cssText='width:84px;height:'+DH+'px;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#142226,#0c171a);border:1px solid rgba(94,234,212,.3);box-shadow:0 14px 30px -16px rgba(0,0,0,.9);position:relative';
+       const s=document.createElement('div');s.style.cssText='position:absolute;left:0;right:0;top:0;will-change:transform';
+       for(let d=0;d<=10;d++){const e=document.createElement('div');e.style.cssText='height:'+DH+'px;display:flex;align-items:center;justify-content:center;font:800 92px Manrope;background:linear-gradient(180deg,#fff,#5eead4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent';e.textContent=d%10;s.appendChild(e)}
+       w.appendChild(s);odo.appendChild(w);cols.push({w,s})}
+      // deck
+      const deck=$('spdeck');const cards=[];const OPT=[1,3,0,2,1,0,3];
+      for(let k=0;k<NC;k++){const c=document.createElement('div');c.style.cssText='position:absolute;left:85px;top:6px;width:260px;height:340px;border-radius:24px;padding:18px;opacity:0;direction:ltr;background:linear-gradient(180deg,#0f1d20,#091114) padding-box,linear-gradient(150deg,rgba(94,234,212,.5),rgba(251,113,133,.22) 45%,rgba(255,255,255,.08) 75%) border-box;border:1.5px solid transparent;box-shadow:0 28px 50px -24px rgba(0,0,0,.95)';
+       c.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><span style="font:800 11px Manrope;color:#6f9a99;letter-spacing:1px">Q '+String(k+1).padStart(2,'0')+'</span><span style="width:46px;height:8px;border-radius:4px;background:#1d3a3d"></span></div>'+
+       '<div style="height:11px;width:92%;border-radius:6px;background:#254a4d;margin-bottom:9px"></div><div style="height:11px;width:100%;border-radius:6px;background:#254a4d;margin-bottom:9px"></div><div style="height:11px;width:58%;border-radius:6px;background:#254a4d;margin-bottom:20px"></div>'+
+       [0,1,2,3].map(j=>'<div class="spop" style="display:flex;align-items:center;gap:10px;height:42px;border-radius:13px;border:1.5px solid #234045;background:#13262a;margin-bottom:8px;padding:0 10px"><i style="width:22px;height:22px;border-radius:50%;border:1.5px solid #2b5558;font:800 10px Manrope;color:#6f9a99;display:grid;place-items:center;font-style:normal">'+'ABCD'[j]+'</i><span style="height:8px;flex:1;border-radius:4px;background:#1f3f42"></span></div>').join('');
+       deck.appendChild(c);cards.push({c,ops:[...c.querySelectorAll('.spop')],dir:k%2?1:-1})}
+      const SP=[];const R=rng(3);const spk=$('spsparks');for(let i=0;i<22;i++){const s=document.createElement('div');s.className='spabs';s.textContent='\u2605';s.style.cssText='left:208px;top:136px;font-size:'+(9+R()*11)+'px;color:'+(i%3?'#99f6e4':'#fb7185')+';opacity:0';spk.appendChild(s);SP.push({s,a:i/22*6.283+R()*.3,d:110+R()*150})}
+      function seek(t){
+       const gt=gate(t),out=1-E(t,5.05,5.6);
+       // value
+       let v=0;TS.forEach(ts=>{v+=eio(E(t,ts+.38,ts+.7))/NC*100});v=Math.min(100,v);
+       const ones=v%10,tens=Math.floor(v/10)%10+((ones>=9)?E(ones,9,10):0),hund=Math.floor(v/100)+((v%100>=99)?E(v%100,99,100):0);
+       const pos=[hund,tens,ones];cols.forEach((c,i)=>{c.s.style.transform='translateY('+(-pos[i]*DH)+'px)'});
+       odo.style.opacity=gt;odo.style.transform='translateY('+((1-eo(E(t,0,.5)))*24)+'px) scale('+(1+.07*Math.sin(Math.PI*E(t,3.35,3.9)))+')';
+       cols.forEach(c=>{c.w.style.borderColor='rgba(94,234,212,'+(.3+.5*E(t,3.35,3.7))+')';c.w.style.boxShadow='0 14px 30px -16px rgba(0,0,0,.9),0 0 '+(30*E(t,3.35,3.7)*out)+'px -6px rgba(45,212,191,.9)'});
+       enter($('splbl'),t,3.2,3.8,12);
+       cards.forEach((o,k)=>{const ts=TS[k];const ein=eo(E(t,ts,ts+.38)),ex=eio(E(t,ts+.78,ts+1.12));
+        const inY=(1-ein)*480,rot=(1-ein)*38;
+        const x=o.dir*ex*560,y=inY-ex*60,rz=o.dir*ex*26;
+        o.c.style.opacity=(E(t,ts,ts+.1)*(1-E(t,ts+1.0,ts+1.12)))*gt;
+        o.c.style.transform='translate('+x+'px,'+y+'px) rotateX('+rot+'deg) rotateZ('+rz+'deg) scale('+(.86+.14*ein)+')';
+        const pk=E(t,ts+.42,ts+.58);const ci=OPT[k];o.ops.forEach((op,j)=>{const on=(j===ci)&&pk>0;op.style.borderColor=on?'#34d399':'#234045';op.style.background=on?'rgba(52,211,153,.14)':'#13262a';
+         const i=op.firstChild;i.style.background=on?'#34d399':'transparent';i.style.borderColor=on?'#34d399':'#2b5558';i.style.color=on?'#04201a':'#6f9a99';i.textContent=on?'\u2713':'ABCD'[j];op.style.transform=on?'scale('+(1+.04*Math.sin(Math.PI*pk))+')':'none'})});
+       const lk=E(t,3.2,3.8);$('splock').style.opacity=eo(lk)*out;$('splock').style.transform='translateY('+((1-eo(lk))*26)+'px) scale('+(.92+.08*back(lk))+')';
+       enter($('spbtn'),t,3.55,4.05,30,.12);shine($('spsh'),t);
+       SP.forEach(o=>{const k=E(t,3.3,4.2);const d=o.d*eo(k);o.s.style.opacity=(k>0&&k<1)?(1-k):0;o.s.style.transform='translate('+Math.cos(o.a)*d+'px,'+Math.sin(o.a)*d*.8+'px) rotate('+(k*200)+'deg)'});
+      }
+      return seek;
+    };
+
+    function html() {
+      var v = MARK[SPLASH_VARIANT] || MARK.A;
+      var en = isEn();
+      v = v.replace(/@@TITLE@@/g, L('بنك الأسئلة', 'Question bank'))
+        .replace(/@@SUB@@/g, L('من سِنّي · أسئلة تدريب لكل المواد', 'by سِنّي · practice questions for every subject'))
+        .replace(/@@LINE2@@/g, L('إجابة صح في اليوم = 100 نجمة في سِنّي', 'correct answers a day = 100 stars in سِنّي'))
+        .replace(/@@LINE@@/g, L('إجابة صح في اليوم = 100 نجمة', 'correct answers a day = 100 stars'))
+        .replace(/@@GO@@/g, L('يلا نبدأ', "Let's start"));
+      return '<div id="splash"><div class="spstage" id="spstage" dir="' + (en ? 'ltr' : 'rtl') + '" style="direction:' + (en ? 'ltr' : 'rtl') + '">' + v + '</div></div>';
+    }
+    function fit() {
+      var st = document.getElementById('spstage'); if (!st) return false;
+      var k = Math.min(window.innerWidth / 430, window.innerHeight / 932);
+      st.style.transform = 'scale(' + k + ')';
+      return true;
+    }
+    function onResize() { if (!fit()) window.removeEventListener('resize', onResize); }
+    function mount() {
+      ROOT = document.getElementById('splash'); if (!ROOT) return;
+      var key = SPLASH_VARIANT in VAR ? SPLASH_VARIANT : 'A';
+      seekFn = VAR[key]();
+      fit(); window.addEventListener('resize', onResize);
+      if (!t0) t0 = performance.now();
+      cancelAnimationFrame(raf);
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still) { seekFn(HOLD); return; }
+      (function f() {
+        if (!document.getElementById('spstage')) return;
+        seekFn(Math.min((performance.now() - t0) / 1000, HOLD));
+        raf = requestAnimationFrame(f);
+      })();
+    }
+    return { html: html, mount: mount, variant: function () { return SPLASH_VARIANT; } };
+  })();
+
+  function viewSplash() { return QBSplash.html(); }
+
+
+  /* ---------- كارت تاسك ال100 في الهوم ---------- */
+  function homeTaskCard() {
+    bankRoll();
+    var n = Math.min(100, bank.correct || 0);
+    var pct = Math.round(n);
+    var sub = bank.reported
+      ? L('خلصت تاسك النهاردة · افتح سِنّي تستلم 100 نجمة', 'Today task is done · open سِنّي to collect 100 stars')
+      : L('اعملها عشان تكسب ستارز · النهاردة ' + ar(n) + ' من 100', 'Do it to earn stars · today ' + ar(n) + ' of 100');
+    return '<div class="card" style="margin-top:14px"><div class="task100">' +
+      '<div style="flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:var(--teal-bg);color:var(--teal-ink);display:grid;place-items:center;font-size:19px">&#11088;</div>' +
+      '<div class="grow" style="min-width:0">' +
+      '<div class="row" style="gap:8px;align-items:baseline"><b style="font-size:15px">' + L('تاسك النهاردة', "Today's task") + '</b>' +
+      '<span class="t100n" dir="ltr">' + ar(n) + '<small> / 100</small></span></div>' +
+      '<div class="muted sml" style="margin-top:4px">' + sub + '</div>' +
+      '<div class="t100bar"><i style="width:' + pct + '%"></i></div></div>' +
+      '<button type="button" class="btn sm" style="flex:0 0 auto" data-act="quick" data-mode="ten">' + L('ابدأ ١٠ أسئلة', 'Start 10') + '</button>' +
+      '</div></div>';
+  }
+
+  /* ---------- الحقوق ---------- */
+  function footerBlock() {
+    return '<div class="foot">' +
+      '<div class="fb">' + L('بنك الأسئلة · من سِنّي', 'Question bank · by سِنّي') + '</div>' +
+      '<div class="fr">' + L('الأسئلة للتدريب، مكتوبة بصياغة جديدة ومش منقولة من أوراق امتحانات.', 'Practice questions, written fresh and not copied from exam papers.') + '</div>' +
+      '<div class="fr">' + L('حساب سِنّي:', 'سِنّي account:') + ' <a href="' + SENNY_IG + '" target="_blank" rel="noopener">@senny.app</a>' +
+      ' · <a href="' + FEEDBACK_URL + '" target="_blank" rel="noopener">' + L('استفسارات وشكاوى', 'Questions & feedback') + '</a></div>' +
+      '<div class="fr">&copy; ٢٠٢٦ سِنّي</div></div>';
+  }
+
+  /* ---------- الأفاتار والثيمات (قراءة بس) ---------- */
+  function themeLabel(id) {
+    var m = { midnight: ['مذاكرة نص الليل', 'Midnight Study'], sakura: ['ساكورا', 'Sakura'], retro: ['ريترو تيرمينال', 'Retro Terminal'],
+      gold: ['الجرّاح الذهبي', 'Gold Surgeon'], desert: ['رمال الصحراء', 'Desert Sand'], winter: ['شتا سِنّي', 'Senny Winter'],
+      neon: ['نيون القاهرة', 'Neon Cairo'], galaxy: ['المجرة الوردي', 'Pink Galaxy'], ocean: ['المحيط العميق', 'Deep Ocean'],
+      paper: ['ورقة وقلم', 'Paper'], glitch: ['جليتش', 'Glitch'], rosegold: ['روز جولد', 'Rose Gold'] };
+    var t = m[id];
+    return t ? (isEn() ? t[1] : t[0]) : id;
+  }
+  function avatarCard() {
+    var av = (BP.avatar && typeof avatarById === 'function') ? avatarById(BP.avatar) : null;
+    var art = (av && av.svg) ? av.svg : '<span style="font-size:20px">&#128578;</span>';
+    var themes = BP.owned.filter(function (x) { return String(x).indexOf('theme_') === 0; })
+      .map(function (x) { return String(x).slice(6); });
+    var chips = '<span class="thchip' + (BP.skin === 'senny' ? ' on' : '') + '">' + L('سِنّي', 'Senny') + '</span>' +
+      themes.map(function (t) {
+        return '<span class="thchip' + (BP.skin === t ? ' on' : '') + '">' + esc(themeLabel(t)) + '</span>';
+      }).join('');
+    var who = BP.name ? esc(BP.name) : L('حسابك في سِنّي', 'Your سِنّي account');
+    return '<div class="card"><div class="row" style="gap:12px;align-items:flex-start">' +
+      '<div class="avbox">' + art + '</div>' +
+      '<div class="grow" style="min-width:0"><b style="font-size:15px">' + L('الأفاتار والثيمات', 'Avatar & themes') + '</b>' +
+      '<div class="muted sml" style="margin-top:3px;line-height:1.8">' +
+      L('اللي مختاره في سِنّي بيظهر هنا (' + who + '). التغيير من تطبيق سِنّي الأساسي.', 'What you picked in سِنّي shows here (' + who + '). Changes are made in the main سِنّي app.') + '</div>' +
+      (themes.length || BP.skin ? '<div class="thchips">' + chips + '</div>' : '') + '</div>' +
+      '<button type="button" class="btn ghost sm" style="flex:0 0 auto" data-act="go-senny">' + L('سِنّي', 'سِنّي') + '</button></div></div>';
+  }
+  function themeNote() {
+    toast(L('الثيمات والأفاتار بتتغير من تطبيق سِنّي الأساسي', 'Themes and avatar are changed in the main سِنّي app'));
+  }
+
+  /* ---------- الجايد ---------- */
+  function viewGuide() {
+    var sec = function (t, body) { return '<h3>' + t + '</h3>' + body; };
+    return '<div class="secthead">' + L('دليل البنك', 'How the bank works') + '</div>' +
+      '<div class="card guide">' +
+      sec(L('الجولات', 'The modes'), '<ul>' +
+        '<li>' + L('١٠ أسئلة: أسرع جولة، عشوائي من المادة.', '10 questions: the quick round, random from the subject.') + '</li>' +
+        '<li>' + L('١٠ دقايق: أكبر عدد تقدر عليه في ١٠ دقايق.', '10 minutes: as many as you can in ten minutes.') + '</li>' +
+        '<li>' + L('امتحان تجريبي: ٥٠ سؤال في ٥٠ دقيقة، وفي آخره تقسيم على الفصول.', 'Mock exam: 50 questions in 50 minutes, with a per-chapter breakdown at the end.') + '</li>' +
+        '<li>' + L('مراجعة مستحقة: الأسئلة اللي حان وقت مراجعتها.', 'Due review: the questions that are due.') + '</li>' +
+        '<li>' + L('مراجعة الأخطاء: كل سؤال آخر إجابة ليك فيه كانت غلط.', 'Mistakes: every question your last answer got wrong.') + '</li></ul>') +
+      sec(L('«مش عارفه» و«متأجل لبعدين»', 'Not sure / Deferred'), '<p>' +
+        L('لو مش عارف سؤال دوس «مش عارفه»: بيتشال من الجولة ويروح قائمة «متأجل لبعدين» في الأدوات، ومش بيتحسب إجابة. ترجع له في أي وقت من هناك.', 'Not sure moves a question out of the round into the Deferred list in Tools. It is not counted as an answer, and you can come back to it any time.') + '</p>') +
+      sec(L('النجوم', 'Stars'), '<p>' +
+        L('100 إجابة صح في اليوم = 100 نجمة بتتضاف لرصيدك في سِنّي مرة واحدة في اليوم. السؤال بيتحسب مرة واحدة في اليوم، وأول إجابة بس، والإجابة الصح بس هي اللي بتزوّد العدّاد.', '100 correct answers in a day = 100 stars added to your سِنّي balance, once a day. Each question counts once a day, on its first answer, and only correct answers raise the counter.') + '</p>') +
+      sec(L('السنة والحساب', 'Year and account'), '<p>' +
+        L('السنة بتتحدد من حسابك في سِنّي وبتتغيّر من هناك. الحساب واحد في التطبيقين. ولو مش عايز حساب، التطبيق شغال عادي وكل حاجة على جهازك.', 'The year comes from your سِنّي account and is changed there. One account for both apps. Without an account everything still works and stays on your device.') + '</p>') +
+      sec(L('من غير نت', 'Offline'), '<p>' +
+        L('بعد أول فتحة التطبيق بيفتح من غير نت، والأسئلة وكل حاجة بتتحفظ على جهازك.', 'After the first open the app works offline, and your questions and progress stay on your device.') + '</p>') +
+      '</div>' +
+      '<div class="row" style="margin-top:12px"><button type="button" class="btn ghost" data-act="guide-back">' + L('رجوع', 'Back') + '</button></div>';
+  }
+
   function viewTrainHome() {
-    if (!ui.year) return yearPickHome();
+    if (!ui.year) { ui.year = 2; saveUI(); }
     var y = ui.year || 2;
     var real = SUBJECTS.filter(function (s) { return s.kind !== 'demo' && s.questions.length; });
     var demo = SUBJECTS.filter(function (s) { return s.kind === 'demo' && s.questions.length; });
-    if (S.tab === 'subjects') return yearChips() + gridBlock(y, real);
+    if (S.tab === 'subjects') return gridBlock(y, real);
     if (S.tab === 'tools') return viewTools();
     if (S.tab === 'profile') return viewProfile();
-    return yearChips() + heroCards(y, real) + quickRow() + gridBlock(y, real) + (y === 2 ? demoBlock(demo) : '');
+    return heroCards(y, real) + quickRow() + homeTaskCard() + gridBlock(y, real) + (y === 2 ? demoBlock(demo) : '') + footerBlock();
   }
 
 
@@ -1452,9 +2160,18 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
     return '';
   }
   function render() {
+    if (S.splash) {
+      try { document.getElementById('hdr').innerHTML = ''; } catch (eS1) {}
+      document.getElementById('app').innerHTML = viewSplash();
+      QBSplash.mount();
+      return;
+    }
     var h;
     var q = S.quiz;
-    if (q) h = q.done ? viewResult() : viewQuiz();
+    if (S.splash) h = viewSplash();
+    else if (bankGate()) h = viewAuth();
+    else if (needComplete()) h = viewComplete();
+    else if (q) h = q.done ? viewResult() : viewQuiz();
     else if (S.view === 'notes') h = viewNotes();
     else if (S.view === 'stats') h = viewStats();
     else if (S.sid && S.view === 'modes') h = viewTrainSubject();
@@ -1462,7 +2179,10 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
     var k = screenKey() + (S.sheet ? '|s' : '') + (S.askQuit ? '|a' : ''), fresh = k !== lastKey;
     lastKey = k;
     var appEl = document.getElementById('app');
-    appEl.innerHTML = topBar() + '<div class="screen' + (fresh ? ' anim' : '') + '">' + h + '</div>' + sheetHtml() + navBar();
+    var hdrEl = document.getElementById('hdr');
+    if (hdrEl) hdrEl.innerHTML = topBar();
+    var chrome = (bankGate() || S.splash || needComplete()) ? '' : navBar();
+    appEl.innerHTML = '<div class="screen' + (fresh ? ' anim' : '') + '">' + h + '</div>' + sheetHtml() + chrome;
     latinize(appEl);
     if (isEn()) translateDom(appEl);
     bindHero();
@@ -1574,12 +2294,16 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
     var el = e.target.closest('[data-act]'); if (!el) return;
     var a = el.getAttribute('data-act');
     if (a === 'train-open') { S.sid = el.getAttribute('data-id'); S.view = 'modes'; S.allTopics = false; render(); }
-    else if (a === 'yr') { ui.year = +el.getAttribute('data-y') || 0; saveUI(); S.view = 'home'; render(); }
+    else if (a === 'yr') {
+      if (bankLockedYear()) { toast(L('السنة بتتحدد من حسابك في سِنّي', 'Your year comes from your سِنّي account')); return; }
+      ui.year = +el.getAttribute('data-y') || 0; saveUI(); S.view = 'home'; render(); }
     else if (a === 'lang') { ui.lang = isEn() ? 'ar' : 'en'; saveUI(); applyUI(); render(); }
-    else if (a === 'theme') { ui.theme = (ui.theme === 'dark') ? 'light' : 'dark'; saveUI(); applyUI(); render(); }
+    else if (a === 'theme') { ui.theme = (ui.theme === 'dark') ? 'light' : 'dark'; ui.tset = 1; ui.tat = Date.now(); saveUI(); applyUI(); render(); bankModeWrite(ui.theme, ui.tat); }
     else if (a === 'tab') { var tb = el.getAttribute('data-tab'); S.quiz = null; S.sid = null; S.sheet = null;
       S.tab = tb; S.view = 'home'; render(); }
-    else if (a === 'yearpick') { ui.year = 0; saveUI(); render(); }
+    else if (a === 'yearpick') {
+      if (bankLockedYear()) { toast(L('السنة بتتحدد من حسابك في سِنّي', 'Your year comes from your سِنّي account')); return; }
+      ui.year = 0; saveUI(); render(); }
     else if (a === 'mock') { startPractice(byId(el.getAttribute('data-id')), 'mock'); }
     else if (a === 'moreTopics') { S.allTopics = !S.allTopics; render(); }
     else if (a === 'diff') { S.diff = el.getAttribute('data-d') || ''; render(); }
@@ -1616,6 +2340,19 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
     else if (a === 'later-back') { S.view = 'home'; render(); }
     else if (a === 'later-open') { startPractice(subjectOfQ(el.getAttribute('data-id')), 'one', el.getAttribute('data-id')); }
     else if (a === 'later-del') { laterDel(el.getAttribute('data-id')); render(); }
+    else if (a === 'auth-mode') { bank.mode = el.getAttribute('data-v') === 'new' ? 'new' : 'in'; save(BANK_LS, bank); render(); if (bank.mode === 'new') regLoadUnis(); }
+    else if (a === 'reg-uni') { regPick('uni', el); }
+    else if (a === 'reg-year') { regPick('year', el); }
+    else if (a === 'reg-save') { regSave(); }
+    else if (a === 'auth-in') { authGo('in'); }
+    else if (a === 'auth-create') { authGo('new'); }
+    else if (a === 'auth-google') { authGoogle(); }
+    else if (a === 'auth-reset') { authReset(); }
+    else if (a === 'auth-guest') { bankGuestOn(); }
+    else if (a === 'splash-go') { S.splash = false; render(); }
+    else if (a === 'guide') { S.view = 'guide'; render(); }
+    else if (a === 'guide-back') { S.view = 'home'; render(); }
+    else if (a === 'go-senny') { themeNote(); }
     else if (a === 'acct') { S.sheet = { kind: 'acct' }; render(); }
     else if (a === 'acct-in') { bankSignIn(); }
     else if (a === 'acct-google') { bankGoogle(); }
@@ -1662,6 +2399,8 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
   } catch (e) {}
   applyUI();
   try { bankBoot(); } catch (eB) {}
+  S.splash = ((location.search || '') + (location.hash || '')).indexOf('sp=0') < 0;
+  if (S.splash) setTimeout(function () { if (S.splash) { S.splash = false; render(); } }, 8500);
   try { var H0 = location.hash || ''; if (H0.indexOf('res') >= 0) { startPractice(byId('histology'), 'ten'); S.quiz.done = true; S.quiz.right = 7; S.quiz.wrong = [S.quiz.queue[0]]; render(); } else if (H0.indexOf('quiz') >= 0) { startPractice(byId('histology'), 'ten'); } else { render(); } } catch (e2) { render(); }
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

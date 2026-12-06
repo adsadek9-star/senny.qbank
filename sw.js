@@ -1,7 +1,7 @@
 /* بنك الأسئلة — service worker
    بتحفظ الصفحة والملفات عشان التطبيق يفتح من غير نت بعد أول فتحة.
    لو غيّرت حاجة، زوّد الرقم في VERSION. */
-const VERSION = 'qb-v14';
+const VERSION = 'qb-v16';
 const SHELL = ['./', 'index.html', 'questions.js'];
 
 self.addEventListener('install', (e) => {
