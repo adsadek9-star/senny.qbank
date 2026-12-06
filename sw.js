@@ -1,8 +1,8 @@
 /* بنك الأسئلة — service worker
    بتحفظ الصفحة والملفات عشان التطبيق يفتح من غير نت بعد أول فتحة.
    لو غيّرت حاجة، زوّد الرقم في VERSION. */
-const VERSION = 'qb-v13';
-const SHELL = ['./', 'index.html'];
+const VERSION = 'qb-v14';
+const SHELL = ['./', 'index.html', 'questions.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
@@ -26,6 +26,23 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   // اللينكات اللي بتفتح بره التطبيق (Google Drive وغيره) متلمسهاش
   if (url.origin !== location.origin) return;
+  // v14: the questions live in questions.js. Ask the network first so a questions-only
+  // update lands on the next open, and fall back to the saved copy when there is no network.
+  if (url.pathname.slice(-13) === '/questions.js' || url.pathname === '/questions.js') {
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      try {
+        // no-store: متقراهاش من كاش المتصفح، عشان تحديث الأسئلة يوصل أول ما تفتح
+        const fresh = await fetch(req, { cache: 'no-store' });
+        if (fresh && fresh.ok) { try { await cache.put(req, fresh.clone()); } catch (err) { /* full cache */ } }
+        return fresh;
+      } catch (err) {
+        return (await cache.match(req)) || (await cache.match('questions.js')) || Response.error();
+      }
+    })());
+    return;
+  }
+
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
     if (req.mode === 'navigate') {
