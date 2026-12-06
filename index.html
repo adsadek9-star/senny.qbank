@@ -668,6 +668,7 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
       '<div class="sn">' + L('ابدأ', 'Start') + '</div></button>';
   }
   function viewTools() {
+    if (S.view === 'later') return viewLater();
     var all = allReal(), dueN = dueIds(all).length;
     var starN = all.filter(function (q) { return flags.indexOf(q.id) >= 0; }).length;
     var wrongN = all.filter(function (q) { return prog[q.id] && prog[q.id].last === 0; }).length;
@@ -680,6 +681,7 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
       toolTile('quick', 'star', '★', L('الأسئلة المعلّمة', 'Starred'), ar(starN) + ' ' + L('سؤال', 'questions'), !starN) +
       toolTile('quick', 'wrong', '✕', L('مراجعة الأخطاء', 'Mistakes review'), ar(wrongN) + ' ' + L('سؤال غلط', 'wrong'), !wrongN) +
       toolTile('notes', '', '✎', L('ملاحظاتي', 'My notes'), ar(nNotes) + ' ' + L('ملاحظة', 'notes')) +
+      toolTile('later', '', '⏳', L('متأجل لبعدين', 'Deferred'), later.length ? ar(later.length) + ' ' + L('سؤال مستني', 'waiting') : L('مفيش أسئلة', 'Nothing here')) +
       '</div>';
   }
   function statTile(v, label, cls) {
@@ -696,11 +698,7 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
       return '<button class="setrow" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line-soft);font:inherit;color:var(--ink);text-align:start;cursor:pointer;padding:11px 0" data-act="' + act + '">' +
         '<div class="grow"><b>' + title + '</b><div class="muted sml">' + sub + '</div></div><span class="muted">' + right + '</span></button>';
     };
-    return '<div class="pgrid"><div class="pcol"><div class="card" style="padding:16px"><div class="row" style="gap:12px">' +
-      '<div class="si" style="width:46px;height:46px;border-radius:14px;background:var(--teal-bg);color:var(--teal-ink);display:grid;place-items:center;font-weight:900">' + L('ز', 'G') + '</div>' +
-      '<div class="grow"><b style="font-size:16px">' + L('ضيف', 'Guest') + '</b>' +
-      '<div class="muted sml">' + L('مفيش حساب لسه · كل حاجة على جهازك', 'No account yet · everything stays on this device') + '</div></div></div></div>' +
-      '<div class="card"><div class="stats" style="margin-top:0">' +
+    return '<div class="pgrid"><div class="pcol">' + acctCard() + '<div class="card"><div class="stats" style="margin-top:0">' +
       statTile(ar(done.length), L('سؤال حلّيته', 'answered')) +
       statTile(ar(pct) + '%', L('آخر إجابة صح', 'last answer right'), 'ok') +
       statTile(ar(dueN), L('مستحق النهاردة', 'due today')) + '</div><div class="stats">' +
@@ -832,6 +830,213 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
       var av = al[m].getAttribute('aria-label');
       if (av && EN[av]) al[m].setAttribute('aria-label', EN[av]);
     }
+  }
+
+  /* ==========================================================================
+     v15: حساب سِنّي + مكافأة الـ100
+     التطبيق بيفضل شغال من غير حساب زي ما هو. اللي بيدخل بحساب سِنّي بس هو اللي
+     بيتسجل له عدّاد الإجابات الصح في اليوم، ولما يوصل 100 بيكتب علامة صغيرة في
+     bonus/{uid} في نفس مشروع سِنّي (dental-student-planner). سِنّي هي اللي بتقرا
+     العلامة دي وتضيف 100 نجمة مرة واحدة. مفيش أي كتابة على محفظة النجوم هنا.
+     ========================================================================== */
+  var BANK_LS = 'qb.v3.bank';
+  var FB_CFG = { apiKey: 'AIzaSyCoAn_ZO-wNV0qWzkQDHJ2ZmxXzkD0tSss', authDomain: 'dental-student-planner.firebaseapp.com', projectId: 'dental-student-planner', appId: '1:152191158765:web:9fb371c66fb6d403a23fe4', messagingSenderId: '152191158765' };
+  var bank = load(BANK_LS, null) || {};
+  if (typeof bank.day !== 'number') bank.day = 0;
+  if (!bank.seen || typeof bank.seen !== 'object') bank.seen = {};
+  if (typeof bank.correct !== 'number') bank.correct = 0;
+  bank.reported = !!bank.reported;
+  if (typeof bank.email !== 'string') bank.email = '';
+  var BC = { auth: null, db: null, user: null, loading: false, waiters: [], busy: false };
+  // نفس حساب اليوم بتاع سِنّي (توقيت القاهرة +2) عشان الرقمين يتفقوا
+  function bankDayNum(ts) { return Math.floor(((ts || Date.now()) + 7200000) / 86400000); }
+  function bankDayStr(ts) { return new Date((ts || Date.now()) + 7200000).toISOString().slice(0, 10); }
+  function bankRoll() {
+    var d = bankDayNum();
+    if (bank.day !== d) { bank.day = d; bank.seen = {}; bank.correct = 0; bank.reported = false; save(BANK_LS, bank); }
+  }
+  function bankLinked() { return !!(BC.user && BC.user.uid); }
+  // بيتنادى من pick(): السؤال بيتحسب مرة واحدة في اليوم، وأول إجابة بس
+  function bankCount(qid, right) {
+    bankRoll();
+    if (!qid || bank.seen[qid]) return;
+    bank.seen[qid] = 1;
+    if (right) bank.correct++;
+    save(BANK_LS, bank);
+    if (bank.correct >= 100 && !bank.reported) bankReport();
+    else if (S.tab === 'profile' && !S.quiz) render();
+  }
+  function bankReport() {
+    if (!bankLinked() || BC.busy) return;
+    BC.busy = true;
+    BC.db.collection('bonus').doc(BC.user.uid).set({
+      uid: BC.user.uid, day: bank.day, date: bankDayStr(), correct: bank.correct,
+      credited: false, app: 'bank', version: String(window.QB_DATA_VERSION || ''), at: Date.now()
+    }).then(function () {
+      BC.busy = false; bank.reported = true; save(BANK_LS, bank);
+      if (S.tab === 'profile' && !S.quiz) render();
+      toast(L('المكافأة اتسجلت · افتح سِنّي تستلم 100 نجمة', 'Bonus saved · open سِنّي to collect 100 stars'));
+    }).catch(function () {
+      BC.busy = false; // من غير نت أو القواعد لسه ما اتنشرتش: بنحاول تاني أول ما يفتح
+      if (S.tab === 'profile' && !S.quiz) render();
+    });
+  }
+  function bankScripts(cb) {
+    var urls = ['firebase-app-compat', 'firebase-auth-compat', 'firebase-firestore-compat'], n = 0;
+    function one() {
+      if (n >= urls.length) return cb(null);
+      var s = document.createElement('script');
+      s.src = 'https://www.gstatic.com/firebasejs/10.14.1/' + urls[n++] + '.js';
+      s.onload = one;
+      s.onerror = function () { cb('net'); };
+      document.head.appendChild(s);
+    }
+    one();
+  }
+  function bankEnsure(cb) {
+    cb = cb || function () {};
+    if (BC.db) return cb(null);
+    BC.waiters.push(cb);
+    if (BC.loading) return;
+    BC.loading = true;
+    bankScripts(function (err) {
+      BC.loading = false;
+      if (!err) {
+        try {
+          if (!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp(FB_CFG);
+          BC.auth = window.firebase.auth(); BC.db = window.firebase.firestore();
+          BC.auth.onAuthStateChanged(function (u) {
+            BC.user = u || null;
+            if (u) { bank.email = u.email || ''; save(BANK_LS, bank); }
+            if (u && bank.correct >= 100 && !bank.reported) bankReport();
+            if (S.tab === 'profile' && !S.quiz) render();
+          });
+        } catch (e) { err = 'init'; }
+      }
+      var ws = BC.waiters; BC.waiters = [];
+      ws.forEach(function (f) { try { f(err); } catch (e) { /* ignore */ } });
+    });
+  }
+  function bankSignIn() {
+    var em = document.getElementById('bemail'), pw = document.getElementById('bpass');
+    var e = em ? em.value.trim() : '', p = pw ? pw.value : '';
+    if (!e || !p) return toast(L('اكتب الإيميل والباسورد', 'Enter your email and password'));
+    bankEnsure(function (err) {
+      if (err) return toast(L('محتاج نت عشان تدخل بحسابك', 'You need internet to sign in'));
+      BC.auth.signInWithEmailAndPassword(e, p).then(function () {
+        S.sheet = null; toast(L('اتصلت بحساب سِنّي', 'Signed in to سِنّي')); render();
+      }).catch(function (x) {
+        var c = (x && x.code) || '';
+        toast(/wrong-password|invalid-credential|invalid-login/i.test(c) ? L('الباسورد غلط', 'Wrong password')
+          : /user-not-found/i.test(c) ? L('مفيش حساب بالإيميل ده', 'No account with that email')
+          : /too-many/i.test(c) ? L('محاولات كتير، جرب بعد شوية', 'Too many tries, try again later')
+          : L('معرفتش أدخل', 'Could not sign in'));
+      });
+    });
+  }
+  function bankGoogle() {
+    bankEnsure(function (err) {
+      if (err) return toast(L('محتاج نت عشان تدخل بحسابك', 'You need internet to sign in'));
+      var pv = new window.firebase.auth.GoogleAuthProvider();
+      BC.auth.signInWithPopup(pv).then(function () {
+        S.sheet = null; toast(L('اتصلت بحساب سِنّي', 'Signed in to سِنّي')); render();
+      }).catch(function () { toast(L('معرفتش أدخل بـ Google', 'Google sign-in did not work')); });
+    });
+  }
+  function bankSignOut() {
+    bank.email = ''; save(BANK_LS, bank);
+    if (!BC.auth) { S.sheet = null; return render(); }
+    BC.auth.signOut().then(function () { BC.user = null; S.sheet = null; render(); });
+  }
+  function bankBoot() {
+    bankRoll();
+    if (!bank.email) return;
+    setTimeout(function () { bankEnsure(function () {}); }, 2500);
+  }
+  function bankBonusLine() {
+    bankRoll();
+    if (bank.reported) return L('مكافأة النهاردة اتسجلت ✓ افتح سِنّي تستلم 100 نجمة', 'Today bonus is saved ✓ open سِنّي to collect 100 stars');
+    var n = Math.min(100, bank.correct);
+    return L('النهاردة ' + n + ' من 100 إجابة صح · عند 100 تاخد 100 نجمة في سِنّي', 'Today ' + n + ' of 100 correct answers · at 100 you get 100 stars in سِنّي');
+  }
+  function acctCard() {
+    var ico = '<div class="si" style="width:46px;height:46px;border-radius:14px;background:var(--teal-bg);color:var(--teal-ink);display:grid;place-items:center;font-weight:900">';
+    if (bankLinked()) {
+      return '<div class="card" style="padding:16px"><div class="row" style="gap:12px">' + ico + 'ح</div>' +
+        '<div class="grow"><b style="font-size:15px;direction:ltr;display:block;text-align:start">' + esc(BC.user.email || '') + '</b>' +
+        '<div class="muted sml">' + L('متصل بحساب سِنّي', 'Connected to your سِنّي account') + '</div></div>' +
+        '<button class="btn ghost sm" data-act="acct">' + L('الحساب', 'Account') + '</button></div>' +
+        '<div class="muted sml" style="margin-top:10px">' + bankBonusLine() + '</div></div>';
+    }
+    return '<div class="card" style="padding:16px"><div class="row" style="gap:12px">' + ico + 'ز</div>' +
+      '<div class="grow"><b style="font-size:16px">' + L('ضيف', 'Guest') + '</b>' +
+      '<div class="muted sml">' + L('مفيش حساب لسه · كل حاجة على جهازك', 'No account yet · everything stays on this device') + '</div></div>' +
+      '<button class="btn sm" data-act="acct">' + L('اربط حساب سِنّي', 'Link سِنّي account') + '</button></div>' +
+      (bank.email ? '<div class="muted sml" style="margin-top:10px">' + L('الحساب محفوظ بس محتاج تدخل تاني', 'Account saved, sign in again to reconnect') + '</div>' : '') +
+      '</div>';
+  }
+  function acctSheet() {
+    if (bankLinked()) {
+      return '<div class="sheet-bg" data-act="sheet-close"><div class="sheet" data-act="sheet-stop">' +
+        '<h3>' + L('حسابك', 'Your account') + '</h3>' +
+        '<div class="setrow"><div class="grow"><b style="direction:ltr;display:block;text-align:start">' + esc(BC.user.email || '') + '</b>' +
+        '<div class="muted sml">' + L('متصل بحساب سِنّي', 'Connected to your سِنّي account') + '</div></div></div>' +
+        '<div class="note-box" style="margin-top:10px">' + bankBonusLine() + '</div>' +
+        '<div class="row" style="margin-top:14px"><button class="btn ghost" data-act="sheet-close">' + L('قفل', 'Close') + '</button>' +
+        '<button class="btn ghost" data-act="acct-out">' + L('خروج', 'Sign out') + '</button></div></div></div>';
+    }
+    return '<div class="sheet-bg" data-act="sheet-close"><div class="sheet" data-act="sheet-stop">' +
+      '<h3>' + L('اربط حسابك بسِنّي', 'Link your سِنّي account') + '</h3>' +
+      '<div class="muted sml" style="margin-bottom:10px">' + L('سجّل بنفس إيميل سِنّي. لما توصل 100 إجابة صح في اليوم، سِنّي بتضيفلك 100 نجمة لوحدها. التطبيق شغال من غير حساب زي ما هو.',
+        'Sign in with the same سِنّي email. When you reach 100 correct answers in a day, سِنّي adds 100 stars by itself. The app keeps working with no account.') + '</div>' +
+      '<input class="tin" id="bemail" type="email" dir="ltr" autocomplete="email" placeholder="email" style="width:100%">' +
+      '<input class="tin" id="bpass" type="password" dir="ltr" autocomplete="current-password" placeholder="password" style="width:100%;margin-top:8px">' +
+      '<div class="row" style="margin-top:14px"><button class="btn" data-act="acct-in">' + L('دخول', 'Sign in') + '</button>' +
+      '<button class="btn ghost" data-act="acct-google">Google</button></div>' +
+      '<div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="sheet-close">' + L('مش دلوقتي', 'Not now') + '</button></div></div></div>';
+  }
+
+  /* ---------- v15: متأجل لبعدين ----------
+     زرار «مش عارفه» في الشاشة بيعدّي السؤال وبيحطه في قائمة لوحده. السؤال المتأجل
+     مش إجابة: مبيتحسبش في عدّاد المكافأة، وبيتساب البروجرس والمراجعة زي ما هم. */
+  var LATER_LS = 'qb.v3.later';
+  var later = load(LATER_LS, []);
+  if (!Array.isArray(later)) later = [];
+  function laterSave() { save(LATER_LS, later); }
+  function laterAdd(id) {
+    if (!id || later.indexOf(id) >= 0) return;
+    later.push(id); laterSave();
+  }
+  function laterDel(id) {
+    var k = later.indexOf(id);
+    if (k < 0) return;
+    later.splice(k, 1); laterSave();
+  }
+  function defer() {
+    var Q = S.quiz; if (!Q || Q.locked) return;
+    var q = Q.byId[Q.queue[Q.i]]; if (!q) return;
+    laterAdd(q.id);
+    Q.qStart = 0; // الوقت اللي قعد يفكر فيه ميتحسبش على السؤال
+    if (Q.i + 1 >= Q.queue.length) { finishRun(); return; }
+    Q.i++; Q.picked = null; Q.locked = false; Q.qStart = 0; render();
+  }
+  function viewLater() {
+    var rows = later.map(function (id) {
+      var q = byId2(allReal(), id);
+      if (!q) return '';
+      var s = subjectOfQ(id) || {};
+      var name = isEn() ? (EN_NAME[s.id] || s.name) : s.name;
+      return '<div class="rev" style="align-items:center"><div class="grow" style="min-width:0">' +
+        (name ? '<div class="muted sml">' + esc(name) + '</div>' : '') +
+        '<div class="rq"' + ltr(q.q) + '>' + esc(q.q) + '</div></div>' +
+        '<div style="display:flex;gap:6px;align-items:center;flex:0 0 auto">' +
+        '<button class="btn sm" style="white-space:nowrap;flex:0 0 auto" data-act="later-open" data-id="' + id + '">' + L('حلّها', 'Answer') + '</button>' +
+        '<button class="btn ghost sm" style="width:34px;height:34px;padding:0;flex:0 0 auto" data-act="later-del" data-id="' + id + '" aria-label="' + L('شيلها', 'Remove') + '">✕</button>' +
+        '</div></div>';
+    }).join('');
+    return '<div class="secthead">' + L('متأجل لبعدين', 'Deferred') + '</div>' +
+      '<div class="card">' + (rows || '<div class="muted sml">' + L('مفيش أسئلة متأجلة. لو لقيت سؤال مش عارفه دوس «مش عارفه» وهو هييجي هنا.', 'Nothing deferred. Tap "Not sure" on a question and it lands here.') + '</div>') + '</div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn ghost" data-act="later-back">' + L('رجوع', 'Back') + '</button></div>';
   }
 
   function viewTrainHome() {
@@ -1061,7 +1266,8 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
       '<button class="btn ghost x" data-act="note-open" aria-label="ملاحظة" style="' + (noteOf(q.id) ? 'color:var(--teal-ink)' : '') + '">' + ICO.pen + '</button>' +
       '<button class="btn ghost x" data-act="flag" aria-label="علّم السؤال" style="' + (isFlag ? 'color:var(--amber)' : '') + '">' + (isFlag ? '★' : '☆') + '</button></div>' +
       '<div class="card qcard">' + (badge ? '<div style="margin-bottom:10px" class="row">' + badge + '</div>' : '') +
-      '<div class="qtext"' + ltr(q.q) + '>' + esc(q.q) + '</div>' + opts + after + '</div>';
+      '<div class="qtext"' + ltr(q.q) + '>' + esc(q.q) + '</div>' + opts +
+      (Q.locked ? '' : '<button class="btn ghost wide" data-act="defer" style="margin-top:10px">' + L('مش عارفه', 'Not sure') + '</button>') + after + '</div>';
   }
 
   function viewResult() {
@@ -1229,6 +1435,7 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
         '<div class="row" style="margin-top:14px"><button class="btn ghost" data-act="sheet-close">إلغاء</button>' +
         '<button class="btn" data-act="rem-save">حفظ</button></div></div></div>';
     }
+    if (S.sheet.kind === 'acct') return acctSheet();
     if (S.sheet.kind === 'note') {
       var q = null;
       if (S.quiz) { q = S.quiz.byId[S.sheet.qid] || null; }
@@ -1326,7 +1533,7 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
   }
   function finishRun() {
     var Q = S.quiz; if (!Q || Q.done) return;
-    var answered = Q.i + (Q.locked ? 1 : 0);
+    var answered = (Q.ansN != null ? Q.ansN : (Q.i + (Q.locked ? 1 : 0)));
     Q.skipped = Math.max(0, Q.queue.length - answered);
     Q.done = true;
     if (ticker) { clearInterval(ticker); ticker = null; }
@@ -1343,6 +1550,9 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
     if (right) { p.ok = (p.ok || 0) + 1; p.last = 1; Q.right++; }
     else { p.no = (p.no || 0) + 1; p.last = 0; Q.wrong.push(q.id); buzz(40); }
     prog[q.id] = p; save(PROG_LS, prog);
+    Q.ansN = (Q.ansN || 0) + 1; // only real answers, deferred ones are not answers
+    try { laterDel(q.id); } catch (eB) {}
+    try { bankCount(q.id, right); } catch (eB) { /* never blocks an answer */ }
     srsAnswer(q, right);
     render();
   }
@@ -1401,6 +1611,15 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
       save(SET_LS, setg); S.sheet = null; toast('اتحفظ الميعاد'); render();
     }
     else if (a === 'pick') { pick(+el.getAttribute('data-i')); }
+    else if (a === 'defer') { defer(); }
+    else if (a === 'later') { S.view = 'later'; render(); }
+    else if (a === 'later-back') { S.view = 'home'; render(); }
+    else if (a === 'later-open') { startPractice(subjectOfQ(el.getAttribute('data-id')), 'one', el.getAttribute('data-id')); }
+    else if (a === 'later-del') { laterDel(el.getAttribute('data-id')); render(); }
+    else if (a === 'acct') { S.sheet = { kind: 'acct' }; render(); }
+    else if (a === 'acct-in') { bankSignIn(); }
+    else if (a === 'acct-google') { bankGoogle(); }
+    else if (a === 'acct-out') { bankSignOut(); }
     else if (a === 'next') { next(); }
     else if (a === 'train-quit') {
       var Qq = S.quiz;
@@ -1442,6 +1661,7 @@ html[data-theme="dark"] .brand svg{box-shadow:0 8px 18px -10px rgba(0,0,0,.85),0
     if (hh.indexOf('subjectstab') >= 0) { S.tab = 'subjects'; S.view = 'home'; }
   } catch (e) {}
   applyUI();
+  try { bankBoot(); } catch (eB) {}
   try { var H0 = location.hash || ''; if (H0.indexOf('res') >= 0) { startPractice(byId('histology'), 'ten'); S.quiz.done = true; S.quiz.right = 7; S.quiz.wrong = [S.quiz.queue[0]]; render(); } else if (H0.indexOf('quiz') >= 0) { startPractice(byId('histology'), 'ten'); } else { render(); } } catch (e2) { render(); }
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
