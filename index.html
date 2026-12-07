@@ -1455,7 +1455,8 @@ if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentEle
   function ar(n) { return String(n); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
-  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var SYNC_KEYS = null;
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} try { if (SYNC_KEYS && SYNC_KEYS[k] && !(syncS && syncS.silent)) bankSyncTouch(); } catch (eSY) {} }
   function shuffle(a) { var x = a.slice(); for (var i = x.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = x[i]; x[i] = x[j]; x[j] = t; } return x; }
   function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
   function norm(s) {
@@ -1483,51 +1484,139 @@ if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentEle
   kit.offline = !!kit.offline; kit.q = kit.q || []; kit.off = +kit.off || 0;
   kit.skin = kit.skin || ''; kit.avatar = kit.avatar || 'av01';
 
-  /* ---------- v30: مزامنة تقدم البنك بين الأجهزة (مستند واحد لكل مستخدم) ---------- */
+  /* ---------- v31: مزامنة كل بيانات التقدم بين الأجهزة (مستند واحد لكل مستخدم) ---------- */
   var SYNC_COL = 'bank_states', SYNC_MS = 45000;
-  var syncS = { ready: false, pulled: false, busy: false, dirty: false, timer: null, cloudAt: 0, fails: 0 };
+  var syncS = { ready: false, pulled: false, busy: false, dirty: false, silent: false, timer: null, cloudAt: 0, fails: 0 };
+  SYNC_KEYS = { 'qb.v1.prog': 1, 'qb.v1.flags': 1, 'qb.v2.notes': 1, 'qb.v2.srs': 1, 'qb.v2.time': 1, 'qb.v27.days': 1, 'qb.v26.kit': 1, 'qb.v3.bank': 1 };
   function syncRef() {
     try { if (!bankLinked() || !BC.db || !BC.user) return null; return BC.db.collection(SYNC_COL).doc(BC.user.uid); } catch (e) { return null; }
   }
-  function syncPack() {
-    return { prog: JSON.stringify(prog || {}), flags: (flags || []).slice(0, 4000), updatedAt: Date.now(), v: String(window.QB_DATA_VERSION || '') };
+  function syncJP(x) { try { var o = JSON.parse(x || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+  /* عدّاد «تاسك النهاردة» مشتق من خريطة أسئلة النهاردة، مش متخزّن لوحده */
+  function bankSeenRight() {
+    var n = 0, m = bank.seen || {};
+    Object.keys(m).forEach(function (k) { if (+m[k] === 1) n++; });
+    return n;
   }
-  function syncSameProg(a, b) {
-    var A, B, ka, i, id, x, y;
-    try { A = JSON.parse(a || '{}'); B = JSON.parse(b || '{}'); } catch (e) { return false; }
-    ka = Object.keys(A);
-    if (ka.length !== Object.keys(B).length) return false;
-    for (i = 0; i < ka.length; i++) {
-      id = ka[i]; x = A[id] || {}; y = B[id] || null;
-      if (!y) return false;
-      if ((+x.ok || 0) !== (+y.ok || 0) || (+x.no || 0) !== (+y.no || 0) || (+x.last ? 1 : 0) !== (+y.last ? 1 : 0)) return false;
-    }
-    return true;
+  function syncPack() {
+    var dd = {};
+    try { dd = load(DAY_LS, {}) || {}; } catch (e) { dd = {}; }
+    return {
+      prog: JSON.stringify(prog || {}),
+      flags: (flags || []).slice(0, 4000),
+      days: JSON.stringify(dd),
+      srs: JSON.stringify(srs || {}),
+      time: JSON.stringify(tmap || {}),
+      notes: JSON.stringify(notes || {}),
+      badges: JSON.stringify(kit.badges || {}),
+      stars: +kit.stars || 0,
+      conf: JSON.stringify(kit.conf || {}),
+      day: +bank.day || 0,
+      seen: JSON.stringify(bank.seen || {}),
+      reported: !!bank.reported,
+      updatedAt: Date.now(),
+      v: String(window.QB_DATA_VERSION || '')
+    };
   }
   function syncSameFlags(a, b) {
     a = Array.isArray(a) ? a : []; b = Array.isArray(b) ? b : [];
     if (a.length !== b.length) return false;
-    var s = {}; a.forEach(function (x) { s[String(x)] = 1; });
-    for (var i = 0; i < b.length; i++) { if (!s[String(b[i])]) return false; }
+    var m = {}; a.forEach(function (x) { m[String(x)] = 1; });
+    for (var i = 0; i < b.length; i++) { if (!m[String(b[i])]) return false; }
     return true;
   }
-  /* دمج غير مدمّر: بناخد الأكبر في ok/no، وlast من اللي عليه محاولات أكتر */
+  function syncSame(d, p) {
+    if (!d) return false;
+    return String(d.prog || '') === p.prog && syncSameFlags(d.flags, p.flags) &&
+      String(d.days || '') === p.days && String(d.srs || '') === p.srs && String(d.time || '') === p.time &&
+      String(d.notes || '') === p.notes && String(d.badges || '') === p.badges && (+d.stars || 0) === p.stars &&
+      String(d.conf || '') === p.conf && (+d.day || 0) === p.day && String(d.seen || '') === p.seen;
+  }
+  /* دمج اتحاد: مفيش حاجة بتتمسح، واللي فاضي بيتملا من السحابة */
   function syncMerge(cloud) {
-    var changed = false, cp = {};
-    try { cp = (cloud && cloud.prog) ? JSON.parse(cloud.prog) : {}; } catch (e) { cp = {}; }
-    if (!cp || typeof cp !== 'object') cp = {};
-    Object.keys(cp).forEach(function (id) {
-      var c = cp[id]; if (!c || typeof c !== 'object') return;
+    var changed = false, i, id, k;
+    syncS.silent = true;
+    try { return syncMerge1(cloud); } finally { syncS.silent = false; }
+  }
+  function syncMerge1(cloud) {
+    var changed = false, i, id, k;
+    var cp = syncJP(cloud.prog);
+    Object.keys(cp).forEach(function (qid) {
+      var c = cp[qid]; if (!c || typeof c !== 'object') return;
       var co = +c.ok || 0, cn = +c.no || 0, cl = +c.last ? 1 : 0;
-      var l = prog[id];
-      if (!l) { prog[id] = { ok: co, no: cn, last: cl }; changed = true; return; }
+      var l = prog[qid];
+      if (!l) { prog[qid] = { ok: co, no: cn, last: cl }; changed = true; return; }
       var lo = +l.ok || 0, ln = +l.no || 0, ll = +l.last ? 1 : 0;
       var mo = Math.max(lo, co), mn = Math.max(ln, cn), ml = ((co + cn) > (lo + ln)) ? cl : ll;
-      if (mo !== lo || mn !== ln || ml !== ll) { prog[id] = { ok: mo, no: mn, last: ml }; changed = true; }
+      if (mo !== lo || mn !== ln || ml !== ll) { prog[qid] = { ok: mo, no: mn, last: ml }; changed = true; }
     });
-    var cf = Array.isArray(cloud && cloud.flags) ? cloud.flags : [];
-    cf.forEach(function (id) { if (typeof id === 'string' && flags.indexOf(id) < 0) { flags.push(id); changed = true; } });
+    var cf = Array.isArray(cloud.flags) ? cloud.flags : [];
+    cf.forEach(function (f) { if (typeof f === 'string' && flags.indexOf(f) < 0) { flags.push(f); changed = true; } });
     if (changed) { save(PROG_LS, prog); save(FLAG_LS, flags); }
+    /* أيام النشاط (الستريك): أعلى رقم لكل يوم */
+    var cd = syncJP(cloud.days), ld = {}, dch = false;
+    try { ld = load(DAY_LS, {}) || {}; } catch (eD) { ld = {}; }
+    Object.keys(cd).forEach(function (dk) { var v = +cd[dk] || 0; if (v > (+ld[dk] || 0)) { ld[dk] = v; dch = true; } });
+    if (dch) { save(DAY_LS, ld); changed = true; }
+    /* التكرار المتباعد: اتحاد، أكبر b وأبعد due */
+    var cs = syncJP(cloud.srs), sch = false;
+    Object.keys(cs).forEach(function (sid) {
+      var c = cs[sid]; if (!c || typeof c !== 'object') return;
+      var l = srs[sid];
+      if (!l) { srs[sid] = { b: +c.b || 0, due: String(c.due || '') }; sch = true; return; }
+      var nb = Math.max(+l.b || 0, +c.b || 0);
+      var nd = (String(c.due || '') > String(l.due || '')) ? String(c.due || '') : String(l.due || '');
+      if (nb !== (+l.b || 0) || nd !== String(l.due || '')) { srs[sid] = { b: nb, due: nd }; sch = true; }
+    });
+    if (sch) { save(SRS_LS, srs); changed = true; }
+    /* الوقت: أكبر t وn لكل سؤال */
+    var ct = syncJP(cloud.time), tch = false;
+    Object.keys(ct).forEach(function (tid) {
+      var c = ct[tid]; if (!c || typeof c !== 'object') return;
+      var l = tmap[tid];
+      if (!l) { tmap[tid] = { t: +c.t || 0, n: +c.n || 0 }; tch = true; return; }
+      var mt = Math.max(+l.t || 0, +c.t || 0), mn = Math.max(+l.n || 0, +c.n || 0);
+      if (mt !== (+l.t || 0) || mn !== (+l.n || 0)) { tmap[tid] = { t: mt, n: mn }; tch = true; }
+    });
+    if (tch) { save(TIME_LS, tmap); changed = true; }
+    /* الملاحظات: المحلي بيكسب لو موجود، والسحابي بيملا الفاضي بس */
+    var cno = syncJP(cloud.notes), nch = false;
+    Object.keys(cno).forEach(function (nid) {
+      var v = cno[nid];
+      if (typeof v !== 'string' || !v) return;
+      if (!notes[nid]) { notes[nid] = v; nch = true; }
+    });
+    if (nch) { save(NOTE_LS, notes); changed = true; }
+    /* الشارات والنجوم وعدّادات التخمين */
+    var cb = syncJP(cloud.badges), kch = false;
+    Object.keys(cb).forEach(function (sid2) {
+      var c = cb[sid2]; if (!c || typeof c !== 'object') return;
+      var l = kit.badges[sid2];
+      if (!l) { kit.badges[sid2] = { at: +c.at || 0, stars: +c.stars || 0 }; kch = true; return; }
+      var at = Math.min(+l.at || 0, +c.at || 0) || (+l.at || 0);
+      var st = Math.max(+l.stars || 0, +c.stars || 0);
+      if (at !== (+l.at || 0) || st !== (+l.stars || 0)) { kit.badges[sid2] = { at: at, stars: st }; kch = true; }
+    });
+    if (+cloud.stars > (+kit.stars || 0)) { kit.stars = +cloud.stars; kch = true; }
+    var cc = syncJP(cloud.conf);
+    Object.keys(cc).forEach(function (ck) { var v = +cc[ck] || 0; if (v > (+kit.conf[ck] || 0)) { kit.conf[ck] = v; kch = true; } });
+    if (kch) { save(KIT_LS, kit); changed = true; }
+    /* عدّاد النهاردة: نفس اليوم = اتحاد الأسئلة، ويوم أحدث = بياخد مكان الأقدم */
+    var cday = +cloud.day || 0, cseen = syncJP(cloud.seen), bch = false;
+    if (!bank.seen || typeof bank.seen !== 'object') bank.seen = {};
+    if (cday > (+bank.day || 0)) {
+      bank.day = cday; bank.seen = cseen; bank.reported = !!cloud.reported;
+      bank.correct = bankSeenRight(); bch = true;
+    } else if (cday && cday === (+bank.day || 0)) {
+      Object.keys(cseen).forEach(function (qid2) {
+        var cv = +cseen[qid2] ? 1 : 0, lv = bank.seen[qid2];
+        if (lv === undefined) { bank.seen[qid2] = cv; bch = true; }
+        else if (cv > (+lv ? 1 : 0)) { bank.seen[qid2] = 1; bch = true; }
+      });
+      if (cloud.reported && !bank.reported) { bank.reported = true; bch = true; }
+      if (bch) bank.correct = bankSeenRight();
+    }
+    if (bch) { save(BANK_LS, bank); changed = true; }
     return changed;
   }
   function syncSchedule(ms) {
@@ -1567,8 +1656,7 @@ if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentEle
       var changed = false;
       if (d) { changed = syncMerge(d); syncS.cloudAt = +d.updatedAt || 0; }
       var pack = syncPack();
-      var same = !!d && syncSameProg(d.prog, pack.prog) && syncSameFlags(d.flags, pack.flags);
-      if (!same) { syncS.dirty = true; syncSchedule(d ? 8000 : 1500); }
+      if (!syncSame(d, pack)) { syncS.dirty = true; syncSchedule(d ? 8000 : 1500); }
       if (changed) { try { render(); } catch (eR) {} }
       if (cb) cb(true);
     }).catch(function () {
@@ -2029,6 +2117,7 @@ if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentEle
   if (typeof bank.day !== 'number') bank.day = 0;
   if (!bank.seen || typeof bank.seen !== 'object') bank.seen = {};
   if (typeof bank.correct !== 'number') bank.correct = 0;
+  try { bank.correct = bankSeenRight(); } catch (eSC) {}
   bank.reported = !!bank.reported;
   if (typeof bank.email !== 'string') bank.email = '';
   var BC = { auth: null, db: null, user: null, loading: false, waiters: [], busy: false };
@@ -2043,9 +2132,9 @@ if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentEle
   // بيتنادى من pick(): السؤال بيتحسب مرة واحدة في اليوم، وأول إجابة بس
   function bankCount(qid, right) {
     bankRoll();
-    if (!qid || bank.seen[qid]) return;
-    bank.seen[qid] = 1;
-    if (right) bank.correct++;
+    if (!qid || bank.seen[qid] !== undefined) return;
+    bank.seen[qid] = right ? 1 : 0;
+    bank.correct = bankSeenRight();
     save(BANK_LS, bank);
     if (bank.correct >= 100 && !bank.reported) bankReport();
     else if (S.tab === 'profile' && !S.quiz) render();
@@ -3744,7 +3833,6 @@ const AVATARS = (function () {
     kitSave();
     queueAnswer(q, right);
     prog[q.id] = p; save(PROG_LS, prog);
-    try { bankSyncTouch(); } catch (eSY) {}
     try { dayBump(); } catch (eD) {}
     Q.ansN = (Q.ansN || 0) + 1; // only real answers, deferred ones are not answers
     try { laterDel(q.id); } catch (eB) {}
@@ -3866,7 +3954,7 @@ const AVATARS = (function () {
     else if (a === 'flag') {
       var Q2 = S.quiz; if (!Q2) return; var id = Q2.queue[Q2.i], at = flags.indexOf(id);
       if (at >= 0) flags.splice(at, 1); else flags.push(id);
-      save(FLAG_LS, flags); try { bankSyncTouch(); } catch (eSY) {} render();
+      save(FLAG_LS, flags); render();
     }
   });
   /* ==========================================================================
