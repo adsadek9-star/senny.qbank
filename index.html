@@ -3768,6 +3768,7 @@ const AVATARS = (function () {
       var qt = q ? q.q : '';
       var cur = noteOf(S.sheet.qid);
       return '<div class="sheet-bg" data-act="sheet-close"><div class="sheet" data-act="sheet-stop">' +
+        '<button class="btn ghost sm x" data-act="sheet-close">✕</button>' +
         '<h3>ملاحظتك على السؤال</h3>' +
         (qt ? '<div class="note-box" style="margin-bottom:10px"' + ltr(qt) + '>' + esc(qt) + '</div>' : '') +
         '<textarea id="noteta" class="ta" placeholder="اكتب اللي يساعدك ترجع للسؤال ده بعدين…">' + esc(cur) + '</textarea>' +
@@ -3974,7 +3975,7 @@ const AVATARS = (function () {
       S.sheet = null; toast(v ? 'اتحفظت الملاحظة' : 'اتمسحت'); render();
     }
     else if (a === 'note-del') { if (S.sheet) { delete notes[S.sheet.qid]; save(NOTE_LS, notes); } S.sheet = null; render(); }
-    else if (a === 'sheet-close') { if (!e.target.closest('[data-act="sheet-stop"]')) { S.sheet = null; S.askQuit = false; render(); } }
+    else if (a === 'sheet-close') { S.sheet = null; S.askQuit = false; render(); }
     else if (a === 'sheet-stop') { /* تلميس جوه الشيت ميقفلوش */ }
     else if (a === 'rem-toggle') { setg.remOn = !setg.remOn; save(SET_LS, setg); render(); }
     else if (a === 'rem-save') {
@@ -4012,7 +4013,7 @@ const AVATARS = (function () {
       if (Qq && !Qq.done && (Qq.i > 0 || Qq.locked)) { S.askQuit = true; render(); }
       else { S.quiz = null; S.view = 'modes'; render(); }
     }
-    else if (a === 'quit-cancel') { if (!e.target.closest('[data-act="sheet-stop"]')) { S.askQuit = false; render(); } }
+    else if (a === 'quit-cancel') { S.askQuit = false; render(); }
     else if (a === 'quit-yes') { S.askQuit = false; S.quiz = null; S.view = 'modes'; render(); }
     else if (a === 'train-again') { var Q0 = S.quiz; startPractice(byId(Q0.subjectId || S.sid) || globalSubject(), Q0.mode, Q0.topic); }
     else if (a === 'drill') {
