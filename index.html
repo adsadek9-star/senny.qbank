@@ -1255,12 +1255,65 @@ input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 3px rgba(7
 .glw{display:inline}.gl{display:inline;white-space:normal}.badge .st{white-space:nowrap}.sheet .sub{display:block;font-size:12.5px;line-height:1.9;color:var(--muted);margin:6px 0 18px;white-space:normal;overflow:visible}
 
 </style>
+
+<style id="qb-prof-v27">
+:root{--ring-track:var(--line-soft);--ring-val:var(--primary);--ring-val2:var(--teal-ink)}
+.card.phero{padding:16px 14px 14px}
+.phero-top{display:flex;gap:16px;align-items:center}
+.pring{position:relative;flex:0 0 auto;width:132px;height:132px}
+.pring svg{display:block;transform:rotate(-90deg)}
+.pring .pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.pring .pc b{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1}
+.pring .pc>span{font-size:11px;color:var(--muted);font-weight:700}
+.pring .pc b .ar{font-size:inherit;color:inherit;letter-spacing:0}
+.phero-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+.phline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px}
+.phline .k{color:var(--muted);font-weight:700}
+.phline b{font-size:15px;font-weight:800}
+.phline b.ok{color:var(--ok)}
+.phline b.warn{color:var(--amber)}
+.bar{height:7px;border-radius:999px;background:var(--ring-track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--ring-val2))}
+.bar.big{height:9px}
+.pday-top{display:flex;gap:14px;align-items:center}
+.pstreak{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:78px;padding:8px 10px;border-radius:14px;background:var(--soft);border:1px solid var(--line-soft)}
+.pstreak b{font-size:24px;font-weight:800;line-height:1;color:var(--amber)}
+.pstreak span{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:3px;text-align:center;line-height:1.3}
+.pday-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.week{display:flex;gap:6px;margin-top:12px}
+.wd{flex:1;text-align:center;font-size:10px;color:var(--muted);font-weight:700}
+.wd i{display:block;height:22px;border-radius:8px;background:var(--ring-track);margin-bottom:5px}
+.wd.on i{background:linear-gradient(180deg,var(--primary),var(--ring-val2))}
+.wd.today i{outline:2px solid var(--teal-ink);outline-offset:1px}
+.wd.fut{opacity:.42}
+.psubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.psub{background:var(--soft);border:1px solid var(--line-soft);border-radius:16px;padding:10px 8px 9px;text-align:center;position:relative}
+.psub .pring{width:60px;height:60px;margin:0 auto 7px}
+.psub .pring .pc b{font-size:14px;font-weight:800}
+.psub b.nm{display:block;font-size:11.5px;font-weight:800;line-height:1.3;margin-bottom:3px}
+.psub span.ct{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+.psub.earned{border-color:rgba(232,185,84,.55)}
+.psub .md{position:absolute;top:6px;inset-inline-start:7px;font-size:11px;color:var(--amber);font-weight:800}
+.pstatrow{display:flex;gap:8px;margin-top:12px}
+.pstatrow .stat{flex:1;background:var(--soft);border:1px solid var(--line-soft);border-radius:14px;padding:9px 6px;text-align:center}
+.pstatrow .stat b{display:block;font-size:16px;font-weight:800}
+.pstatrow .stat span{font-size:10.5px;color:var(--muted);font-weight:700}
+</style>
 </head>
 <body>
 <div id="skinfx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="hdr"></div>
 <div id="app"></div>
-<script>try{var __u=JSON.parse(localStorage.getItem('qb.ui')||'null');document.documentElement.setAttribute('data-theme',(__u&&__u.tset&&__u.theme==='light')?'light':'dark');if(__u&&__u.skin){document.documentElement.setAttribute('data-th',__u.skin);}if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{
+var __s=null;try{__s=JSON.parse(localStorage.getItem('dental-exam-planner.v3')||'null');}catch(e0){}
+var __u=JSON.parse(localStorage.getItem('qb.ui')||'null');
+var __th=(__s&&__s.theme==='light')?'light':((__s&&__s.theme==='dark')?'dark':((__u&&__u.tset&&__u.theme==='light')?'light':'dark'));
+document.documentElement.setAttribute('data-theme',__th);
+var __sk=(__s&&__s.skin&&__s.skin!=='senny')?__s.skin:'';
+if(__sk&&!document.documentElement.getAttribute('data-th')){document.documentElement.setAttribute('data-th',__sk);}
+if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}
+}catch(e){}</script>
 <script>/* v25: حركة الخلفية — مفتاح خاص بالبنك */try{document.documentElement.setAttribute('data-fx',localStorage.getItem('qb.fx')==='full'?'full':'light');}catch(e){document.documentElement.setAttribute('data-fx','light');}</script>
 
 <!-- الأسئلة (البنك) بقت في questions.js لوحدها: الصفحة بتقراها قبل ما تشتغل،
@@ -1430,8 +1483,8 @@ input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 3px rgba(7
   function L(a, e) { return (isEn() && e) ? e : a; }
   function applyUI() {
     var de = document.documentElement;
-    de.setAttribute('data-theme', ui.theme);
-    bankSkinApply();
+    de.setAttribute('data-theme', sennyTheme());
+    kitSkinApply();
     de.setAttribute('lang', isEn() ? 'en' : 'ar');
     de.setAttribute('dir', isEn() ? 'ltr' : 'rtl');
     var m = document.querySelector('meta[name="theme-color"]');
@@ -1501,9 +1554,7 @@ input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 3px rgba(7
       '<div class="tagline">' + L('من سِنّي', 'by Senny') + '</div></div></div></div>' +
       '<div class="hrow"><span class="hdate">' + esc(hdrDate()) + '</span>' +
       hdrAvatar() +
-      '<button class="ctrl" data-act="themes" type="button" aria-label="themes">' + KITI.palette + '</button>' +
       '<button class="ctrl' + (kit.offline ? ' on' : '') + '" data-act="off" type="button" aria-label="offline">' + KITI.plane + '</button>' +
-      '<button class="ctrl" data-act="theme" type="button" aria-label="theme">' + (ui.theme === 'light' ? ICO_N.moon : ICO_N.sun) + '</button>' +
       '<button class="ctrl" data-act="lang" type="button" aria-label="language">' + (isEn() ? 'ع' : 'EN') + '</button>' +
       '</div></div>';
   }
@@ -1613,7 +1664,6 @@ input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 3px rgba(7
       toolTile('quick', 'wrong', '✕', L('مراجعة الأخطاء', 'Mistakes review'), ar(wrongN) + ' ' + L('سؤال غلط', 'wrong'), !wrongN) +
       toolTile('notes', '', '✎', L('ملاحظاتي', 'My notes'), ar(nNotes) + ' ' + L('ملاحظة', 'notes')) +
       toolTile('review', '', '' + KITI.repeat + '', L('المراجعة المتباعدة', 'Spaced review'), L('يوم ← ٣ أيام ← أسبوع', '1 day → 3 days → 1 week')) +
-      toolTile('themes', '', '' + KITI.palette + '', L('الثيم والأفاتار', 'Theme & avatar'), L('ثيمات سِنّي جوه البنك', 'Senny themes inside the bank')) +
       toolTile('guide', '', '؟', L('دليل البنك', 'How it works'), L('شرح سريع لكل حاجة', 'A quick tour')) +
       toolTile('later', '', '⏳', L('متأجل لبعدين', 'Deferred'), later.length ? ar(later.length) + ' ' + L('سؤال مستني', 'waiting') : L('مفيش أسئلة', 'Nothing here')) +
       '</div>';
@@ -1621,34 +1671,117 @@ input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 3px rgba(7
   function statTile(v, label, cls) {
     return '<div class="stat ' + (cls || '') + '"><b>' + v + '</b><span>' + label + '</span></div>';
   }
+  /* ---------- v27: بروفايل بدواير تقدّم ---------- */
+  var DAY_LS = 'qb.v27.days';
+  function dayLog() { var d = load(DAY_LS, {}); return (d && typeof d === 'object') ? d : {}; }
+  function dayKeyOf(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function dayBump() {
+    var d = dayLog(), k = dayKeyOf(new Date());
+    d[k] = (+d[k] || 0) + 1;
+    var ks = Object.keys(d).sort();
+    while (ks.length > 60) { delete d[ks.shift()]; }
+    save(DAY_LS, d);
+  }
+  function dayCount(off) { var d = new Date(); d.setDate(d.getDate() - (off || 0)); return +dayLog()[dayKeyOf(d)] || 0; }
+  function streakN() {
+    var d = dayLog(), n = 0, i = 0;
+    if (!(+d[dayKeyOf(new Date())] || 0)) { i = 1; }
+    for (; i < 400; i++) {
+      var dd = new Date(); dd.setDate(dd.getDate() - i);
+      if (+d[dayKeyOf(dd)] || 0) n++; else break;
+    }
+    return n;
+  }
+  function ringSvg(pct, size, stroke, opts) {
+    opts = opts || {};
+    pct = Math.max(0, Math.min(100, Math.round(pct || 0)));
+    var r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - pct / 100), cx = size / 2;
+    var col = opts.gold ? 'var(--amber)' : 'var(--ring-val)';
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true">' +
+      '<circle cx="' + cx + '" cy="' + cx + '" r="' + r + '" fill="none" stroke="var(--ring-track)" stroke-width="' + stroke + '"/>' +
+      '<circle cx="' + cx + '" cy="' + cx + '" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>' +
+      '</svg>';
+  }
+  function ringBox(pct, size, stroke, inner, cls, opts) {
+    return '<div class="pring ' + (cls || '') + '" style="width:' + size + 'px;height:' + size + 'px">' +
+      ringSvg(pct, size, stroke, opts) + '<div class="pc">' + inner + '</div></div>';
+  }
+
+  function pctHtml(p) { return isEn() ? String(p) + '%' : '<span class="ar">' + arA(p) + '٪</span>'; }
+  function fracL(a, b) { return fracHtml(a, b); }
   function viewProfile() {
     var all = allReal(), done = all.filter(function (q) { return prog[q.id]; });
     var ok = done.filter(function (q) { return prog[q.id].last === 1; }).length;
     var dueN = dueIds(all).length;
     var starN = all.filter(function (q) { return flags.indexOf(q.id) >= 0; }).length;
     var nNotes = all.filter(function (q) { return noteOf(q.id); }).length;
-    var pct = done.length ? Math.round(ok / done.length * 100) : 0;
+    var pct = all.length ? Math.round(done.length / all.length * 100) : 0;
+    var acc = done.length ? Math.round(ok / done.length * 100) : 0;
+    var subs = SUBJECTS.filter(function (s) { return s.kind !== 'demo' && (s.questions || []).length; });
+    var earned = Object.keys(kit.badges || {}).length;
+    var todayN = dayCount(0), goal = 10, st = streakN();
     var row = function (act, title, sub, right) {
       return '<button class="setrow" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line-soft);font:inherit;color:var(--ink);text-align:start;cursor:pointer;padding:11px 0" data-act="' + act + '">' +
         '<div class="grow"><b>' + title + '</b><div class="muted sml">' + sub + '</div></div><span class="muted">' + right + '</span></button>';
     };
-    return '<div class="pgrid"><div class="pcol">' + acctCard() + (bankLinked() ? avatarCard() : '') + '<div class="card"><div class="stats" style="margin-top:0">' +
-      statTile(ar(done.length), L('سؤال حلّيته', 'answered')) +
-      statTile(ar(pct) + '%', L('آخر إجابة صح', 'last answer right'), 'ok') +
-      statTile(ar(dueN), L('مستحق النهاردة', 'due today')) + '</div><div class="stats">' +
-      statTile(ar(starN), L('معلّم', 'starred')) +
-      statTile(ar(nNotes), L('ملاحظة', 'notes')) +
-      statTile(esc(setg.remOn ? setg.rem : '—'), L('التنبيه اليومي', 'daily nudge')) + '</div></div></div>' +
+    /* كبير: نسبة إنجاز البنك */
+    var hero = '<div class="card phero"><div class="phero-top">' +
+      ringBox(pct, 132, 13, '<b style="font-size:31px;font-weight:800">' + pctHtml(pct) + '</b><span>' + L('من البنك', 'of the bank') + '</span>') +
+      '<div class="phero-side">' +
+      '<div class="phline"><span class="k">' + L('حلّيت', 'Answered') + '</span><b>' + fracL(done.length, all.length) + '</b></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="phline"><span class="k">' + L('دقة الإجابات', 'Accuracy') + '</span><b class="' + (acc >= 70 ? 'ok' : 'warn') + '">' + pctHtml(acc) + '</b></div>' +
+      '<div class="phline"><span class="k">' + L('مستحق النهاردة', 'Due today') + '</span><b>' + numHtml(dueN) + '</b></div>' +
+      '</div></div>' +
+      '<div class="pstatrow">' +
+      '<div class="stat"><b>' + numHtml(starN) + '</b><span>' + L('معلّم', 'starred') + '</span></div>' +
+      '<div class="stat"><b>' + numHtml(nNotes) + '</b><span>' + L('ملاحظة', 'notes') + '</span></div>' +
+      '<div class="stat"><b>' + (setg.remOn ? esc(setg.rem) : '—') + '</b><span>' + L('التنبيه اليومي', 'daily nudge') + '</span></div>' +
+      '</div></div>';
+    /* الستريك + تاسك النهاردة */
+    var dayCard = '<div class="card"><div class="pday-top">' +
+      '<div class="pstreak"><b>' + numHtml(st) + '</b><span>' + L('يوم ورا يوم', 'day streak') + '</span></div>' +
+      '<div class="pday-side"><div class="phline"><span class="k">' + L('تاسك النهاردة', "Today's task") + '</span><b>' + fracL(todayN, goal) + '</b></div>' +
+      '<div class="bar big"><i style="width:' + Math.min(100, Math.round(todayN / goal * 100)) + '%"></i></div>' +
+      '<div class="muted sml" style="font-size:11px">' + (todayN >= goal ? L('خلصت تاسك النهاردة ✓', 'Today\'s task is done ✓') : L('فاضل ' + (goal - todayN) + ' أسئلة وتخلص تاسك النهاردة', (goal - todayN) + ' questions to finish today\'s task')) + '</div></div></div>' +
+      '<div class="week" dir="' + (isEn() ? 'ltr' : 'rtl') + '">' + (function () {
+        var out = '', names = isEn() ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'];
+        var now = new Date();
+        /* أسبوع ثابت: عربي يبدأ السبت (أول خانة = يمين الشاشة)، إنجليزي يبدأ الاتنين (أول خانة = شمال) */
+        var back = isEn() ? (now.getDay() + 6) % 7 : (now.getDay() + 1) % 7;
+        var start = new Date(now); start.setDate(start.getDate() - back);
+        for (var i = 0; i < 7; i++) {
+          var dd = new Date(start); dd.setDate(start.getDate() + i);
+          var on = (+dayLog()[dayKeyOf(dd)] || 0) > 0;
+          var tdy = dd.getFullYear() === now.getFullYear() && dd.getMonth() === now.getMonth() && dd.getDate() === now.getDate();
+          var fut = dd.getTime() > now.getTime() && !tdy;
+          out += '<div class="wd' + (on ? ' on' : '') + (tdy ? ' today' : '') + (fut ? ' fut' : '') + '"><i></i>' + names[dd.getDay()] + '</div>';
+        }
+        return out;
+      })() + '</div></div>';
+    /* شبكة المواد بدواير */
+    var subsCard = '<div class="card"><div class="secthead">' + L('المواد', 'Subjects') + ' · ' + numHtml(subs.length) +
+      '<span class="muted sml" style="float:inline-end">' + L('الشارات', 'Badges') + ' ' + fracL(earned, subs.length) + '</span></div>' +
+      '<div class="psubs">' + subs.map(function (s) {
+        var sst = subjStat(s), sp = sst.n ? Math.round(sst.done / sst.n * 100) : 0, got = !!kit.badges[s.id];
+        return '<div class="psub' + (got ? ' earned' : '') + '">' +
+          (got ? '<span class="md">★</span>' : '') +
+          ringBox(sp, 60, 7, '<b style="font-size:14.5px;font-weight:800">' + pctHtml(sp) + '</b>', '', { gold: got }) +
+          '<b class="nm">' + esc(subjName(s)) + '</b><span class="ct">' + fracL(sst.done, sst.n) + '</span></div>';
+      }).join('') + '</div>' +
+      '<div class="mini-note">' + L('لما تخلّص كل أسئلة مادة، الدايرة بتقفل وبتاخد شارة المادة و+٢٠ نجمة.', 'Finish every question in a subject and its ring closes, earning the badge and 20 stars.') + '</div></div>';
+
+    return '<div class="pgrid"><div class="pcol">' + acctCard() + hero + '</div>' +
+      dayCard + subsCard +
       '<div class="card"><div class="b" style="margin-bottom:6px">' + L('الإعدادات', 'Settings') + '</div>' +
       row('lang', L('اللغة', 'Language'), L('عربي أو إنجليزي', 'Arabic or English'), isEn() ? 'EN' : 'ع') +
-      row('theme', L('الشكل', 'Appearance'), L('فاتح أو غامق', 'Light or dark'), ui.theme === 'dark' ? L('غامق', 'Dark') : L('فاتح', 'Light')) +
       row('fxmode', L('حركة الخلفية', 'Background motion'), L('خفيف أو كامل', 'Light or full'), fxMode() === 'full' ? L('كامل', 'Full') : L('خفيف', 'Light')) +
       row('yearpick', L('السنة', 'Year'), L('بتتغير من هنا', 'Change it here'), yearLabel(ui.year || 2)) +
       row('stats', L('إحصائياتي', 'My stats'), L('سرعتك وأبطأ أسئلتك', 'Your speed and slowest questions'), '›') +
       row('notes', L('ملاحظاتي', 'My notes'), ar(nNotes) + ' ' + L('ملاحظة', 'notes'), '›') +
       row('settings', L('التنبيه اليومي', 'Daily nudge'), esc(setg.remOn ? setg.rem : '—'), '›') +
       row('guide', L('دليل البنك', 'How it works'), L('شرح سريع لكل حاجة', 'A quick tour'), '›') +
-      '</div></div>' + '<div class="card">' + badgeCards() + '</div>' + footerBlock();
+      '</div>' + footerBlock() + '</div>';
   }
   function yearPickHome() {
     var items = [[1, '١', '1'], [2, '٢', '2'], [3, '٣', '3'], [4, '٤', '4'], [5, '٥', '5'], [6, 'امتياز', 'Internship']];
@@ -1900,11 +2033,23 @@ input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 3px rgba(7
   function acctCard() {
     var ico = '<div class="si" style="width:46px;height:46px;border-radius:14px;background:var(--teal-bg);color:var(--teal-ink);display:grid;place-items:center;font-weight:900">';
     if (bankLinked()) {
-      return '<div class="card" style="padding:16px"><div class="row" style="gap:12px">' + ico + 'ح</div>' +
-        '<div class="grow"><b style="font-size:15px;direction:ltr;display:block;text-align:start">' + esc(BC.user.email || '') + '</b>' +
-        '<div class="muted sml">' + L('متصل بحساب سِنّي', 'Connected to your سِنّي account') + '</div></div>' +
+      /* v27: اسم سِنّي + التاج (#آخر ٤ حروف من الآي دي زي ما سِنّي بتعرضه) + الإيميل */
+      var snp = (sennyState().profile) || {};
+      var nmA = String(BP.name || snp.name || '').trim();
+      var emA = String(BC.user.email || '');
+      var uidA = String(BC.user.uid || '');
+      var tgA = uidA ? '#' + uidA.slice(-4) : '';
+      var iniA = nmA ? nmA.charAt(0) : (emA ? emA.charAt(0) : 'ح');
+      var subA = [];
+      if (tgA) subA.push('<span dir="ltr" style="font-weight:800">' + esc(tgA) + '</span>');
+      if (emA) subA.push('<span dir="ltr" style="display:inline-block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom">' + esc(emA) + '</span>');
+      return '<div class="card" style="padding:16px"><div class="row" style="gap:12px">' + ico + esc(iniA) + '</div>' +
+        '<div class="grow"><b style="font-size:15.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(nmA || emA || L('حسابك', 'Your account')) + '</b>' +
+        (subA.length ? '<div class="muted sml" style="margin-top:3px;display:flex;gap:6px;align-items:center;min-width:0">' + subA.join('<span style="opacity:.45">·</span>') + '</div>' : '') +
+        '</div>' +
         '<button class="btn ghost sm" data-act="acct">' + L('الحساب', 'Account') + '</button></div>' +
-        '<div class="muted sml" style="margin-top:10px">' + bankBonusLine() + '</div></div>';
+        '<div style="margin-top:11px"><span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:4px 10px"><span style="font-size:12px">✓</span>' + L('مربوط بسِنّي', 'Linked to سِنّي') + '</span></div>' +
+        '<div class="muted sml" style="margin-top:9px">' + bankBonusLine() + '</div></div>';
     }
     return '<div class="card" style="padding:16px"><div class="row" style="gap:12px">' + ico + 'ز</div>' +
       '<div class="grow"><b style="font-size:16px">' + L('ضيف', 'Guest') + '</b>' +
@@ -3329,7 +3474,6 @@ const AVATARS = (function () {
         '<button class="btn" data-act="rem-save">حفظ</button></div></div></div>';
     }
     if (S.sheet.kind === 'gloss') return glossSheet(S.sheet.term);
-    if (S.sheet.kind === 'themes') return themesSheet();
     if (S.sheet.kind === 'img') {
       var im = imgSrc(S.sheet.id);
       return '<div class="sheet-bg" data-act="sheet-close"><div class="sheet" data-act="sheet-stop">' +
@@ -3481,6 +3625,7 @@ const AVATARS = (function () {
     kitSave();
     queueAnswer(q, right);
     prog[q.id] = p; save(PROG_LS, prog);
+    try { dayBump(); } catch (eD) {}
     Q.ansN = (Q.ansN || 0) + 1; // only real answers, deferred ones are not answers
     try { laterDel(q.id); } catch (eB) {}
     try { bankCount(q.id, right); } catch (eB) { /* never blocks an answer */ }
@@ -3512,11 +3657,6 @@ const AVATARS = (function () {
       if (bankLockedYear()) { toast(L('السنة بتتحدد من حسابك في سِنّي', 'Your year comes from your سِنّي account')); return; }
       ui.year = +el.getAttribute('data-y') || 0; saveUI(); S.view = 'home'; render(); }
     else if (a === 'lang') { ui.lang = isEn() ? 'ar' : 'en'; saveUI(); applyUI(); render(); }
-    else if (a === 'theme') {
-      var lk = bankSkinLock();
-      if (lk) { toast(L('الثيم ده مقفول على وضع ' + (lk === 'dark' ? 'غامق' : 'فاتح') + '. غيّر الثيم من سِنّي.', 'This theme is locked to ' + (lk === 'dark' ? 'dark' : 'light') + '. Change the theme in سِنّي.')); return; }
-      ui.theme = (ui.theme === 'dark') ? 'light' : 'dark'; ui.tset = 1; ui.tat = Date.now(); saveUI(); applyUI(); render(); bankModeWrite(ui.theme, ui.tat);
-    }
     else if (a === 'fxmode') { setFxMode(fxMode() === 'full' ? 'light' : 'full'); render(); }
     else if (a === 'tab') { var tb = el.getAttribute('data-tab'); S.quiz = null; S.sid = null; S.sheet = null;
       S.tab = tb; S.view = 'home'; render(); }
@@ -3626,10 +3766,36 @@ const AVATARS = (function () {
     (s.questions || []).forEach(function (q) { if (prog[q.id]) done++; });
     return { n: n, done: done };
   }
+  /* v26: الثيم والأفاتار من سِنّي الأساسي — البنك بيقرا بس، مش بيغيّر */
+  var SEN_KEY = 'dental-exam-planner.v3', SEN_STATE = null;
+  function sennyState() {
+    if (SEN_STATE) return SEN_STATE;
+    var v = null;
+    try { v = JSON.parse(localStorage.getItem(SEN_KEY) || 'null'); } catch (e) { v = null; }
+    SEN_STATE = (v && typeof v === 'object') ? v : {};
+    return SEN_STATE;
+  }
+  function sennySkin() {
+    var s = sennyState(), sk = s && s.skin;
+    if (!sk || sk === 'senny') return '';
+    return SKIN_MODE.hasOwnProperty(sk) ? sk : '';
+  }
+  function sennyTheme() {
+    var s = sennyState(), t = s && s.theme;
+    if (t === 'light' || t === 'dark') return t;
+    var sk = sennySkin();
+    return (sk && SKIN_MODE[sk]) ? SKIN_MODE[sk] : 'dark';
+  }
+  function sennyAvatar() {
+    var s = sennyState(), p = (s && s.profile) || {};
+    var id = (typeof p.avatar === 'string') ? p.avatar : '';
+    return avatarById(id) ? id : 'av01';
+  }
   function kitSkinApply() {
     var de = document.documentElement;
-    var sk = (BP.skin && SKIN_MODE[BP.skin]) ? BP.skin : (kit.skin || '');
-    if (sk && SKIN_MODE[sk]) { if (de.getAttribute('data-th') !== sk) de.setAttribute('data-th', sk); }
+    var th = sennyTheme(), sk = sennySkin();
+    if (de.getAttribute('data-theme') !== th) de.setAttribute('data-theme', th);
+    if (sk) { if (de.getAttribute('data-th') !== sk) de.setAttribute('data-th', sk); }
     else if (de.hasAttribute('data-th')) de.removeAttribute('data-th');
   }
   function avatarArt(id) {
@@ -3638,7 +3804,7 @@ const AVATARS = (function () {
     if (!av && AVATARS && AVATARS.length) av = AVATARS[0];
     return av ? av.svg : '';
   }
-  function myAvatar() { return BP.avatar || kit.avatar || 'av01'; }
+  function myAvatar() { return sennyAvatar(); }
 
   /* ---------- ٣: قاموس سِنّي جوه السؤال ---------- */
   var GMAP = null, GLOSS_MAXW = 3;
@@ -3887,30 +4053,6 @@ const AVATARS = (function () {
   }
 
   /* ---------- ١١: الثيمات والأفاتار ---------- */
-  function themesSheet() {
-    var cards = SKIN_ORDER.map(function (sk) {
-      var acc = SKIN_ACC[sk] || '#14b8a6';
-      var bg = sk ? (SKIN_BG[sk] || '#0b1416') : (ui.theme === 'light' ? '#eef4f3' : '#0b1416');
-      var nm = sk ? themeLabel(sk) : L('سِنّي', 'Senny');
-      return '<button type="button" class="tcard' + ((kit.skin || '') === sk ? ' on' : '') + '" data-act="skin" data-sk="' + sk + '">' +
-        '<span class="tswatch" style="background:' + bg + ';color:' + acc + '"></span><span>' + esc(nm) + '</span></button>';
-    }).join('');
-    var avs = (AVATARS || []).map(function (a) {
-      return '<button type="button" class="' + (myAvatar() === a.id ? 'on' : '') + '" data-act="avpick" data-av="' + a.id + '">' + a.svg + '</button>';
-    }).join('');
-    return '<div class="sheet-bg" data-act="sheet-close"><div class="sheet" data-act="sheet-stop">' +
-      '<button class="btn ghost sm x" data-act="sheet-close">✕</button>' +
-      '<h3>' + L('الثيم والأفاتار', 'Theme & avatar') + '</h3><div class="sub">' + L('ثيمات سِنّي شغالة جوه البنك، والأفاتار ظاهر في الهيدر وفي البروفايل.', 'Senny themes work inside the bank, and your avatar shows in the header and profile.') + '</div>' +
-      '<div class="seg" style="margin-top:12px"><button class="' + (ui.theme === 'dark' ? 'on' : '') + '" data-act="tset" data-v="dark">' + L('غامق', 'Dark') + '</button>' +
-      '<button class="' + (ui.theme === 'light' ? 'on' : '') + '" data-act="tset" data-v="light">' + L('فاتح', 'Light') + '</button></div>' +
-      '<div class="seg" style="margin-top:8px"><button class="' + (fxMode() === 'light' ? 'on' : '') + '" data-act="fxmode" data-v="light">' + L('حركة خفيفة', 'Light motion') + '</button>' +
-      '<button class="' + (fxMode() === 'full' ? 'on' : '') + '" data-act="fxmode" data-v="full">' + L('حركة كاملة', 'Full motion') + '</button></div>' +
-      '<div class="secthead">' + L('الثيمات', 'Themes') + ' · ' + numHtml(SKIN_ORDER.length) + '</div><div class="tgrid">' + cards + '</div>' +
-      '<div class="secthead">' + L('الأفاتار', 'Avatars') + ' · ' + numHtml((AVATARS || []).length) + '</div><div class="avgrid">' + avs + '</div>' +
-      '<div class="mini-note">' + L('الثيم والأفاتار بييجوا من حسابك في سِنّي، وتقدر تغيّرهم من هنا في أي وقت.', 'Your theme and avatar come from your Senny account; you can change them here anytime.') + '</div>' +
-      '</div></div>';
-  }
-
   /* ---------- كمّل من مكانك ---------- */
   function resumeInfo() {
     var best = null;
@@ -3955,17 +4097,6 @@ const AVATARS = (function () {
       if (S.quiz && p) { S.quiz.i = Math.min(p.i, S.quiz.queue.length - 1); render(); }
       return true;
     }
-    if (a === 'themes') { S.sheet = { kind: 'themes' }; render(); return true; }
-    if (a === 'tset') {
-      ui.theme = el.getAttribute('data-v') === 'light' ? 'light' : 'dark'; ui.tset = 1; saveUI(); applyUI(); render(); return true;
-    }
-    if (a === 'skin') {
-      kit.skin = el.getAttribute('data-sk') || ''; kitSave();
-      var lk = kit.skin && SKIN_MODE[kit.skin];
-      if (lk) { ui.theme = lk; ui.tset = 1; saveUI(); }
-      applyUI(); render(); return true;
-    }
-    if (a === 'avpick') { kit.avatar = el.getAttribute('data-av') || 'av01'; kitSave(); render(); return true; }
     if (a === 'review') { S.quiz = null; S.view = 'review'; S.sheet = null; render(); return true; }
     if (a === 'rv-open') {
       var id = el.getAttribute('data-id');
