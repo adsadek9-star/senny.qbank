@@ -1,7 +1,7 @@
 /* بنك الأسئلة — service worker
    بتحفظ الصفحة والملفات عشان التطبيق يفتح من غير نت بعد أول فتحة.
    لو غيّرت حاجة، زوّد الرقم في VERSION. */
-const VERSION = 'qb-v17';
+const VERSION = 'qb-v18';
 const GLOSS_URL = 'https://adsadek9-star.github.io/app/senny-glossary.json';
 const SHELL = ['./', 'index.html', 'questions.js'];
 
