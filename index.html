@@ -1253,6 +1253,15 @@ input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 3px rgba(7
 
 .ar{font-family:Tahoma,'Segoe UI',Arial,sans-serif;font-size:1.12em;font-weight:800;letter-spacing:.2px}
 .glw{display:inline}.gl{display:inline;white-space:normal}.badge .st{white-space:nowrap}.sheet .sub{display:block;font-size:12.5px;line-height:1.9;color:var(--muted);margin:6px 0 18px;white-space:normal;overflow:visible}
+.din{flex:1;min-width:0}
+.dstat{cursor:default}
+.dlist{margin-top:12px;max-height:50vh;overflow:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+.drow{border:1px solid var(--line);background:var(--ghost-bg);border-radius:14px;padding:11px 12px;margin-top:9px}
+.drow:first-child{margin-top:0}
+.dsugg{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.dsugg button{border:1px solid var(--line);background:var(--ghost-bg);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer}
+.dsugg button:active{transform:scale(.97)}
+.dmsg{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.75}
 
 </style>
 
@@ -1411,7 +1420,8 @@ if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentEle
   var IMG = {};
   var GLOSS = [];
   var GLOSS_URL = 'https://adsadek9-star.github.io/app/senny-glossary.json';
-  var GLOSS_CACHE = 'qb-gloss-v1';
+  var GL_DB = 'qb-gloss', GL_STORE = 'gloss', GL_KEY = 'main';
+  var GL_MEM = { cached: false, fresh: false, offline: false };
   function arA(n) { return String(n == null ? '' : n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function subjName(s) { return (!s) ? '' : (isEn() ? (EN_NAME[s.id] || s.nameEn || s.name) : s.name); }
   function numHtml(n) { return isEn() ? esc(String(n == null ? '' : n)) : '<span class="ar">' + arA(n) + '</span>'; }
@@ -1440,15 +1450,73 @@ if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentEle
     try { if (typeof S !== 'undefined' && S && S.quiz) render(); } catch (e2) {}
   }
   var GLOSS_LOADING = false;
-  function glossFetch() {
-    if (GLOSS_LOADING || GLOSS.length) return;
+  function glIdb() {
+    return new Promise(function (res, rej) {
+      try {
+        if (!window.indexedDB) return rej(new Error('no idb'));
+        var r = indexedDB.open(GL_DB, 1);
+        r.onupgradeneeded = function () { try { r.result.createObjectStore(GL_STORE); } catch (e) {} };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error || new Error('idb')); };
+      } catch (e) { rej(e); }
+    });
+  }
+  function glCacheGet() {
+    return glIdb().then(function (db) {
+      return new Promise(function (res, rej) {
+        try {
+          var t = db.transaction(GL_STORE, 'readonly').objectStore(GL_STORE).get(GL_KEY);
+          t.onsuccess = function () { res(t.result || null); };
+          t.onerror = function () { rej(t.error); };
+        } catch (e) { rej(e); }
+      });
+    });
+  }
+  function glCachePut(rec) {
+    return glIdb().then(function (db) {
+      return new Promise(function (res, rej) {
+        try {
+          var t = db.transaction(GL_STORE, 'readwrite');
+          t.objectStore(GL_STORE).put(rec, GL_KEY);
+          t.oncomplete = function () { res(true); };
+          t.onerror = function () { rej(t.error); };
+        } catch (e) { rej(e); }
+      });
+    });
+  }
+  function glStamp(rows) {
+    return rows.length + '|' + (rows[0] ? rows[0][0] : '') + '|' + (rows[rows.length - 1] ? rows[rows.length - 1][0] : '');
+  }
+  /* الكاش الأول (بيشتغل من غير نت)، وبعدين تحديث في الخلفية لو الملف اتغيّر */
+  function glossBoot() {
+    glCacheGet().then(function (rec) {
+      if (rec && rec.rows && rec.rows.length) {
+        GL_MEM.cached = true;
+        try { glossApply(rec.rows); } catch (eA) {}
+      }
+      glNet(rec);
+    }).catch(function () { glNet(null); });
+  }
+  function glNet(rec) {
+    if (GLOSS_LOADING) return;
     GLOSS_LOADING = true;
+    var et = '';
     fetch(GLOSS_URL).then(function (r) {
       if (!r || !r.ok) throw new Error('gloss');
+      try { et = (r.headers && r.headers.get && r.headers.get('etag')) || ''; } catch (eH) {}
       return r.json();
-    }).then(function (d) { GLOSS_LOADING = false; glossApply(glossRows(d)); })
-      .catch(function () { GLOSS_LOADING = false; });
+    }).then(function (d) {
+      GLOSS_LOADING = false;
+      var rows = glossRows(d);
+      if (!rows.length) return;
+      var stamp = et || glStamp(rows);
+      GL_MEM.fresh = true;
+      if (rec && rec.stamp === stamp && GLOSS.length) return;
+      glossApply(rows);
+      glCachePut({ stamp: stamp, rows: rows, at: Date.now() }).catch(function () {});
+    }).catch(function () { GLOSS_LOADING = false; GL_MEM.offline = true; });
   }
+  function glossFetch() { glossBoot(); }
 
   var PROG_LS = 'qb.v1.prog', FLAG_LS = 'qb.v1.flags';
   var ARD = '٠١٢٣٤٥٦٧٨٩';
@@ -3325,9 +3393,10 @@ const AVATARS = (function () {
   }
   function diffChip(d) { return d ? '<span class="pill diff ' + d + '">' + DIFF_AR[d] + '</span>' : ''; }
   function dchip(d, label, n) {
-    return '<button class="chip' + (S.diff === d ? ' on' : '') + '" data-act="diff" data-d="' + d + '">' + esc(label) + '<span class="c-n">' + ar(n) + '</span></button>';
+    return '<span class="' + (d ? 'pill diff ' + d : 'pill gray') + ' dstat">' + esc(label) + ' <b>' + ar(n) + '</b></span>';
   }
   var ICO = {
+    dict: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.4A2.4 2.4 0 0 1 6.4 3H19v15.2H6.4A2.4 2.4 0 0 0 4 20.6z"/><path d="M4 20.6A2.4 2.4 0 0 0 6.4 23H19v-4.8"/><path d="M8.2 7.6h6.6M8.2 11h4.4"/></svg>',
     clock: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg>',
     again: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5V9h-4.5"/></svg>',
     bars: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 19V11M10 19V5M16 19v-5M22 19H2"/></svg>',
@@ -3508,6 +3577,7 @@ const AVATARS = (function () {
     return '<div class="qhead"><button class="btn ghost x" data-act="train-quit" aria-label="خروج">✕</button>' +
       '<div class="grow"><div class="bar"><i style="width:' + ((at - 1) / n * 100).toFixed(1) + '%"></i></div>' +
       '<div class="qcount">سؤال ' + ar(at) + ' من ' + ar(n) + (Q.label ? ' · ' + esc(Q.label) : '') + clock + '</div></div>' +
+      '<button class="btn ghost x" data-act="dict-open" aria-label="' + L('قاموس', 'Glossary') + '">' + ICO.dict + '</button>' +
       '<button class="btn ghost x" data-act="note-open" aria-label="ملاحظة" style="' + (noteOf(q.id) ? 'color:var(--teal-ink)' : '') + '">' + ICO.pen + '</button>' +
       '<button class="btn ghost x" data-act="flag" aria-label="علّم السؤال" style="' + (isFlag ? 'color:var(--amber)' : '') + '">' + (isFlag ? '★' : '☆') + '</button></div>' +
       '<div class="card qcard">' + (badge ? '<div style="margin-bottom:10px" class="row">' + badge + '</div>' : '') +
@@ -3682,6 +3752,7 @@ const AVATARS = (function () {
         '<button class="btn" data-act="rem-save">حفظ</button></div></div></div>';
     }
     if (S.sheet.kind === 'gloss') return glossSheet(S.sheet.term);
+    if (S.sheet.kind === 'dict') return dictSheet();
     if (S.sheet.kind === 'img') {
       var im = imgSrc(S.sheet.id);
       return '<div class="sheet-bg" data-act="sheet-close"><div class="sheet" data-act="sheet-stop">' +
@@ -3817,7 +3888,7 @@ const AVATARS = (function () {
   }
   function pick(idx) {
     var Q = S.quiz; if (!Q || Q.locked) return;
-    if (!Q.conf) { Q.needConf = true; render(); toast('اختار الأول: متأكد ولا بخمّن؟'); return; }
+    Q.conf = Q.conf || 'sure';
     var q = Q.byId[Q.queue[Q.i]];
     Q.picked = idx; Q.locked = true;
     Q.picks = Q.picks || {}; Q.picks[q.id] = idx;
@@ -3882,12 +3953,11 @@ const AVATARS = (function () {
     else if (a === 'yearpick') {
       if (bankLockedYear()) { toast(L('السنة بتتحدد من حسابك في سِنّي', 'Your year comes from your سِنّي account')); return; }
       ui.year = 0; saveUI(); render(); }
-    else if (a === 'mock') { startPractice(byId(el.getAttribute('data-id')), 'mock'); }
     else if (a === 'moreTopics') { S.allTopics = !S.allTopics; render(); }
     else if (a === 'diff') { S.diff = el.getAttribute('data-d') || ''; render(); }
     else if (a === 'train-home') { S.quiz = null; S.sid = null; S.view = 'home'; S.sheet = null; S.askQuit = false; render(); }
     else if (a === 'train-start') { startPractice(byId(S.sid) || globalSubject(), el.getAttribute('data-mode'), ''); }
-    else if (a === 'mock') { startPractice(byId(S.sid), 'mock'); }
+    else if (a === 'mock') { startPractice(byId(el.getAttribute('data-id')) || byId(S.sid) || globalSubject(), 'mock'); }
     else if (a === 'quick') { startPractice(globalSubject(), el.getAttribute('data-mode')); }
     else if (a === 'start-daily') { setg.lastNudge = dayKey(); save(SET_LS, setg); startPractice(globalSubject(), 'ten'); }
     else if (a === 'train-topic') { startPractice(byId(S.sid), 'topic', el.getAttribute('data-t')); }
@@ -4055,30 +4125,7 @@ const AVATARS = (function () {
       if (w > GLOSS_MAXW) GLOSS_MAXW = w;
     });
   }
-  function glossy(txt) {
-    var s = String(txt == null ? '' : txt);
-    if (!GMAP) { try { glossBuild(); } catch (e) { GMAP = {}; } }
-    if (!GMAP || !GLOSS.length) return esc(s);
-    var words = [], m, re = /[A-Za-z][A-Za-z'\u2019\-]*/g;
-    while ((m = re.exec(s))) words.push({ i: m.index, e: m.index + m[0].length });
-    if (!words.length) return esc(s);
-    var out = '', p = 0, idx = 0;
-    while (idx < words.length) {
-      var hit = 0, maxK = Math.min(GLOSS_MAXW, words.length - idx), k, phrase;
-      for (k = maxK; k >= 1; k--) {
-        phrase = s.slice(words[idx].i, words[idx + k - 1].e).replace(/\s+/g, ' ');
-        if (GMAP[phrase.toLowerCase()]) { hit = k; break; }
-      }
-      if (hit) {
-        var a = words[idx].i, b = words[idx + hit - 1].e;
-        var label = s.slice(a, b).replace(/\s+/g, ' ');
-        out += esc(s.slice(p, a)) + '<span class="gl" role="button" tabindex="0" data-act="gloss" data-t="' + esc(label) + '">' + esc(label) + '</span>';
-        p = b; idx += hit;
-      } else { idx++; }
-    }
-    out += esc(s.slice(p));
-    return '<span class="glw">' + out + '</span>';
-  }
+  function glossy(txt) { return esc(String(txt == null ? '' : txt)); }
   function glossSheet(term) {
     var key = String(term || '').toLowerCase(), row = (GMAP || {})[key];
     if (!row) { glossBuild(); row = GMAP[key]; }
@@ -4092,6 +4139,105 @@ const AVATARS = (function () {
       '</div></div>';
   }
 
+  /* ---------- قاموس: زرار فوق بيفتح لوحة تكتب فيها (بدل الخطوط تحت الكلمات) ---------- */
+  var GAR = null;
+  function glossArIndex() {
+    if (GAR) return GAR;
+    GAR = {};
+    (GLOSS || []).forEach(function (r) {
+      if (!r || !r[1]) return;
+      var k = String(r[1]).replace(/\s+/g, ' ').trim();
+      if (k && !GAR[k]) GAR[k] = r;
+    });
+    return GAR;
+  }
+  function isArText(t) { return /[\u0600-\u06FF]/.test(String(t || '')); }
+  function dictLookup(qRaw) {
+    var q = String(qRaw || '').replace(/\s+/g, ' ').trim();
+    var out = { cards: [], sugg: [], msg: '' };
+    if (!q) return out;
+    if (!GLOSS.length) {
+      out.msg = GL_MEM.offline
+        ? L('القاموس مش متاح دلوقتي: مفيش نت ومفيش نسخة محفوظة على الجهاز. جرّب تاني لما النت يرجع.', 'The glossary is unavailable right now: no connection and no saved copy on this device. Try again once you are back online.')
+        : L('القاموس لسه بيحمّل. استنى لحظة وجرّب تاني.', 'The glossary is still loading. One moment, then try again.');
+      return out;
+    }
+    if (isArText(q)) {
+      var gar = glossArIndex(), hitAr = gar[q] || gar[q.toLowerCase()];
+      if (hitAr) { out.cards.push(hitAr); return out; }
+      var seenA = {};
+      for (var i = 0; i < GLOSS.length && out.cards.length < 12; i++) {
+        var ra = GLOSS[i];
+        if (!ra || !ra[1]) continue;
+        if (String(ra[1]).indexOf(q) >= 0 && !seenA[ra[0]]) { seenA[ra[0]] = 1; out.cards.push(ra); }
+      }
+      if (!out.cards.length) out.msg = L('مفيش مصطلح بالعربي ده في القاموس. جرّب كلمة تانية، أو اكتبها إنجليزي.', 'No Arabic term matches that. Try another word, or type it in English.');
+      return out;
+    }
+    var key = q.toLowerCase();
+    if (!GMAP) { try { glossBuild(); } catch (e) { GMAP = {}; } }
+    if (GMAP[key]) { out.cards.push(GMAP[key]); return out; }
+    var words = [], m, re = /[A-Za-z][A-Za-z'\u2019\-]*/g, seen = {};
+    while ((m = re.exec(q))) words.push({ i: m.index, e: m.index + m[0].length });
+    var idx = 0;
+    while (idx < words.length && out.cards.length < 24) {
+      var hit = 0, maxK = Math.min(GLOSS_MAXW, words.length - idx), kk, phrase = '';
+      for (kk = maxK; kk >= 1; kk--) {
+        phrase = q.slice(words[idx].i, words[idx + kk - 1].e).replace(/\s+/g, ' ');
+        if (GMAP[phrase.toLowerCase()]) { hit = kk; break; }
+      }
+      if (hit) {
+        var row = GMAP[phrase.toLowerCase()];
+        if (row && !seen[row[0]]) { seen[row[0]] = 1; out.cards.push(row); }
+        idx += hit;
+      } else idx++;
+    }
+    if (out.cards.length) return out;
+    Object.keys(GMAP).forEach(function (k2) {
+      if (out.sugg.length >= 8 || k2 === key) return;
+      if (k2.indexOf(key) === 0) out.sugg.push(k2);
+    });
+    if (!out.sugg.length && key.length >= 3) {
+      Object.keys(GMAP).forEach(function (k3) {
+        if (out.sugg.length >= 8) return;
+        if (k3.indexOf(key) > 0) out.sugg.push(k3);
+      });
+    }
+    if (!out.sugg.length) out.msg = L('الكلمة دي مش في القاموس.', 'That word is not in the glossary.');
+    return out;
+  }
+  function dictCard(row) {
+    var en = row ? row[0] : '', arr = row ? row[1] : '', def = row ? row[2] : '';
+    return '<div class="drow"><div class="gterm"' + ltr(en) + '>' + esc(en) + '</div>' +
+      (arr ? '<div class="gar">' + esc(arr) + '</div>' : '') +
+      (def ? '<div class="gdef">' + esc(def) + '</div>' : '<div class="gdef muted">' + L('الترجمة موجودة، والشرح العربي لسه مش مضاف للمصطلح ده في الملف.', 'The Arabic label exists, but no Arabic definition is attached to this term yet.') + '</div>') + '</div>';
+  }
+  function dictSheet() {
+    var sh = S.sheet || {}, q = sh.q || '';
+    var res = q ? dictLookup(q) : null, body = '';
+    if (res) {
+      if (res.cards.length) {
+        body = '<div class="dlist">' + res.cards.map(dictCard).join('') + '</div>' +
+          (res.cards.length > 1 ? '<div class="dmsg">' + L('دي المصطلحات اللي القاموس عرفها في النص.', 'These are the terms the glossary recognised in your text.') + '</div>' : '');
+      } else if (res.sugg.length) {
+        body = '<div class="dmsg">' + L('مش لاقيها زي ما كتبتها. قصدك:', 'Not found as typed. Did you mean:') + '</div>' +
+          '<div class="dsugg">' + res.sugg.map(function (t) {
+            return '<button type="button" data-act="dict-term" data-t="' + esc(t) + '">' + esc(t) + '</button>';
+          }).join('') + '</div>';
+      } else if (res.msg) body = '<div class="dmsg">' + res.msg + '</div>';
+    }
+    return '<div class="sheet-bg" data-act="sheet-close"><div class="sheet" data-act="sheet-stop">' +
+      '<button class="btn ghost sm x" data-act="sheet-close">✕</button>' +
+      '<h3>' + L('قاموس سِنّي', 'Senny glossary') + '</h3>' +
+      '<p class="sub">' + L('اكتب كلمة إنجليزي أو عربي، أو الزق فقرة كاملة وهو يطلّع لك المصطلحات اللي يعرفها.', 'Type a word in English or Arabic, or paste a paragraph and it pulls out the terms it knows.') + '</p>' +
+      '<div class="row" style="gap:8px;align-items:stretch">' +
+      '<input id="dictin" class="tin din" type="text" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + L('اكتب هنا…', 'Type here…') + '" value="' + esc(q) + '">' +
+      '<button class="btn sm" data-act="dict-go" style="flex:0 0 auto">' + L('دوّر', 'Look up') + '</button></div>' +
+      body +
+      '<div class="gsrc">' + L('من قاموس سِنّي · ١٨٤١٦ مصطلح (MeSH + ويكيبيديا العربية). القاموس مساعد مذاكرة، مش مرجع طبي.', 'From the Senny glossary · 18,416 terms (MeSH + Arabic Wikipedia). A study aid, not a medical reference.') + '</div>' +
+      '</div></div>';
+  }
+
   /* ---------- ٤: ملاحظة السؤال ---------- */
   function noteChip(q) {
     var nt = noteOf(q.id);
@@ -4100,12 +4246,7 @@ const AVATARS = (function () {
   }
 
   /* ---------- ٥: متأكد ولا بخمّن ---------- */
-  function confRow(Q) {
-    return '<div class="conf" role="group" aria-label="' + L('متأكد ولا بخمّن', 'Sure or guessing') + '">' +
-      '<button type="button" class="sure' + (Q.conf === 'sure' ? ' on' : '') + '" data-act="conf" data-v="sure"><span class="em">✓</span>' + L('متأكد', 'Sure') + '</button>' +
-      '<button type="button" class="guess' + (Q.conf === 'guess' ? ' on' : '') + '" data-act="conf" data-v="guess"><span class="em">' + KITI.guess + '</span>' + L('بخمّن', 'Guessing') + '</button></div>' +
-      '<div class="hintline' + (Q.needConf ? ' show' : '') + '">' + L('اختار الأول: إنت متأكد من الإجابة ولا بتخمّن؟', 'Pick first: are you sure, or guessing?') + '</div>';
-  }
+  function confRow(Q) { return ''; }
 
   /* ---------- ٢٠: أسئلة الصور ---------- */
   function imgSrc(v) {
@@ -4322,6 +4463,13 @@ const AVATARS = (function () {
   }
   function pvAct(a, el, e) {
     if (a === 'gloss') { S.sheet = { kind: 'gloss', term: el.getAttribute('data-t') }; render(); return true; }
+    if (a === 'dict-open') { S.sheet = { kind: 'dict', q: '' }; render(); return true; }
+    if (a === 'dict-go') {
+      var din = document.getElementById('dictin');
+      S.sheet = { kind: 'dict', q: din ? din.value : ((S.sheet && S.sheet.q) || '') };
+      render(); return true;
+    }
+    if (a === 'dict-term') { S.sheet = { kind: 'dict', q: el.getAttribute('data-t') || '' }; render(); return true; }
     if (a === 'conf') {
       var Q = S.quiz; if (!Q || Q.locked) return true;
       Q.conf = el.getAttribute('data-v') === 'guess' ? 'guess' : 'sure'; Q.needConf = false; render(); return true;
@@ -4351,9 +4499,13 @@ const AVATARS = (function () {
     if (a === 'badge-profile') { S.badgeAward = null; S.quiz = null; S.tab = 'profile'; S.view = 'home'; render(); return true; }
     return false;
   }
-  setTimeout(function () { try { glossFetch(); } catch (eG) {} }, 400);
+  setTimeout(function () { try { glossBoot(); } catch (eG) {} }, 400);
 
   document.addEventListener('keydown', function (e) {
+    if (e.target && e.target.id === 'dictin' && e.key === 'Enter') {
+      e.preventDefault();
+      S.sheet = { kind: 'dict', q: e.target.value }; render(); return;
+    }
     if (!S.quiz || S.quiz.done) return;
     if (e.key >= '1' && e.key <= '4') pick(+e.key);
     else if (e.key === 'Enter' && S.quiz.locked) next();
