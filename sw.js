@@ -1,7 +1,8 @@
 /* بنك الأسئلة — service worker
    بتحفظ الصفحة والملفات عشان التطبيق يفتح من غير نت بعد أول فتحة.
    لو غيّرت حاجة، زوّد الرقم في VERSION. */
-const VERSION = 'qb-v16';
+const VERSION = 'qb-v17';
+const GLOSS_URL = 'https://adsadek9-star.github.io/app/senny-glossary.json';
 const SHELL = ['./', 'index.html', 'questions.js'];
 
 self.addEventListener('install', (e) => {
@@ -24,6 +25,20 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // v17: قاموس سِنّي (ملف بره الموقع) بيتحفظ في الكاش عشان يشتغل من غير نت
+  if (url.href === GLOSS_URL) {
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) { try { await cache.put(GLOSS_URL, fresh.clone()); } catch (err) { /* full cache */ } }
+        return fresh;
+      } catch (err) {
+        return (await cache.match(GLOSS_URL)) || Response.error();
+      }
+    })());
+    return;
+  }
   // اللينكات اللي بتفتح بره التطبيق (Google Drive وغيره) متلمسهاش
   if (url.origin !== location.origin) return;
   // v14: the questions live in questions.js. Ask the network first so a questions-only
