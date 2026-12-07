@@ -1482,6 +1482,107 @@ if(__u&&__u.lang==='en'){document.documentElement.lang='en';document.documentEle
   kit.conf = kit.conf || { sr: 0, sw: 0, gr: 0, gw: 0 };
   kit.offline = !!kit.offline; kit.q = kit.q || []; kit.off = +kit.off || 0;
   kit.skin = kit.skin || ''; kit.avatar = kit.avatar || 'av01';
+
+  /* ---------- v30: مزامنة تقدم البنك بين الأجهزة (مستند واحد لكل مستخدم) ---------- */
+  var SYNC_COL = 'bank_states', SYNC_MS = 45000;
+  var syncS = { ready: false, pulled: false, busy: false, dirty: false, timer: null, cloudAt: 0, fails: 0 };
+  function syncRef() {
+    try { if (!bankLinked() || !BC.db || !BC.user) return null; return BC.db.collection(SYNC_COL).doc(BC.user.uid); } catch (e) { return null; }
+  }
+  function syncPack() {
+    return { prog: JSON.stringify(prog || {}), flags: (flags || []).slice(0, 4000), updatedAt: Date.now(), v: String(window.QB_DATA_VERSION || '') };
+  }
+  function syncSameProg(a, b) {
+    var A, B, ka, i, id, x, y;
+    try { A = JSON.parse(a || '{}'); B = JSON.parse(b || '{}'); } catch (e) { return false; }
+    ka = Object.keys(A);
+    if (ka.length !== Object.keys(B).length) return false;
+    for (i = 0; i < ka.length; i++) {
+      id = ka[i]; x = A[id] || {}; y = B[id] || null;
+      if (!y) return false;
+      if ((+x.ok || 0) !== (+y.ok || 0) || (+x.no || 0) !== (+y.no || 0) || (+x.last ? 1 : 0) !== (+y.last ? 1 : 0)) return false;
+    }
+    return true;
+  }
+  function syncSameFlags(a, b) {
+    a = Array.isArray(a) ? a : []; b = Array.isArray(b) ? b : [];
+    if (a.length !== b.length) return false;
+    var s = {}; a.forEach(function (x) { s[String(x)] = 1; });
+    for (var i = 0; i < b.length; i++) { if (!s[String(b[i])]) return false; }
+    return true;
+  }
+  /* دمج غير مدمّر: بناخد الأكبر في ok/no، وlast من اللي عليه محاولات أكتر */
+  function syncMerge(cloud) {
+    var changed = false, cp = {};
+    try { cp = (cloud && cloud.prog) ? JSON.parse(cloud.prog) : {}; } catch (e) { cp = {}; }
+    if (!cp || typeof cp !== 'object') cp = {};
+    Object.keys(cp).forEach(function (id) {
+      var c = cp[id]; if (!c || typeof c !== 'object') return;
+      var co = +c.ok || 0, cn = +c.no || 0, cl = +c.last ? 1 : 0;
+      var l = prog[id];
+      if (!l) { prog[id] = { ok: co, no: cn, last: cl }; changed = true; return; }
+      var lo = +l.ok || 0, ln = +l.no || 0, ll = +l.last ? 1 : 0;
+      var mo = Math.max(lo, co), mn = Math.max(ln, cn), ml = ((co + cn) > (lo + ln)) ? cl : ll;
+      if (mo !== lo || mn !== ln || ml !== ll) { prog[id] = { ok: mo, no: mn, last: ml }; changed = true; }
+    });
+    var cf = Array.isArray(cloud && cloud.flags) ? cloud.flags : [];
+    cf.forEach(function (id) { if (typeof id === 'string' && flags.indexOf(id) < 0) { flags.push(id); changed = true; } });
+    if (changed) { save(PROG_LS, prog); save(FLAG_LS, flags); }
+    return changed;
+  }
+  function syncSchedule(ms) {
+    syncS.dirty = true;
+    if (syncS.timer) clearTimeout(syncS.timer);
+    syncS.timer = setTimeout(function () { syncS.timer = null; bankSyncPush(); }, ms || SYNC_MS);
+  }
+  function bankSyncTouch() {
+    if (!syncRef()) return;
+    if (!syncS.ready) return;
+    syncSchedule(SYNC_MS);
+  }
+  function bankSyncPush(force) {
+    var ref = syncRef();
+    if (!ref) return;
+    if (!syncS.ready && !force) return;
+    if (!syncS.dirty && !force) return;
+    if (syncS.busy) { syncS.dirty = true; return; }
+    syncS.busy = true;
+    var pack = syncPack();
+    ref.set(pack).then(function () {
+      syncS.busy = false; syncS.dirty = false; syncS.cloudAt = pack.updatedAt; syncS.fails = 0;
+    }).catch(function () { syncS.busy = false; syncS.dirty = true; syncS.fails++; });
+  }
+  function bankSyncFlush() {
+    if (syncS.timer) { clearTimeout(syncS.timer); syncS.timer = null; }
+    if (syncS.dirty) bankSyncPush();
+  }
+  function bankSyncPull(cb) {
+    var ref = syncRef();
+    if (!ref) { if (cb) cb(false); return; }
+    if (syncS.pulled || syncS.busy) { if (cb) cb(false); return; }
+    syncS.pulled = true; syncS.busy = true;
+    ref.get().then(function (sn) {
+      syncS.busy = false; syncS.ready = true; syncS.fails = 0;
+      var d = (sn && sn.exists && sn.data()) || null;
+      var changed = false;
+      if (d) { changed = syncMerge(d); syncS.cloudAt = +d.updatedAt || 0; }
+      var pack = syncPack();
+      var same = !!d && syncSameProg(d.prog, pack.prog) && syncSameFlags(d.flags, pack.flags);
+      if (!same) { syncS.dirty = true; syncSchedule(d ? 8000 : 1500); }
+      if (changed) { try { render(); } catch (eR) {} }
+      if (cb) cb(true);
+    }).catch(function () {
+      syncS.busy = false; syncS.ready = false; syncS.pulled = false; syncS.fails++;
+      if (cb) cb(false);
+    });
+  }
+  try {
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') { try { bankSyncFlush(); } catch (eH) {} }
+      else { try { if (!syncS.dirty) bankSyncPull(); } catch (eV) {} }
+    });
+    window.addEventListener('pagehide', function () { try { bankSyncFlush(); } catch (eP) {} });
+  } catch (eL) {}
   // ---------- redesign v3: language / theme / year (additive; data keys untouched)
   var UI_LS = 'qb.ui';
   var ui = load(UI_LS, null) || {};
@@ -2549,6 +2650,7 @@ const AVATARS = (function () {
     var tick = function () {
       if (++done < 2) return;
       BP.busy = false; BP.ready = true;
+      try { bankSyncPull(); } catch (eSY) {}
       try { bankModeApply(); } catch (eM) { /* ignore */ }
       var y = bankLockedYear();
       if (y && ui.year !== y) { ui.year = y; saveUI(); }
@@ -3642,6 +3744,7 @@ const AVATARS = (function () {
     kitSave();
     queueAnswer(q, right);
     prog[q.id] = p; save(PROG_LS, prog);
+    try { bankSyncTouch(); } catch (eSY) {}
     try { dayBump(); } catch (eD) {}
     Q.ansN = (Q.ansN || 0) + 1; // only real answers, deferred ones are not answers
     try { laterDel(q.id); } catch (eB) {}
@@ -3763,7 +3866,7 @@ const AVATARS = (function () {
     else if (a === 'flag') {
       var Q2 = S.quiz; if (!Q2) return; var id = Q2.queue[Q2.i], at = flags.indexOf(id);
       if (at >= 0) flags.splice(at, 1); else flags.push(id);
-      save(FLAG_LS, flags); render();
+      save(FLAG_LS, flags); try { bankSyncTouch(); } catch (eSY) {} render();
     }
   });
   /* ==========================================================================
