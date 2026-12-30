@@ -533,6 +533,38 @@ html[data-theme="dark"] #hdr{border-bottom-color:rgba(255,255,255,.07)}
 .guide p,.guide li{font-size:13px;line-height:1.95}
 .guide ul{margin:6px 0;padding-inline-start:20px}
 @media (min-width:900px){.authwrap{min-height:calc(100vh - 170px)}.authcard{max-width:440px}.spbox{max-width:460px}}
+/* ---------- v32: بلاغات الطلبة على السؤال (مش في المنهج / فيه غلطة) ---------- */
+.rp{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.rp-h .rp-t{font-size:12.5px;font-weight:800;color:var(--muted)}
+.rp-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:800;background:var(--soft);color:var(--muted);border:1px solid var(--line-soft)}
+.rp-pill svg{width:12px;height:12px}
+.rp-pill.warn{background:rgba(232,185,84,.16);color:var(--amber);border-color:transparent}
+.rp-pill.hot{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.rp-btns{display:flex;gap:8px}
+.rp-btn{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;border-radius:13px;background:var(--input-bg);border:1.5px solid var(--line);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;line-height:1.3;transition:border-color .15s,background .15s,transform .12s}
+.rp-btn:active{transform:scale(.985)}
+.rp-btn svg{width:15px;height:15px;flex:none}
+.rp-btn.on{border-color:var(--primary);background:var(--teal-bg);color:var(--teal-ink)}
+.rp-btn.on.err{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.rp-btn[disabled]{opacity:.45;pointer-events:none}
+.rp-note{display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.65}
+.rp-note .rp-undo{background:none;border:0;font:inherit;font-size:11.5px;font-weight:800;color:var(--bad);text-decoration:underline;cursor:pointer;padding:2px}
+.rp-off{display:flex;align-items:center;gap:11px;width:100%;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;text-align:start;cursor:pointer;margin:2px 0 10px}
+.rp-off .rp-off-ico{flex:none;width:36px;height:36px;border-radius:12px;background:var(--bad-bg);color:var(--bad);display:grid;place-items:center}
+.rp-off .rp-off-ico svg{width:19px;height:19px}
+.rp-off .rp-off-t{display:block;font-weight:900;font-size:14.5px}
+.rp-off .rp-off-s{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;font-weight:600;line-height:1.55}
+.rp-off .rp-off-n{flex:none;min-width:26px;height:26px;padding:0 7px;border-radius:99px;background:var(--bad-bg);color:var(--bad);font-size:12px;font-weight:900;display:grid;place-items:center}
+.rp-off.empty .rp-off-ico{background:var(--soft);color:var(--muted)}
+.rp-off.empty .rp-off-n{background:var(--soft);color:var(--muted)}
+.rp-row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.rp-row .rp-q{font-size:14.5px;font-weight:700;line-height:1.6}
+.rp-row .rp-q.ltr{direction:ltr;text-align:left;font-family:"Inter","Cairo",sans-serif;font-size:14px}
+.rp-row .rp-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.rp-row .rp-meta{margin-top:9px;padding-top:9px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.85}
+.rp-intro{background:var(--soft);border:1px solid var(--line-soft);border-radius:14px;padding:12px 13px;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.85;margin-bottom:12px}
+
 </style>
 <style id="qb-themes-v24">
 /* ============================================================================
@@ -3527,7 +3559,7 @@ const AVATARS = (function () {
           return '<button class="chip" data-act="train-topic" data-t="' + esc(x.t) + '">' + esc(x.t) + '<span class="c-n">' + ar(x.n) + '</span></button>';
         }).join('') + (tp.length > MAXT ? '<button class="chip" data-act="moreTopics">' + (S.allTopics ? 'أقل' : '+ ' + ar(tp.length - MAXT) + ' موضوع') + '</button>' : '') + '</div>'
       : '';
-    return head + rsv + '<div class="card" style="padding:12px">' + primary + '</div>' + quick + hint + diffBar + notesLink + chapBlock + topicBlock;
+    return head + rsv + '<div class="card" style="padding:12px">' + primary + '</div>' + quick + hint + diffBar + notesLink + chapBlock + topicBlock + offCardFor(s);
   }
 
   function byId2(qs, id) { for (var i = 0; i < qs.length; i++) if (qs[i].id === id) return qs[i]; return null; }
@@ -3581,7 +3613,7 @@ const AVATARS = (function () {
       '<button class="btn ghost x" data-act="note-open" aria-label="ملاحظة" style="' + (noteOf(q.id) ? 'color:var(--teal-ink)' : '') + '">' + ICO.pen + '</button>' +
       '<button class="btn ghost x" data-act="flag" aria-label="علّم السؤال" style="' + (isFlag ? 'color:var(--amber)' : '') + '">' + (isFlag ? '★' : '☆') + '</button></div>' +
       '<div class="card qcard">' + (badge ? '<div style="margin-bottom:10px" class="row">' + badge + '</div>' : '') +
-      '<div class="qtext"' + ltr(q.q) + '>' + glossy(q.q) + '</div>' + imgBlock(q) + noteChip(q) + confRow(Q) + opts +
+      '<div class="qtext"' + ltr(q.q) + '>' + glossy(q.q) + '</div>' + imgBlock(q) + noteChip(q) + confRow(Q) + opts + repBlock(q) +
       (Q.locked ? '' : '<button class="btn ghost wide" data-act="defer" style="margin-top:10px">' + L('مش عارفه', 'Not sure') + '</button>') + after + '</div>';
   }
 
@@ -3794,6 +3826,7 @@ const AVATARS = (function () {
     else if (S.view === 'review') h = reviewView();
     else if (S.view === 'notes') h = viewNotes();
     else if (S.view === 'stats') h = viewStats();
+    else if (S.sid && S.view === 'off') h = viewOff();
     else if (S.sid && S.view === 'modes') h = viewTrainSubject();
     else h = viewTrainHome();
     var k = screenKey() + (S.sheet ? '|s' : '') + (S.askQuit ? '|a' : ''), fresh = k !== lastKey;
@@ -3830,6 +3863,7 @@ const AVATARS = (function () {
     else if (mode === 'drill10') { ids = shuffle(qs.map(function (q) { return q.id; })); secs = 600; }
     else if (mode === 'mock') { ids = mockMix(qs, 50); secs = 3000; }
     else ids = shuffle(qs.map(function (q) { return q.id; })).slice(0, 10);
+    ids = ids.filter(function (id) { return !repOff(id); });
     if (!ids.length) { toast('مفيش أسئلة في الاختيار ده'); return; }
     S.askQuit = false; S.sheet = null;
     var label = (s.kind === 'demo' ? L('تجريبي', 'Demo') : (isEn() ? (EN_NAME[s.id] || s.name) : s.name)) + (topic && mode !== 'one' ? ' · ' + topic : '');
@@ -3943,7 +3977,7 @@ const AVATARS = (function () {
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]'); if (!el) return;
     var a = el.getAttribute('data-act');
-    if (a === 'train-open') { S.sid = el.getAttribute('data-id'); S.view = 'modes'; S.allTopics = false; render(); }
+    if (a === 'train-open') { S.sid = el.getAttribute('data-id'); S.view = 'modes'; S.allTopics = false; render(); repFetch(false); }
     else if (a === 'yr') {
       if (bankLockedYear()) { toast(L('السنة بتتحدد من حسابك في سِنّي', 'Your year comes from your سِنّي account')); return; }
       ui.year = +el.getAttribute('data-y') || 0; saveUI(); S.view = 'home'; render(); }
@@ -4021,6 +4055,7 @@ const AVATARS = (function () {
       S.quiz = { byId: Q1.byId, queue: ids, i: 0, picked: null, locked: false, right: 0, wrong: [], mode: 'wrong', topic: '', demo: Q1.demo, done: false, label: 'مراجعة أخطاء', times: {}, qStart: 0, timed: false, endsAt: 0, subjectId: Q1.subjectId, sid: Q1.sid };
       render();
     }
+    else if (repAct(a, el)) { /* v32 */ }
     else if (pvAct(a, el, e)) { /* v26 */ }
     else if (a === 'flag') {
       var Q2 = S.quiz; if (!Q2) return; var id = Q2.queue[Q2.i], at = flags.indexOf(id);
@@ -4500,7 +4535,226 @@ const AVATARS = (function () {
     if (a === 'badge-profile') { S.badgeAward = null; S.quiz = null; S.tab = 'profile'; S.view = 'home'; render(); return true; }
     return false;
   }
-  setTimeout(function () { try { glossBoot(); } catch (eG) {} }, 400);
+  /* ==========================================================================
+     v32 — بلاغات الطلبة على الأسئلة
+     سؤال فيه مشكلة؟ الطالب بيبلّغ بـ«مش في المنهج» أو «فيه غلطة». بلاغ واحد لكل
+     حساب لكل سؤال، وبيقدر يلغي بلاغه. عند 3 حسابات مختلفة السؤال بيخرج من كل
+     الكويزات وبيظهر في «مش علينا» آخر شاشة المادة، ظاهر لكل الطلبة.
+     مفيش حذف من الطلبة خالص: السؤال بيتشال بس مش بيتمسح، والقرار النهائي لأحمد.
+     التخزين: q_reports/{questionId} = { r: { uid: { why: 'off'|'err', at: <ms> } } }
+     العدد بيتحسب من عدد المفاتيح في r، مفيش رقم مخزّن في أي مكان.
+     كاش على الجهاز (qb.v32.reports) عشان الصفحة تفتح من غير نت من غير قراءة زيادة.
+     ========================================================================== */
+  var REP_COL = 'q_reports', REP_LIMIT = 3, REP_LS = 'qb.v32.reports', REP_TTL = 2 * 3600 * 1000;
+  var REP_WHY = { off: 'مش في المنهج', err: 'فيه غلطة' };
+  var REP_ICO = {
+    flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 21V4.2c3.6-1.6 6.4 1.5 10 0V15c-3.6 1.5-6.4-1.6-10 0"/></svg>',
+    ban: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 3v18"/><path d="M12.5 9.5l4 4M16.5 9.5l-4 4"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 2.8 20h18.4z"/><path d="M12 9.4v4.4M12 17h.01"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>'
+  };
+  var repS = { docs: {}, at: 0, busy: false };
+
+  function repBoot() {
+    var raw = load(REP_LS, null);
+    if (raw && raw.docs && typeof raw.docs === 'object') { repS.docs = raw.docs; repS.at = +raw.at || 0; }
+  }
+  function repSaveLocal() { try { localStorage.setItem(REP_LS, JSON.stringify({ docs: repS.docs, at: repS.at })); } catch (e) {} }
+  function repOf(id) { var d = repS.docs[id]; return (d && typeof d === 'object') ? d : {}; }
+  function repCount(id) { return Object.keys(repOf(id)).length; }
+  function repOff(id) { return repCount(id) >= REP_LIMIT; }
+  function repMine(id) { return (BC.user && BC.user.uid) ? (repOf(id)[BC.user.uid] || null) : null; }
+  function repSplit(id) {
+    var o = { off: 0, err: 0 }, r = repOf(id);
+    Object.keys(r).forEach(function (k) { var w = r[k] && r[k].why; if (w === 'off' || w === 'err') o[w]++; });
+    return o;
+  }
+  function repOffList(qs) { return qs.filter(function (q) { return repOff(q.id); }); }
+  function repStale() { return (Date.now() - (repS.at || 0)) > REP_TTL; }
+  function repPlural(n) { return n === 1 ? 'بلاغ واحد' : (n === 2 ? 'بلاغين' : ar(n) + ' بلاغات'); }
+
+  /* قراءة كل البلاغات مرة واحدة: المستندات الموجودة بس (الأسئلة اللي اتبلغ عنها)،
+     والكاش بيمنع تكرار القراءة كل فتحة. مفيش أي كتابة هنا. */
+  function repFetch(force) {
+    if (repS.busy) return;
+    if (!force && !repStale()) return;
+    repS.busy = true;
+    bankEnsure(function (err) {
+      if (err || !BC.db) { repS.busy = false; return; }
+      var col;
+      try { col = BC.db.collection(REP_COL); } catch (e) { repS.busy = false; return; }
+      col.get().then(function (snap) {
+        var docs = {};
+        snap.forEach(function (d) {
+          var r = (d.data() || {}).r;
+          if (!r || typeof r !== 'object') return;
+          var keep = {}, any = false;
+          Object.keys(r).forEach(function (uid) {
+            var v = r[uid] || {}, w = v.why;
+            if (w !== 'off' && w !== 'err') return;
+            keep[uid] = { why: w, at: +v.at || 0 };
+            any = true;
+          });
+          if (any) docs[d.id] = keep;
+        });
+        repS.docs = docs; repS.at = Date.now(); repS.busy = false;
+        repSaveLocal();
+        var quiet = S.quiz || S.sheet || S.splash || S.askQuit || bankGate() || needComplete();
+        if (!quiet) render();
+      }).catch(function () { repS.busy = false; });
+    });
+  }
+
+  function repNeedAccount() {
+    if (bankLinked()) return false;
+    toast(L('سجّل بحساب سِنّي عشان تبلّغ عن سؤال', 'Sign in to سِنّي to report a question'));
+    S.sheet = { kind: 'acct' };
+    render();
+    return true;
+  }
+  function repRevert(id, before) {
+    if (before && Object.keys(before).length) repS.docs[id] = before; else delete repS.docs[id];
+    repSaveLocal();
+    render();
+  }
+
+  function repSet(id, why) {
+    if (!id || (why !== 'off' && why !== 'err')) return;
+    if (repNeedAccount()) return;
+    if (repMine(id)) { toast(L('بلّغت عن السؤال ده خلاص · تقدر تلغي البلاغ من تحت', 'You already reported this question · you can undo it below')); return; }
+    var uid = BC.user.uid;
+    var before = JSON.parse(JSON.stringify(repOf(id)));
+    repS.docs[id] = repOf(id);
+    repS.docs[id][uid] = { why: why, at: Date.now() };
+    repSaveLocal();
+    var c = repCount(id);
+    render();
+    toast(c >= REP_LIMIT
+      ? L('السؤال وصل ' + ar(REP_LIMIT) + ' بلاغات · اتنقل لـ«مش علينا»', 'The question moved to «مش علينا»')
+      : L('تم البلاغ · ' + ar(c) + ' من ' + ar(REP_LIMIT), 'Reported · ' + c + ' of ' + REP_LIMIT));
+    bankEnsure(function (err) {
+      if (err || !BC.db) { repRevert(id, before); toast(L('محتاج نت عشان البلاغ يتسجل', 'You need internet to report')); return; }
+      var payload = {}; payload[uid] = { why: why, at: Date.now() };
+      try {
+        BC.db.collection(REP_COL).doc(id).set({ r: payload }, { merge: true }).catch(function () {
+          repRevert(id, before);
+          toast(L('مقدرتش أسجّل البلاغ · جرب تاني', 'Could not save the report · try again'));
+        });
+      } catch (e) { repRevert(id, before); }
+    });
+  }
+
+  function repDel(id) {
+    if (!id) return;
+    if (repNeedAccount()) return;
+    if (!repMine(id)) return;
+    var uid = BC.user.uid;
+    var before = JSON.parse(JSON.stringify(repOf(id)));
+    delete repS.docs[id][uid];
+    if (!Object.keys(repS.docs[id]).length) delete repS.docs[id];
+    repSaveLocal();
+    render();
+    toast(L('اتلغى بلاغك', 'Your report was removed'));
+    bankEnsure(function (err) {
+      if (err || !BC.db) { repRevert(id, before); return; }
+      var upd = {}; upd['r.' + uid] = window.firebase.firestore.FieldValue.delete();
+      try {
+        BC.db.collection(REP_COL).doc(id).update(upd).catch(function () {
+          repRevert(id, before);
+          toast(L('مقدرتش ألغي البلاغ · جرب تاني', 'Could not remove the report · try again'));
+        });
+      } catch (e) { repRevert(id, before); }
+    });
+  }
+
+  /* ---------- الشكل ---------- */
+  function repPill(n) {
+    var cls = n >= REP_LIMIT ? 'rp-pill hot' : (n > 0 ? 'rp-pill warn' : 'rp-pill');
+    return '<span class="' + cls + '">' + REP_ICO.flag + repPlural(n) + '</span>';
+  }
+  function repReasonPills(id) {
+    var rs = repSplit(id), out = '';
+    if (rs.err) out += '<span class="pill red">' + REP_WHY.err + ' ' + ar(rs.err) + '</span>';
+    if (rs.off) out += '<span class="pill amber">' + REP_WHY.off + ' ' + ar(rs.off) + '</span>';
+    return out;
+  }
+  function repBlock(q) {
+    var c = repCount(q.id), m = repMine(q.id), left = REP_LIMIT - c, off = repOff(q.id);
+    var dis = m ? ' disabled' : '';
+    var bOut = '<button class="rp-btn' + (m && m.why === 'off' ? ' on' : '') + '" data-act="rep" data-why="off" data-id="' + esc(q.id) + '"' + dis + '>' +
+      (m && m.why === 'off' ? REP_ICO.check : REP_ICO.book) + esc(REP_WHY.off) + '</button>';
+    var bErr = '<button class="rp-btn err' + (m && m.why === 'err' ? ' on err' : '') + '" data-act="rep" data-why="err" data-id="' + esc(q.id) + '"' + dis + '>' +
+      (m && m.why === 'err' ? REP_ICO.check : REP_ICO.alert) + esc(REP_WHY.err) + '</button>';
+    var note;
+    if (m) {
+      note = '<span>' + L('بلّغت عنه بـ«' + REP_WHY[m.why] + '» · بلاغ واحد لكل حساب', 'Reported as «' + REP_WHY[m.why] + '» · one report per account') + '</span>' +
+        '<button class="rp-undo" data-act="rep-undo" data-id="' + esc(q.id) + '">' + L('إلغاء التبليغ', 'Undo') + '</button>';
+    } else if (left === 1) {
+      note = '<span>' + L('فاضل بلاغ واحد من حساب تاني والسؤال بيتنقل لـ«مش علينا»', 'One more report from another account moves it to «مش علينا»') + '</span>';
+    } else if (left === 2) {
+      note = '<span>' + L('فاضل بلاغين من حسابات تانية والسؤال بيتنقل لـ«مش علينا»', 'Two more reports move it to «مش علينا»') + '</span>';
+    } else {
+      note = '<span>' + L(ar(REP_LIMIT) + ' بلاغات من حسابات مختلفة بتشيل السؤال من الكويز', REP_LIMIT + ' reports from different accounts take it out of the quizzes') + '</span>';
+    }
+    return '<div class="rp">' +
+      '<div class="rp-h"><span class="rp-t">' + L('السؤال ده فيه مشكلة؟', 'Something wrong with this question?') + '</span>' + repPill(c) + '</div>' +
+      '<div class="rp-btns">' + bOut + bErr + '</div>' +
+      '<div class="rp-note">' + note + '</div>' +
+      (off ? '<div class="rp-note" style="margin-top:2px"><span>' + L('السؤال ده بقى في «مش علينا» · مش بيظهر في الجولات الجديدة', 'This question is now in «مش علينا» · it will not appear in new rounds') + '</span></div>' : '') +
+      '</div>';
+  }
+  function offCardFor(s) {
+    var n = s ? repOffList(s.questions).length : 0;
+    return '<button class="rp-off' + (n ? '' : ' empty') + '" data-act="off-open">' +
+      '<span class="rp-off-ico">' + REP_ICO.ban + '</span>' +
+      '<span class="grow"><span class="rp-off-t">مش علينا</span>' +
+      '<span class="rp-off-s">' + (n
+        ? ar(n) + L(' سؤال اتشال من الكويز بعد بلاغات الطلبة · بيتشال بس مش بيتحذف', ' questions moved out of the quizzes after student reports · never deleted')
+        : L('مفيش أسئلة هنا لسه · الأسئلة اللي ' + ar(REP_LIMIT) + ' حسابات بيبلّغوا عنها بتوصل هنا', 'Nothing here yet · questions reported by ' + REP_LIMIT + ' accounts land here')) + '</span></span>' +
+      '<span class="rp-off-n">' + ar(n) + '</span></button>';
+  }
+  function viewOff() {
+    var s = S.sid ? byId(S.sid) : null;
+    var qs = s ? s.questions : allReal();
+    var off = repOffList(qs);
+    var head = '<div class="row" style="margin-bottom:12px">' +
+      '<button class="btn ghost sm" data-act="off-back">' + L('→ رجوع', '→ Back') + '</button>' +
+      '<div class="grow"><b style="font-size:18px">مش علينا</b>' +
+      '<div class="muted sml" style="margin-top:3px">' + ar(off.length) + L(' سؤال · ظاهر لكل الطلبة', ' questions · visible to everyone') + '</div></div></div>';
+    var intro = '<div class="rp-intro">' + L('الأسئلة اللي ' + ar(REP_LIMIT) + ' حسابات مختلفة بلّغوا عنها. بتتشال من الكويزات وبتظهر هنا لكل الطلبة، ومش بتتحذف — القرار النهائي لأحمد.',
+      'Questions reported by ' + REP_LIMIT + ' different accounts. They leave the quizzes and show here for everyone, and they are never deleted.') + '</div>';
+    var body;
+    if (!off.length) {
+      body = '<div class="card empty"><div class="e-ico">🎉</div><div class="e-t">' + L('مفيش أسئلة هنا', 'Nothing here') + '</div>' +
+        '<div class="e-s">' + L('لسه مفيش سؤال وصل لـ' + ar(REP_LIMIT) + ' بلاغات. لو لقيت سؤال غلط أو مش في المنهج، بلّغ عنه من جوه السؤال.', 'No question has reached ' + REP_LIMIT + ' reports yet.') + '</div></div>';
+    } else {
+      body = off.map(function (q) {
+        var m = repMine(q.id);
+        return '<div class="rp-row">' +
+          '<div class="rp-q' + (isLatin(q.q) ? ' ltr' : '') + '">' + esc(q.q) + '</div>' +
+          '<div class="rp-pills">' + repPill(repCount(q.id)) + repReasonPills(q.id) + '</div>' +
+          '<div class="rp-meta">' + (chapterOf(q) ? esc(chapterOf(q)) + ' · ' : '') +
+          L('اتشال من الكويزات بعد ' + ar(repCount(q.id)) + ' بلاغات · مش بيتحذف', 'Out of the quizzes after ' + repCount(q.id) + ' reports · not deleted') +
+          (m ? '<div style="margin-top:6px"><button class="rp-undo" data-act="rep-undo" data-id="' + esc(q.id) + '" style="color:var(--bad);background:none;border:0;font:inherit;font-size:11.5px;font-weight:800;text-decoration:underline;padding:0;cursor:pointer">' +
+            L('إلغاء بلاغي (يرجّع السؤال للكويز)', 'Undo my report (puts it back in the quizzes)') + '</button></div>' : '') +
+          '</div></div>';
+      }).join('');
+    }
+    return head + intro + body;
+  }
+
+  function repAct(a, el) {
+    if (a === 'rep') { repSet(el.getAttribute('data-id'), el.getAttribute('data-why')); return true; }
+    if (a === 'rep-undo') { repDel(el.getAttribute('data-id')); return true; }
+    if (a === 'off-open') { S.view = 'off'; render(); repFetch(false); return true; }
+    if (a === 'off-back') { S.view = 'modes'; render(); return true; }
+    return false;
+  }
+  try { repBoot(); } catch (eRB) {}
+  setTimeout(function () { try { if (bank.email) repFetch(false); } catch (eRF) {} }, 1500);
+
+  setTimeout(function () { try { glossBoot(); } catch (eG) {} }, 400);  setTimeout(function () { try { glossBoot(); } catch (eG) {} }, 400);
 
   document.addEventListener('keydown', function (e) {
     if (e.target && e.target.id === 'dictin' && e.key === 'Enter') {
